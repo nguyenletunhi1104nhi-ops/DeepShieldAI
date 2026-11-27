@@ -1,7 +1,61 @@
 # DeepShieldAI
 
-Pipeline phát hiện/cắt khuôn mặt và tiền xử lý **ảnh JPG/JPEG/PNG, video MP4** (T05).
-Đầu ra sẵn sàng để tích hợp model ở T06/T07; chưa thực hiện phân loại thật/giả.
+Pipeline phát hiện/cắt khuôn mặt và tiền xử lý **ảnh JPG/JPEG/PNG, video MP4** (T05),
+kèm **Xception pretrained dự đoán ảnh thật/giả** (T06).
+Lấy mẫu video đã có; dự đoán và tổng hợp điểm video thuộc T07.
+
+## Dự đoán ảnh bằng Xception (T06)
+
+Checkpoint: **DeepfakeBench v1.0.1 `xception_best.pth`**, đã huấn luyện trên FaceForensics++ c23,
+không phải backbone chỉ pretrained ImageNet. Trọng số ~87,8 MB tải riêng, không đưa vào Git.
+Nguồn model và mã kiến trúc có giấy phép **CC BY-NC 4.0**; cần quyền riêng nếu dùng thương mại.
+Chi tiết nguồn, contract và giới hạn: [docs/T06_HANDOFF.md](docs/T06_HANDOFF.md).
+
+```powershell
+# CPU: cài trước để tránh tải bản torch ngoài nhu cầu demo.
+.\.venv\Scripts\python.exe -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m backend.preprocess_cli download-model
+.\.venv\Scripts\python.exe -m backend.predict_cli download-model
+.\.venv\Scripts\python.exe -m backend.predict_cli image --input data/raw/images/real/face_real_001.jpg --output outputs/prediction-real.json
+.\.venv\Scripts\python.exe -m backend.predict_cli image --input data/raw/images/fake/face_fake_001.jpg --output outputs/prediction-fake.json
+```
+
+Nếu chưa có `.venv`, tạo môi trường bằng `python -m venv .venv` trước.
+Đường dẫn output phải chưa tồn tại. Có thể bỏ `--output` để chỉ in JSON.
+Lần đầu tải model cần Internet; inference chạy local, không tải ảnh người dùng lên dịch vụ ngoài.
+
+```python
+from backend.app.services.deepfake_detector import XceptionDetector, predict_image
+from backend.app.services.face_detector import YuNetDetector
+
+faces = YuNetDetector()
+classifier = XceptionDetector()  # khởi tạo một lần khi backend startup
+result = predict_image("input.jpg", faces, classifier)
+print(result["label"], result["fake_score"])
+```
+
+`fake_score = softmax(logits)[1]`; REAL=0, FAKE=1.
+`label`: REAL nếu score ≤0,30; FAKE nếu score ≥0,70; giữa hai ngưỡng là UNCERTAIN.
+`binary_label` dùng ngưỡng 0,50 để đối chiếu nhị phân; frontend dùng `label` để giữ UNCERTAIN.
+Không có mặt: INSUFFICIENT_DATA, label và score là null.
+Model thiếu/sai checksum hoặc inference lỗi: báo lỗi, không sinh điểm dự phòng.
+Điểm chưa được hiệu chỉnh thành xác suất. Ngưỡng khởi tạo chưa tune trên validation.
+
+T06 tự dùng **RGB 256×256, INTER_CUBIC, float32 NCHW, mean/std=0,5** theo checkpoint.
+Không đưa trực tiếp tensor 299×299 từ T05 vào model này.
+YuNet/crop vuông của dự án khác căn chỉnh mặt của DeepfakeBench; response ghi warning về khác biệt này.
+
+Chạy smoke evaluation trên 100 ảnh có nhãn, ghi cả kết quả sai:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_xception_samples.py --dataset data/raw --output outputs/t06-new-run
+```
+
+Ảnh giả trong ZIP là StyleGAN, khác miền FaceForensics++ dùng huấn luyện checkpoint.
+Đây là kiểm tra tích hợp, chưa phải đánh giá test độc lập cho T09.
+Lần chạy hiện tại: **46% accuracy nhị phân, recall FAKE 14%, 42/100 UNCERTAIN**.
+Chưa đạt chất lượng kết luận đáng tin cậy trên bộ ảnh này; xem [kết quả đầy đủ](docs/T06_VALIDATION.md).
 
 ## Chạy nhanh trên Windows / PowerShell
 
@@ -59,7 +113,7 @@ Không lưu tensor của frame không có mặt; `tensor_index` liên kết từ
 Các dữ liệu mẫu và trọng số không được đưa vào Git.
 Gọi hàm dịch vụ trực tiếp không ghi ảnh/video ra đĩa; CLI ghi đầu ra để kiểm tra và bàn giao.
 
-## Tích hợp cho Phát / T06
+## Dùng riêng đầu ra tiền xử lý T05
 
 ```python
 import numpy as np
@@ -73,7 +127,7 @@ result = preprocess_image("input.jpg", detector)
 if result.status == "READY":
     batch = np.stack([sample.tensor for sample in result.samples])
     # batch: float32 NCHW; torch.from_numpy(batch) khi tích hợp PyTorch.
-    # Chạy checkpoint deepfake thật ở T06/T07.
+    # Đây là tensor mặc định T05 299×299. Với Xception T06, dùng predict_image ở trên.
 else:
     # Map sang status INSUFFICIENT_DATA; label/fake_score để null.
     pass
@@ -86,7 +140,7 @@ Chi tiết contract, giới hạn và cách chiếu heatmap: [docs/T05_HANDOFF.m
 ## Cấu hình checkpoint
 
 Mặc định `mean=std=(0.5,0.5,0.5)` → [-1,1], RGB 299 × 299.
-Đây là cấu hình khởi tạo, **chưa xác nhận tương thích checkpoint Xception của nhóm**.
+Đây là cấu hình riêng của CLI T05. **Xception T06 dùng cấu hình 256×256 riêng đã ghi ở trên**.
 Tên kiến trúc Xception không đủ để quyết định normalization, crop hay interpolation.
 Khi chọn checkpoint, kiểm tra preprocessing trong mã inference/training đi kèm.
 

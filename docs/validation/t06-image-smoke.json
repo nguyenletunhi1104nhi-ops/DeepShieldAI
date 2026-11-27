@@ -1,0 +1,57 @@
+{
+  "created_at_utc": "2026-11-27T17:12:10.254806+00:00",
+  "model_version": "deepfakebench-xception-ffpp-c23-v1.0.1",
+  "checkpoint_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+  "preprocessing": {
+    "size": 256,
+    "margin": 0.2,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "min_face_size": 32,
+    "max_image_bytes": 10485760,
+    "max_video_bytes": 52428800,
+    "max_pixels": 25000000,
+    "sample_fps": 1.0,
+    "max_frames": 30,
+    "max_duration": 30.0,
+    "min_video_coverage": 0.5,
+    "min_valid_frames": 1,
+    "interpolation": "cubic"
+  },
+  "python": "3.13.2",
+  "device": "cpu",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "total": 100,
+  "successful": 100,
+  "statuses": {
+    "SUCCESS": 100
+  },
+  "labels": {
+    "REAL": 48,
+    "UNCERTAIN": 42,
+    "FAKE": 10
+  },
+  "binary_threshold": 0.5,
+  "confusion_matrix": {
+    "tn": 39,
+    "fp": 11,
+    "fn": 43,
+    "tp": 7
+  },
+  "binary_accuracy_all_inputs": 0.46,
+  "fake_precision": 0.3888888888888889,
+  "fake_recall": 0.14,
+  "fake_f1": 0.20588235294117646,
+  "three_state_accuracy_all_inputs": 0.24,
+  "confident_coverage_all_inputs": 0.58,
+  "mean_processing_ms": 1079.6851,
+  "note": "Smoke evaluation only; image fakes are StyleGAN, checkpoint trained on FF++ manipulations. Training overlap/identity independence unverified; not an independent benchmark. No thresholds fitted."
+}

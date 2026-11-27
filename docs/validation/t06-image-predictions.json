@@ -1,0 +1,902 @@
+[
+  {
+    "path": "images/real/face_real_001.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.14907003939151764,
+    "processing_ms": 1598.43
+  },
+  {
+    "path": "images/fake/face_fake_001.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.23378674685955048,
+    "processing_ms": 1194.15
+  },
+  {
+    "path": "images/real/face_real_002.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "FAKE",
+    "fake_score": 0.5839893221855164,
+    "processing_ms": 1188.29
+  },
+  {
+    "path": "images/fake/face_fake_002.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.05724896863102913,
+    "processing_ms": 1108.45
+  },
+  {
+    "path": "images/real/face_real_003.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "FAKE",
+    "binary_label": "FAKE",
+    "fake_score": 0.7179459929466248,
+    "processing_ms": 1120.71
+  },
+  {
+    "path": "images/fake/face_fake_003.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.028641508892178535,
+    "processing_ms": 1070.85
+  },
+  {
+    "path": "images/real/face_real_004.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.07193806767463684,
+    "processing_ms": 1185.75
+  },
+  {
+    "path": "images/fake/face_fake_004.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.21517935395240784,
+    "processing_ms": 1271.25
+  },
+  {
+    "path": "images/real/face_real_005.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.38712653517723083,
+    "processing_ms": 1036.21
+  },
+  {
+    "path": "images/fake/face_fake_005.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.054391298443078995,
+    "processing_ms": 1138.21
+  },
+  {
+    "path": "images/real/face_real_006.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.2634819746017456,
+    "processing_ms": 1049.97
+  },
+  {
+    "path": "images/fake/face_fake_006.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.46199938654899597,
+    "processing_ms": 991.74
+  },
+  {
+    "path": "images/real/face_real_007.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.4141010344028473,
+    "processing_ms": 968.31
+  },
+  {
+    "path": "images/fake/face_fake_007.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.46572181582450867,
+    "processing_ms": 1035.33
+  },
+  {
+    "path": "images/real/face_real_008.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.4840025305747986,
+    "processing_ms": 971.39
+  },
+  {
+    "path": "images/fake/face_fake_008.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.33107542991638184,
+    "processing_ms": 1074.16
+  },
+  {
+    "path": "images/real/face_real_009.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.31246450543403625,
+    "processing_ms": 1068.09
+  },
+  {
+    "path": "images/fake/face_fake_009.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.3090790808200836,
+    "processing_ms": 1053.48
+  },
+  {
+    "path": "images/real/face_real_010.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.4747033715248108,
+    "processing_ms": 1046.26
+  },
+  {
+    "path": "images/fake/face_fake_010.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.4842607080936432,
+    "processing_ms": 1080.82
+  },
+  {
+    "path": "images/real/face_real_011.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.1307908594608307,
+    "processing_ms": 1065.28
+  },
+  {
+    "path": "images/fake/face_fake_011.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.2635476589202881,
+    "processing_ms": 1079.9
+  },
+  {
+    "path": "images/real/face_real_012.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.39948487281799316,
+    "processing_ms": 1036.6
+  },
+  {
+    "path": "images/fake/face_fake_012.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.11417229473590851,
+    "processing_ms": 1010.89
+  },
+  {
+    "path": "images/real/face_real_013.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.4513510465621948,
+    "processing_ms": 1027.95
+  },
+  {
+    "path": "images/fake/face_fake_013.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.14927874505519867,
+    "processing_ms": 1083.82
+  },
+  {
+    "path": "images/real/face_real_014.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "FAKE",
+    "fake_score": 0.5605513453483582,
+    "processing_ms": 1073.5
+  },
+  {
+    "path": "images/fake/face_fake_014.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.19164463877677917,
+    "processing_ms": 1022.3
+  },
+  {
+    "path": "images/real/face_real_015.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.44947633147239685,
+    "processing_ms": 1114.05
+  },
+  {
+    "path": "images/fake/face_fake_015.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.2062646746635437,
+    "processing_ms": 973.29
+  },
+  {
+    "path": "images/real/face_real_016.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.26096799969673157,
+    "processing_ms": 1069.61
+  },
+  {
+    "path": "images/fake/face_fake_016.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.3075564503669739,
+    "processing_ms": 1072.28
+  },
+  {
+    "path": "images/real/face_real_017.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.20543137192726135,
+    "processing_ms": 1032.94
+  },
+  {
+    "path": "images/fake/face_fake_017.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.19919784367084503,
+    "processing_ms": 1017.12
+  },
+  {
+    "path": "images/real/face_real_018.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.3162247836589813,
+    "processing_ms": 1070.73
+  },
+  {
+    "path": "images/fake/face_fake_018.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.05898690223693848,
+    "processing_ms": 1072.73
+  },
+  {
+    "path": "images/real/face_real_019.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "FAKE",
+    "fake_score": 0.5503630042076111,
+    "processing_ms": 1087.8
+  },
+  {
+    "path": "images/fake/face_fake_019.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.43899598717689514,
+    "processing_ms": 1060.35
+  },
+  {
+    "path": "images/real/face_real_020.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.1487332582473755,
+    "processing_ms": 1055.49
+  },
+  {
+    "path": "images/fake/face_fake_020.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "FAKE",
+    "fake_score": 0.5595895648002625,
+    "processing_ms": 1105.82
+  },
+  {
+    "path": "images/real/face_real_021.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.20941713452339172,
+    "processing_ms": 1067.21
+  },
+  {
+    "path": "images/fake/face_fake_021.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.07203560322523117,
+    "processing_ms": 1106.69
+  },
+  {
+    "path": "images/real/face_real_022.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.2869411110877991,
+    "processing_ms": 1036.44
+  },
+  {
+    "path": "images/fake/face_fake_022.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.10977815836668015,
+    "processing_ms": 1049.16
+  },
+  {
+    "path": "images/real/face_real_023.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.4478329122066498,
+    "processing_ms": 1105.02
+  },
+  {
+    "path": "images/fake/face_fake_023.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.2900473177433014,
+    "processing_ms": 1279.19
+  },
+  {
+    "path": "images/real/face_real_024.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.42250391840934753,
+    "processing_ms": 1116.06
+  },
+  {
+    "path": "images/fake/face_fake_024.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.2120826095342636,
+    "processing_ms": 1184.1
+  },
+  {
+    "path": "images/real/face_real_025.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.2371237725019455,
+    "processing_ms": 1168.05
+  },
+  {
+    "path": "images/fake/face_fake_025.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.24512185156345367,
+    "processing_ms": 1159.11
+  },
+  {
+    "path": "images/real/face_real_026.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.4248042702674866,
+    "processing_ms": 986.18
+  },
+  {
+    "path": "images/fake/face_fake_026.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.11071448028087616,
+    "processing_ms": 1056.36
+  },
+  {
+    "path": "images/real/face_real_027.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.46418455243110657,
+    "processing_ms": 1080.4
+  },
+  {
+    "path": "images/fake/face_fake_027.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.026341527700424194,
+    "processing_ms": 1066.13
+  },
+  {
+    "path": "images/real/face_real_028.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.23244081437587738,
+    "processing_ms": 1081.38
+  },
+  {
+    "path": "images/fake/face_fake_028.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.09503167867660522,
+    "processing_ms": 1004.43
+  },
+  {
+    "path": "images/real/face_real_029.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.08270034193992615,
+    "processing_ms": 1063.03
+  },
+  {
+    "path": "images/fake/face_fake_029.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.41365981101989746,
+    "processing_ms": 1091.78
+  },
+  {
+    "path": "images/real/face_real_030.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "FAKE",
+    "binary_label": "FAKE",
+    "fake_score": 0.8348894715309143,
+    "processing_ms": 1075.26
+  },
+  {
+    "path": "images/fake/face_fake_030.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.4728124141693115,
+    "processing_ms": 1069.7
+  },
+  {
+    "path": "images/real/face_real_031.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "FAKE",
+    "binary_label": "FAKE",
+    "fake_score": 0.7727615833282471,
+    "processing_ms": 1059.63
+  },
+  {
+    "path": "images/fake/face_fake_031.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.3128184676170349,
+    "processing_ms": 1054.32
+  },
+  {
+    "path": "images/real/face_real_032.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.18758372962474823,
+    "processing_ms": 1081.61
+  },
+  {
+    "path": "images/fake/face_fake_032.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.25845932960510254,
+    "processing_ms": 1042.96
+  },
+  {
+    "path": "images/real/face_real_033.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.25079023838043213,
+    "processing_ms": 976.47
+  },
+  {
+    "path": "images/fake/face_fake_033.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.1059412956237793,
+    "processing_ms": 1025.8
+  },
+  {
+    "path": "images/real/face_real_034.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.31758344173431396,
+    "processing_ms": 994.87
+  },
+  {
+    "path": "images/fake/face_fake_034.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.45577844977378845,
+    "processing_ms": 999.34
+  },
+  {
+    "path": "images/real/face_real_035.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.14731034636497498,
+    "processing_ms": 1046.1
+  },
+  {
+    "path": "images/fake/face_fake_035.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "FAKE",
+    "fake_score": 0.6207554936408997,
+    "processing_ms": 1067.21
+  },
+  {
+    "path": "images/real/face_real_036.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.4837053120136261,
+    "processing_ms": 1074.46
+  },
+  {
+    "path": "images/fake/face_fake_036.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.21208637952804565,
+    "processing_ms": 1019.11
+  },
+  {
+    "path": "images/real/face_real_037.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "FAKE",
+    "binary_label": "FAKE",
+    "fake_score": 0.8076289892196655,
+    "processing_ms": 1029.02
+  },
+  {
+    "path": "images/fake/face_fake_037.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "FAKE",
+    "binary_label": "FAKE",
+    "fake_score": 0.9693642854690552,
+    "processing_ms": 1125.46
+  },
+  {
+    "path": "images/real/face_real_038.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "FAKE",
+    "fake_score": 0.6219126582145691,
+    "processing_ms": 1122.63
+  },
+  {
+    "path": "images/fake/face_fake_038.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "FAKE",
+    "binary_label": "FAKE",
+    "fake_score": 0.8739091753959656,
+    "processing_ms": 1150.46
+  },
+  {
+    "path": "images/real/face_real_039.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.22374029457569122,
+    "processing_ms": 1189.26
+  },
+  {
+    "path": "images/fake/face_fake_039.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.2023969441652298,
+    "processing_ms": 1057.05
+  },
+  {
+    "path": "images/real/face_real_040.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.29892876744270325,
+    "processing_ms": 1062.55
+  },
+  {
+    "path": "images/fake/face_fake_040.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "FAKE",
+    "binary_label": "FAKE",
+    "fake_score": 0.7722855806350708,
+    "processing_ms": 1130.2
+  },
+  {
+    "path": "images/real/face_real_041.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "FAKE",
+    "binary_label": "FAKE",
+    "fake_score": 0.9763240814208984,
+    "processing_ms": 1049.06
+  },
+  {
+    "path": "images/fake/face_fake_041.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.49910056591033936,
+    "processing_ms": 1064.99
+  },
+  {
+    "path": "images/real/face_real_042.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.1832612007856369,
+    "processing_ms": 1036.31
+  },
+  {
+    "path": "images/fake/face_fake_042.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.2940860092639923,
+    "processing_ms": 1051.48
+  },
+  {
+    "path": "images/real/face_real_043.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.40419015288352966,
+    "processing_ms": 1084.76
+  },
+  {
+    "path": "images/fake/face_fake_043.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.46982038021087646,
+    "processing_ms": 1049.5
+  },
+  {
+    "path": "images/real/face_real_044.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.30762970447540283,
+    "processing_ms": 1016.94
+  },
+  {
+    "path": "images/fake/face_fake_044.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "FAKE",
+    "binary_label": "FAKE",
+    "fake_score": 0.7025936245918274,
+    "processing_ms": 1099.84
+  },
+  {
+    "path": "images/real/face_real_045.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.18350300192832947,
+    "processing_ms": 1032.76
+  },
+  {
+    "path": "images/fake/face_fake_045.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.19386081397533417,
+    "processing_ms": 1032.88
+  },
+  {
+    "path": "images/real/face_real_046.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "FAKE",
+    "fake_score": 0.5523161292076111,
+    "processing_ms": 1138.31
+  },
+  {
+    "path": "images/fake/face_fake_046.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.14219319820404053,
+    "processing_ms": 1175.5
+  },
+  {
+    "path": "images/real/face_real_047.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.20436465740203857,
+    "processing_ms": 1077.75
+  },
+  {
+    "path": "images/fake/face_fake_047.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.3425186574459076,
+    "processing_ms": 1099.16
+  },
+  {
+    "path": "images/real/face_real_048.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.4538474678993225,
+    "processing_ms": 1131.32
+  },
+  {
+    "path": "images/fake/face_fake_048.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.3743375539779663,
+    "processing_ms": 994.6
+  },
+  {
+    "path": "images/real/face_real_049.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "REAL",
+    "fake_score": 0.3773200809955597,
+    "processing_ms": 1112.48
+  },
+  {
+    "path": "images/fake/face_fake_049.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "REAL",
+    "binary_label": "REAL",
+    "fake_score": 0.02694026753306389,
+    "processing_ms": 1066.42
+  },
+  {
+    "path": "images/real/face_real_050.jpg",
+    "source_label": 0,
+    "status": "SUCCESS",
+    "label": "FAKE",
+    "binary_label": "FAKE",
+    "fake_score": 0.9351122975349426,
+    "processing_ms": 1059.27
+  },
+  {
+    "path": "images/fake/face_fake_050.jpg",
+    "source_label": 1,
+    "status": "SUCCESS",
+    "label": "UNCERTAIN",
+    "binary_label": "FAKE",
+    "fake_score": 0.573805570602417,
+    "processing_ms": 1056.69
+  }
+]

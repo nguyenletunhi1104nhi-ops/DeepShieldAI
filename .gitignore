@@ -5,5 +5,8 @@ __pycache__/
 data/
 outputs/
 backend/models/*.onnx
+backend/models/*.pth
+backend/models/*.pt
+backend/models/*.safetensors
 .env
 *.zip

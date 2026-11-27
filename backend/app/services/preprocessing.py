@@ -32,8 +32,11 @@ class PreprocessConfig:
     max_duration: float = 30.0
     min_video_coverage: float = 0.5
     min_valid_frames: int = 1
+    interpolation: str = 'auto'
 
     def __post_init__(self):
+        if self.interpolation not in {'auto', 'cubic'}:
+            raise ValueError('interpolation must be auto or cubic')
         if self.size < 1 or self.min_face_size < 1:
             raise ValueError('Image and face sizes must be positive')
         if not math.isfinite(self.margin) or not 0 <= self.margin <= 1:
@@ -130,7 +133,8 @@ def crop_face(bgr: np.ndarray, detection: Detection, config: PreprocessConfig) -
     padding = [max(0, -top), max(0, bottom-height), max(0, -left), max(0, right-width)]
     crop = bgr[y1:y2, x1:x2]
     crop = cv2.copyMakeBorder(crop, *padding, cv2.BORDER_REFLECT_101)
-    interpolation = cv2.INTER_AREA if side > config.size else cv2.INTER_LINEAR
+    interpolation = (cv2.INTER_CUBIC if config.interpolation == 'cubic' else
+                     cv2.INTER_AREA if side > config.size else cv2.INTER_LINEAR)
     rgb = cv2.cvtColor(cv2.resize(crop, (config.size, config.size), interpolation=interpolation), cv2.COLOR_BGR2RGB)
     blur = float(cv2.Laplacian(cv2.cvtColor(bgr[y1:y2, x1:x2], cv2.COLOR_BGR2GRAY), cv2.CV_64F).var())
     return FaceSample(rgb, normalize_rgb(rgb, config), {

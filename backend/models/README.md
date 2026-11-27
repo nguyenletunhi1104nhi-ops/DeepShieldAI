@@ -9,3 +9,12 @@ The service never downloads files during inference.
 - License: MIT; see the upstream model directory's LICENSE.
 - Weights are ignored by Git; use the checksum-verified downloader.
 - This detects faces. It is not the Xception deepfake classifier/checkpoint.
+
+## Xception deepfake classifier (T06)
+
+Run `python -m backend.predict_cli download-model` to download the separate
+DeepfakeBench v1.0.1 `xception_best.pth` checkpoint (FaceForensics++ c23).
+SHA256: `dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47`.
+Size: 87,763,531 bytes. State dict is loaded strictly with `weights_only=True`.
+Weights are ignored by Git. See `docs/T06_HANDOFF.md` for the 256×256 tensor
+contract and CC BY-NC 4.0 licensing; commercial use requires appropriate permission.
