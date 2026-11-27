@@ -1,0 +1,51 @@
+{
+  "total": 140,
+  "statuses": {
+    "READY": 134,
+    "ERROR": 6
+  },
+  "errors": {
+    "VIDEO_TOO_LONG": 6
+  },
+  "by_media_label_status": {
+    "image/label=0/READY": 50,
+    "image/label=1/READY": 50,
+    "video/label=0/READY": 16,
+    "video/label=0/ERROR": 4,
+    "video/label=1/READY": 18,
+    "video/label=1/ERROR": 2
+  },
+  "duplicate_files": 0,
+  "missing_split": 40,
+  "frames_sampled": 658,
+  "faces_saved": 658,
+  "elapsed_seconds": 44.487,
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "config": {
+    "size": 299,
+    "margin": 0.2,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "min_face_size": 32,
+    "max_image_bytes": 10485760,
+    "max_video_bytes": 52428800,
+    "max_pixels": 25000000,
+    "sample_fps": 1.0,
+    "max_frames": 30,
+    "max_duration": 30.0,
+    "min_video_coverage": 0.5,
+    "min_valid_frames": 1
+  },
+  "detector_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "note": "Preprocessing validation only. No deepfake classification or accuracy measurement.",
+  "split_note": "Source split preserved. Missing split/identity metadata does not establish test independence."
+}
