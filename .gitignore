@@ -8,5 +8,8 @@ backend/models/*.onnx
 backend/models/*.pth
 backend/models/*.pt
 backend/models/*.safetensors
+backend/models/ai-image-siglip-v1/
 .env
 *.zip
+frontend/node_modules/
+frontend/dist/

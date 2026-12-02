@@ -1,0 +1,17 @@
+{
+  "checkpoint_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+  "manifest_sha256": "a7605bba696f5e58b6ddbf6b79971bcf95c944c7f4a2ef2b7bd74460172cfb6e",
+  "mode": "reflect_vs_shift_inside",
+  "thresholds": {
+    "real_max": 0.3,
+    "fake_min": 0.7,
+    "binary": 0.5
+  },
+  "sampling_fps": 1,
+  "normalization": "h264_24fps_max720_crf20",
+  "face_retention_min": 0.999,
+  "detector_rerun": false,
+  "source": "previously observed SDFVD development validation",
+  "training_performed": false,
+  "production_default_changed": false
+}

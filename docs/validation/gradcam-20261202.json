@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-02",
+  "tests_passed": 47,
+  "frontend_build": "passed",
+  "real_checkpoints": [
+    {
+      "name": "siglip",
+      "score_error": 0.0,
+      "maps": [
+        {
+          "name": "Toàn ảnh",
+          "native_map_size_wh": [
+            14,
+            14
+          ],
+          "empty": false
+        }
+      ]
+    },
+    {
+      "name": "regional",
+      "score_error": 0.0,
+      "maps": [
+        {
+          "name": "eyes",
+          "native_map_size_wh": [
+            4,
+            2
+          ],
+          "empty": false
+        },
+        {
+          "name": "mouth",
+          "native_map_size_wh": [
+            4,
+            3
+          ],
+          "empty": true
+        }
+      ]
+    },
+    {
+      "name": "xception",
+      "score_error": 0.0,
+      "maps": [
+        {
+          "name": "Crop mặt",
+          "native_map_size_wh": [
+            8,
+            8
+          ],
+          "empty": false
+        }
+      ]
+    }
+  ],
+  "image_job_api": "3 real inference jobs passed; CAM available; score unchanged; model reused; deletion verified",
+  "browser_visual_qa": false,
+  "overlay_visual_qa": true,
+  "accuracy_improvement_claimed": false
+}

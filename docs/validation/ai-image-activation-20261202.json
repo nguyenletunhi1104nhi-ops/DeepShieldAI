@@ -1,0 +1,61 @@
+{
+  "benchmark": {
+    "model_version": "ateeqq-siglip-ai-image-60e8240-v1",
+    "total": 100,
+    "confusion_matrix": {
+      "tn": 29,
+      "fp": 21,
+      "fn": 25,
+      "tp": 25
+    },
+    "binary_accuracy": 0.54,
+    "uncertain": 3,
+    "wall_seconds": 55.4999880999967,
+    "scope": "Observed legacy 50 REAL/50 StyleGAN images; not an independent test",
+    "limitations": [
+      "Source labels inherited; rights/source verification incomplete.",
+      "Training-data overlap with external model unknown.",
+      "Does not establish accuracy on diffusion/screenshots/new generators."
+    ],
+    "training_performed": false,
+    "threshold_tuning": false,
+    "probability_calibrated": false
+  },
+  "api": {
+    "model_version": "ateeqq-siglip-ai-image-60e8240-v1",
+    "items": [
+      {
+        "input": "face_real_001.jpg",
+        "label": "AI_GENERATED",
+        "ai_score": 0.9965108036994934,
+        "benchmark_difference": 0.0
+      },
+      {
+        "input": "face_fake_001.jpg",
+        "label": "AI_GENERATED",
+        "ai_score": 0.9995591044425964,
+        "benchmark_difference": 0.0
+      },
+      {
+        "input": "smoke_no_face.png",
+        "label": "PHOTO_LIKE",
+        "ai_score": 0.005542334169149399,
+        "benchmark_difference": null
+      }
+    ],
+    "offline_inference": true,
+    "model_reused": true,
+    "job_deletion_verified": true,
+    "no_face_required": true,
+    "strict_model_state_loaded": true,
+    "probability_calibrated": false
+  },
+  "weight_import": {
+    "method": "same_volume_hard_link",
+    "sha256": "ab0b8cad7462a047ff4e2888cb4f11b1abe568d73ce07a2649a3f1541f73675f",
+    "bytes": 371567992,
+    "source_preserved": true
+  },
+  "frontend_build_passed": true,
+  "visual_browser_review_performed": false
+}

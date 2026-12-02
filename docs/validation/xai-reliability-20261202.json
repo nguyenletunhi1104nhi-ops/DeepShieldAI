@@ -1,0 +1,328 @@
+{
+  "model_version": "ateeqq-siglip-ai-image-60e8240-v1",
+  "checkpoint_sha256": "ab0b8cad7462a047ff4e2888cb4f11b1abe568d73ce07a2649a3f1541f73675f",
+  "thresholds_unchanged": true,
+  "source": {
+    "id": "face_real_001.jpg",
+    "path": "images/real/face_real_001.jpg",
+    "type": "image",
+    "label": "0",
+    "class_name": "REAL",
+    "source": "RajuFace/140k-Real-and-Fake-Faces",
+    "split": "test",
+    "sha256": "5c986f2f957d9d2cdfe77cebdabcbd5ccd780b9d0f0a62c7d674261077b7a40d",
+    "original_path": "",
+    "sha256_verified": true,
+    "ground_truth_independently_verified": false
+  },
+  "preprocessing": {
+    "rgb": true,
+    "resize": "224x224 PIL bilinear",
+    "normalization": "(RGB/255 - 0.5)/0.5",
+    "manual_vs_processor_max_error": 0.0,
+    "labels": {
+      "0": "ai",
+      "1": "hum"
+    }
+  },
+  "original_ai_score": 0.9965108036994934,
+  "direct_cam_check": {
+    "method": "Direct CAM; mean token contribution + classifier bias",
+    "target_logit": 4.77136754989624,
+    "reconstructed_logit": 4.77136754989624,
+    "logit_absolute_error": 0.0,
+    "normalized_map_max_absolute_error": 2.384185791015625e-07,
+    "equivalent_within_tolerance": true,
+    "tolerance": 0.0001
+  },
+  "inference_plus_explanation_seconds": 1.346426000003703,
+  "stability": [
+    {
+      "name": "original",
+      "ai_score": 0.9965108036994934,
+      "score_delta": 0.0,
+      "direct_cam_check": {
+        "method": "Direct CAM; mean token contribution + classifier bias",
+        "target_logit": 4.77136754989624,
+        "reconstructed_logit": 4.77136754989624,
+        "logit_absolute_error": 0.0,
+        "normalized_map_max_absolute_error": 2.384185791015625e-07,
+        "equivalent_within_tolerance": true,
+        "tolerance": 0.0001
+      }
+    },
+    {
+      "name": "resize_192_restore",
+      "ai_score": 0.997772753238678,
+      "score_delta": 0.0012619495391845703,
+      "direct_cam_check": {
+        "method": "Direct CAM; mean token contribution + classifier bias",
+        "target_logit": 4.836291790008545,
+        "reconstructed_logit": 4.836291313171387,
+        "logit_absolute_error": 4.76837158203125e-07,
+        "normalized_map_max_absolute_error": 2.980232238769531e-07,
+        "equivalent_within_tolerance": true,
+        "tolerance": 0.0001
+      }
+    },
+    {
+      "name": "brightness_1.05",
+      "ai_score": 0.9961346387863159,
+      "score_delta": -0.00037616491317749023,
+      "direct_cam_check": {
+        "method": "Direct CAM; mean token contribution + classifier bias",
+        "target_logit": 4.769901752471924,
+        "reconstructed_logit": 4.769901752471924,
+        "logit_absolute_error": 0.0,
+        "normalized_map_max_absolute_error": 3.5762786865234375e-07,
+        "equivalent_within_tolerance": true,
+        "tolerance": 0.0001
+      }
+    },
+    {
+      "name": "jpeg_70",
+      "ai_score": 8.578997949371114e-05,
+      "score_delta": -0.9964250137199997,
+      "direct_cam_check": {
+        "method": "Direct CAM; mean token contribution + classifier bias",
+        "target_logit": -2.873607873916626,
+        "reconstructed_logit": -2.873607873916626,
+        "logit_absolute_error": 0.0,
+        "normalized_map_max_absolute_error": 5.960464477539063e-08,
+        "equivalent_within_tolerance": true,
+        "tolerance": 0.0001
+      }
+    },
+    {
+      "name": "jpeg_40",
+      "ai_score": 6.556716107297689e-05,
+      "score_delta": -0.9964452365384204,
+      "direct_cam_check": {
+        "method": "Direct CAM; mean token contribution + classifier bias",
+        "target_logit": -3.016451120376587,
+        "reconstructed_logit": -3.016450881958008,
+        "logit_absolute_error": 2.384185791015625e-07,
+        "normalized_map_max_absolute_error": 2.384185791015625e-07,
+        "equivalent_within_tolerance": true,
+        "tolerance": 0.0001
+      }
+    }
+  ],
+  "source_label_reliability": {
+    "total": 100,
+    "brier_score": 0.449026827852515,
+    "positive_class_ece_10_equal_width_bins": 0.44862724536696985,
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 53,
+        "mean_ai_score": 0.008093933001255896,
+        "source_fake_fraction": 0.4716981132075472
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "count": 1,
+        "mean_ai_score": 0.4184454083442688,
+        "source_fake_fraction": 0.0
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "count": 2,
+        "mean_ai_score": 0.5636343955993652,
+        "source_fake_fraction": 0.5
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "count": 1,
+        "mean_ai_score": 0.7893069982528687,
+        "source_fake_fraction": 1.0
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 2,
+        "mean_ai_score": 0.8649290204048157,
+        "source_fake_fraction": 0.5
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "count": 41,
+        "mean_ai_score": 0.9952545791137509,
+        "source_fake_fraction": 0.5365853658536586
+      }
+    ],
+    "confusion_matrix": {
+      "TN": 29,
+      "FP": 21,
+      "FN": 25,
+      "TP": 25
+    },
+    "independent_test": false,
+    "label_status": "metadata labels; origin not independently verified",
+    "interpretation": "Exploratory statistics only; source FAKE images are StyleGAN, not a face-swap test."
+  },
+  "faithfulness_case_study": {
+    "sample_count": 1,
+    "patch_size": 16,
+    "mask_baseline_rgb": [
+      128,
+      128,
+      128
+    ],
+    "seed": 42,
+    "curves": [
+      {
+        "order": "cam_descending",
+        "fractions": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "deletion_scores": [
+          0.9965108036994934,
+          0.0025443085469305515,
+          0.0019746979232877493,
+          0.0026650524232536554,
+          0.9988116025924683
+        ],
+        "insertion_scores": [
+          0.9988116025924683,
+          0.9990180730819702,
+          0.9994997978210449,
+          0.9982811212539673,
+          0.9965108036994934
+        ],
+        "deletion_auc": 0.2512113155098632,
+        "insertion_auc": 0.9986150488257408
+      },
+      {
+        "order": "cam_ascending",
+        "fractions": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "deletion_scores": [
+          0.9965108036994934,
+          0.9982811212539673,
+          0.9994997978210449,
+          0.9990180730819702,
+          0.9988116025924683
+        ],
+        "insertion_scores": [
+          0.9988116025924683,
+          0.0026650524232536554,
+          0.0019746979232877493,
+          0.0025443085469305515,
+          0.9965108036994934
+        ],
+        "deletion_auc": 0.9986150488257408,
+        "insertion_auc": 0.2512113155098632
+      },
+      {
+        "order": "random_0",
+        "fractions": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "deletion_scores": [
+          0.9965108036994934,
+          0.9985777139663696,
+          0.9983310103416443,
+          0.9936488270759583,
+          0.9988116025924683
+        ],
+        "insertion_scores": [
+          0.9988116025924683,
+          0.9969499707221985,
+          0.9983232617378235,
+          0.998108983039856,
+          0.9965108036994934
+        ],
+        "deletion_auc": 0.9970546886324883,
+        "insertion_auc": 0.9977608546614647
+      },
+      {
+        "order": "random_1",
+        "fractions": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "deletion_scores": [
+          0.9965108036994934,
+          0.9982045888900757,
+          0.9976032376289368,
+          0.998504638671875,
+          0.9988116025924683
+        ],
+        "insertion_scores": [
+          0.9988116025924683,
+          0.9951642751693726,
+          0.998971700668335,
+          0.9983493089675903,
+          0.9965108036994934
+        ],
+        "deletion_auc": 0.9979934170842171,
+        "insertion_auc": 0.9975366219878197
+      },
+      {
+        "order": "random_2",
+        "fractions": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "deletion_scores": [
+          0.9965108036994934,
+          0.9977510571479797,
+          0.9978739023208618,
+          0.9985823631286621,
+          0.9988116025924683
+        ],
+        "insertion_scores": [
+          0.9988116025924683,
+          0.9933496117591858,
+          0.9990934133529663,
+          0.9979227185249329,
+          0.9965108036994934
+        ],
+        "deletion_auc": 0.9979671314358711,
+        "insertion_auc": 0.9970067366957664
+      }
+    ],
+    "masking_can_be_out_of_distribution": true,
+    "interpretation": "Lower deletion AUC and higher insertion AUC are favorable relative to random; one mislabeled-or-false-positive case cannot validate localization or general faithfulness."
+  },
+  "limitations": [
+    "No independent test or edit masks available.",
+    "No calibration fitting, threshold change or checkpoint update.",
+    "Source-label metrics use the already observed 100-image development set."
+  ],
+  "verification": {
+    "tests": 57,
+    "frontend_build": "passed",
+    "browser_image_viewer": "verified original/heatmap/overlay and opacity 0/100; Direct CAM check visible",
+    "browser_video_viewer": "not rechecked in this upgrade",
+    "roi_mapping": "coordinate-image test passed",
+    "ttl_and_explicit_delete": "API tests passed; registry and files removed",
+    "independent_test_available": false,
+    "localization_masks_available": false
+  }
+}

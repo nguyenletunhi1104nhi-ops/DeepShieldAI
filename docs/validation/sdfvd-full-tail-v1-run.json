@@ -1,0 +1,42 @@
+{
+  "mode": "full_face_conv4_and_head_finetune",
+  "seed": 42,
+  "epochs_max": 3,
+  "batch_size": 8,
+  "prefix_batch_size": 2,
+  "conv4_lr": 1e-05,
+  "head_lr": 0.0001,
+  "weight_decay": 0.0001,
+  "all_batchnorm_stats_and_affine_frozen": true,
+  "augmentation": false,
+  "pretrained_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+  "source_region_manifest_sha256": "5edb0bacd43a0cac74846edd87a25f7f03f0aea71535882c7b14a04c68461207",
+  "split_manifest_sha256": {
+    "train": "194bc05f710b6d3444e66b2395e68f1e7b6fd30dc219a63337906cf5ad478e7c",
+    "val": "a7605bba696f5e58b6ddbf6b79971bcf95c944c7f4a2ef2b7bd74460172cfb6e"
+  },
+  "counts": {
+    "train": {
+      "crops": 317,
+      "videos": 84
+    },
+    "val": {
+      "crops": 83,
+      "videos": 22
+    }
+  },
+  "selection": "validation VIDEO log loss, includes original epoch zero; patience 2",
+  "crop_policy": "original reflect square margin .2; shift ablation did not improve frozen checkpoint",
+  "thresholds": {
+    "real_max": 0.3,
+    "fake_min": 0.7,
+    "binary": 0.5
+  },
+  "test_available": false,
+  "production_updated": false,
+  "limitations": [
+    "SDFVD development validation already observed; not independent final test.",
+    "Pair/scene-disjoint split, identity/donor separation unverified.",
+    "Weak video labels inherited by frames; no MoMo/FF++ training."
+  ]
+}

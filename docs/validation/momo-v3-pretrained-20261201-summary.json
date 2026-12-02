@@ -1,0 +1,113 @@
+{
+  "purpose": "development regression, not an independent accuracy benchmark",
+  "total_inputs": 142,
+  "by_media_type": {
+    "video": {
+      "total_inputs": 42,
+      "scored_inputs": 41,
+      "scored_coverage": 0.9761904761904762,
+      "status_counts": {
+        "SUCCESS": 41,
+        "INSUFFICIENT_DATA": 1
+      },
+      "label_or_status_counts": {
+        "FAKE": 19,
+        "UNCERTAIN": 22,
+        "INSUFFICIENT_DATA": 1
+      },
+      "decisions_by_source_label": {
+        "REAL": {
+          "inputs": 21,
+          "REAL": 0,
+          "FAKE": 12,
+          "UNCERTAIN": 8,
+          "INSUFFICIENT_DATA": 1,
+          "ERROR": 0
+        },
+        "FAKE": {
+          "inputs": 21,
+          "REAL": 0,
+          "FAKE": 7,
+          "UNCERTAIN": 14,
+          "INSUFFICIENT_DATA": 0,
+          "ERROR": 0
+        }
+      },
+      "binary_confusion_matrix_scored_only": {
+        "tn": 5,
+        "fp": 15,
+        "fn": 3,
+        "tp": 18
+      },
+      "binary_accuracy_scored_only": 0.5609756097560976,
+      "binary_balanced_accuracy_scored_only": 0.5535714285714286,
+      "binary_fake_recall_scored_only": 0.8571428571428571,
+      "binary_real_specificity_scored_only": 0.25,
+      "confident_inputs": 19,
+      "confident_coverage_all_inputs": 0.4523809523809524,
+      "confident_accuracy_scored_confident_only": 0.3684210526315789,
+      "fake_alert_rate_all_fake_inputs": 0.3333333333333333,
+      "false_alert_rate_all_real_inputs": 0.5714285714285714
+    },
+    "image": {
+      "total_inputs": 100,
+      "scored_inputs": 100,
+      "scored_coverage": 1.0,
+      "status_counts": {
+        "SUCCESS": 100
+      },
+      "label_or_status_counts": {
+        "REAL": 48,
+        "UNCERTAIN": 42,
+        "FAKE": 10
+      },
+      "decisions_by_source_label": {
+        "REAL": {
+          "inputs": 50,
+          "REAL": 20,
+          "FAKE": 6,
+          "UNCERTAIN": 24,
+          "INSUFFICIENT_DATA": 0,
+          "ERROR": 0
+        },
+        "FAKE": {
+          "inputs": 50,
+          "REAL": 28,
+          "FAKE": 4,
+          "UNCERTAIN": 18,
+          "INSUFFICIENT_DATA": 0,
+          "ERROR": 0
+        }
+      },
+      "binary_confusion_matrix_scored_only": {
+        "tn": 39,
+        "fp": 11,
+        "fn": 43,
+        "tp": 7
+      },
+      "binary_accuracy_scored_only": 0.46,
+      "binary_balanced_accuracy_scored_only": 0.46,
+      "binary_fake_recall_scored_only": 0.14,
+      "binary_real_specificity_scored_only": 0.78,
+      "confident_inputs": 58,
+      "confident_coverage_all_inputs": 0.58,
+      "confident_accuracy_scored_confident_only": 0.41379310344827586,
+      "fake_alert_rate_all_fake_inputs": 0.08,
+      "false_alert_rate_all_real_inputs": 0.12
+    }
+  },
+  "wall_seconds": 886.43,
+  "training_performed": false,
+  "threshold_tuning_performed": false,
+  "production_model_updated": false,
+  "archive_sha256": "46004957757cc9b99ed6a4bce6fec87ed7ee43f786531b42cbc0c330947d97bc",
+  "checkpoint_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+  "limitations": [
+    "Custom video reference labels are not independently verified camera authenticity.",
+    "The images are legacy REAL/StyleGAN; videos are face swaps. Metrics must be reported separately.",
+    "Same donor/target identities may be reused; the collection has already been used for development.",
+    "Conditional binary accuracy includes UNCERTAIN scores thresholded at 0.5; it is not GUI confident-decision accuracy.",
+    "Unsupported/error inputs remain in coverage and class decision counts.",
+    "Single-face policy and 1fps sampling can miss short or occluded manipulations."
+  ]
+}

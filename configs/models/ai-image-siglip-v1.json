@@ -1,0 +1,18 @@
+{
+  "model_version": "ateeqq-siglip-ai-image-60e8240-v1",
+  "weight_sha256": "ab0b8cad7462a047ff4e2888cb4f11b1abe568d73ce07a2649a3f1541f73675f",
+  "local_evaluation": {
+    "scope": "Observed legacy 50 REAL/50 StyleGAN images; not an independent test",
+    "total": 100,
+    "binary_accuracy": 0.54,
+    "confusion_matrix": {
+      "tn": 29,
+      "fp": 21,
+      "fn": 25,
+      "tp": 25
+    },
+    "uncertain": 3,
+    "independent_test": false,
+    "metadata_sha256": "b62048b0963c331399a90335fb4274b57937952f9092df93d1d2ae7d8d0077b9"
+  }
+}

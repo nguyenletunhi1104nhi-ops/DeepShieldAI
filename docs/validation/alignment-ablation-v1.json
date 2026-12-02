@@ -1,0 +1,769 @@
+{
+  "purpose": "fixed six-clip diagnostic ablation; not independent validation/test",
+  "checkpoint": "deepfakebench-xception-ffpp-c23-v1.0.1",
+  "changed_factor": "square crop versus YuNet 5-point alignment",
+  "fixed_factors": [
+    "same normalized video bytes",
+    "same frame indices",
+    "same detections",
+    "same checkpoint",
+    "same thresholds",
+    "same RGB/normalization"
+  ],
+  "clips": [
+    {
+      "id": "video_real_001.mp4",
+      "source_label": 0,
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_seconds": 0.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.006292018573731184,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.01832745037972927,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 78,
+          "timestamp_seconds": 3.25,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.0438225157558918,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.10481655597686768,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 157,
+          "timestamp_seconds": 6.5417,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.050712984055280685,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.2577478289604187,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 235,
+          "timestamp_seconds": 9.7917,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.12684917449951172,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.28394606709480286,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 314,
+          "timestamp_seconds": 13.0833,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.11959666758775711,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.5443373918533325,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 393,
+          "timestamp_seconds": 16.375,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.37620487809181213,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.6218891739845276,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        }
+      ],
+      "square": {
+        "mean_common_frame_score": 0.12057970642733078,
+        "common_frames_scored": 6,
+        "diagnostic_label": "REAL"
+      },
+      "yunet_5pt": {
+        "mean_common_frame_score": 0.3051774113749464,
+        "common_frames_scored": 6,
+        "diagnostic_label": "UNCERTAIN"
+      }
+    },
+    {
+      "id": "video_real_009.mp4",
+      "source_label": 0,
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_seconds": 0.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.005686813034117222,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.018835753202438354,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 64,
+          "timestamp_seconds": 2.6667,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.013119054026901722,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.0801488384604454,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 128,
+          "timestamp_seconds": 5.3333,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.8581645488739014,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.9080617427825928,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 192,
+          "timestamp_seconds": 8.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.3103283941745758,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.26092490553855896,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 256,
+          "timestamp_seconds": 10.6667,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.03817391395568848,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.025524286553263664,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 320,
+          "timestamp_seconds": 13.3333,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.0798339992761612,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.3794156312942505,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        }
+      ],
+      "square": {
+        "mean_common_frame_score": 0.21755112055689096,
+        "common_frames_scored": 6,
+        "diagnostic_label": "REAL"
+      },
+      "yunet_5pt": {
+        "mean_common_frame_score": 0.2788185263052583,
+        "common_frames_scored": 6,
+        "diagnostic_label": "REAL"
+      }
+    },
+    {
+      "id": "video_real_010.mp4",
+      "source_label": 0,
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_seconds": 0.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.07621384412050247,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.16139236092567444,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 73,
+          "timestamp_seconds": 3.0417,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.42015475034713745,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.6799612045288086,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 147,
+          "timestamp_seconds": 6.125,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.11125656962394714,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.2369493842124939,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 221,
+          "timestamp_seconds": 9.2083,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.4530443549156189,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.6918585300445557,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 295,
+          "timestamp_seconds": 12.2917,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.33505770564079285,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.30708298087120056,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 369,
+          "timestamp_seconds": 15.375,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.3125263452529907,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.2872004210948944,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        }
+      ],
+      "square": {
+        "mean_common_frame_score": 0.2847089283168316,
+        "common_frames_scored": 6,
+        "diagnostic_label": "REAL"
+      },
+      "yunet_5pt": {
+        "mean_common_frame_score": 0.39407414694627124,
+        "common_frames_scored": 6,
+        "diagnostic_label": "UNCERTAIN"
+      }
+    },
+    {
+      "id": "video_fake_001.mp4",
+      "source_label": 1,
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_seconds": 0.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.793030858039856,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.9321087002754211,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 53,
+          "timestamp_seconds": 2.2083,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.3806036412715912,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.8527854084968567,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 106,
+          "timestamp_seconds": 4.4167,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.7885114550590515,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.9466307163238525,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 159,
+          "timestamp_seconds": 6.625,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.9386336207389832,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.9211738705635071,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 212,
+          "timestamp_seconds": 8.8333,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.6472376585006714,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.6292804479598999,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 265,
+          "timestamp_seconds": 11.0417,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.878230094909668,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.9300498366355896,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        }
+      ],
+      "square": {
+        "mean_common_frame_score": 0.7377078880866369,
+        "common_frames_scored": 6,
+        "diagnostic_label": "FAKE"
+      },
+      "yunet_5pt": {
+        "mean_common_frame_score": 0.8686714967091879,
+        "common_frames_scored": 6,
+        "diagnostic_label": "FAKE"
+      }
+    },
+    {
+      "id": "video_fake_008.mp4",
+      "source_label": 1,
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_seconds": 0.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.4662172496318817,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.8444182276725769,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 24,
+          "timestamp_seconds": 1.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.43218353390693665,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.7547597289085388,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 48,
+          "timestamp_seconds": 2.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.43151938915252686,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.7282320261001587,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 72,
+          "timestamp_seconds": 3.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.8986772298812866,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.9716886878013611,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 96,
+          "timestamp_seconds": 4.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.3979490399360657,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.6474289298057556,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 121,
+          "timestamp_seconds": 5.0417,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.05237171798944473,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.18164944648742676,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        }
+      ],
+      "square": {
+        "mean_common_frame_score": 0.4464863600830237,
+        "common_frames_scored": 6,
+        "diagnostic_label": "UNCERTAIN"
+      },
+      "yunet_5pt": {
+        "mean_common_frame_score": 0.6880295077959696,
+        "common_frames_scored": 6,
+        "diagnostic_label": "UNCERTAIN"
+      }
+    },
+    {
+      "id": "video_fake_014.mp4",
+      "source_label": 1,
+      "frames": [
+        {
+          "frame_index": 0,
+          "timestamp_seconds": 0.0,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.009349426254630089,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.03241553157567978,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 79,
+          "timestamp_seconds": 3.2917,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.040243539959192276,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.02928844280540943,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 159,
+          "timestamp_seconds": 6.625,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.10850640386343002,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.2837129831314087,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 238,
+          "timestamp_seconds": 9.9167,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.4149124324321747,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.6150222420692444,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 318,
+          "timestamp_seconds": 13.25,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.088076151907444,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.10713382065296173,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        },
+        {
+          "frame_index": 398,
+          "timestamp_seconds": 16.5833,
+          "square": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.07774324715137482,
+            "warnings": []
+          },
+          "yunet_5pt": {
+            "status": "READY",
+            "faces_detected": 1,
+            "fake_score": 0.2837737500667572,
+            "warnings": [
+              "YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS"
+            ]
+          }
+        }
+      ],
+      "square": {
+        "mean_common_frame_score": 0.12313853359470765,
+        "common_frames_scored": 6,
+        "diagnostic_label": "REAL"
+      },
+      "yunet_5pt": {
+        "mean_common_frame_score": 0.2252244617169102,
+        "common_frames_scored": 6,
+        "diagnostic_label": "REAL"
+      }
+    }
+  ],
+  "wall_seconds": 94.39,
+  "limitations": [
+    "Six chosen debugging clips overlap previously inspected data; no claim of generalization.",
+    "YuNet landmarks differ from dlib points in original preprocessing.",
+    "Means use common valid frames, not full-video production aggregation.",
+    "No threshold tuning and no weights changed. Default square pipeline is retained."
+  ],
+  "normalization": "H264 24fps max720 CRF20, 2 FFmpeg threads; one normalized file reused for both variants",
+  "technical_tests_passed": 59,
+  "decision": "Keep square as default; experimental alignment did not resolve fake_014 and increased uncertainty on two REAL-source clips."
+}

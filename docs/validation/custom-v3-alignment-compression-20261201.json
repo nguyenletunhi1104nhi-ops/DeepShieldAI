@@ -1,0 +1,2739 @@
+{
+  "report": {
+    "scope": "Five observed development pairs; diagnostic only, not independent test",
+    "checkpoint_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+    "alignment_variant": "YuNet five-point similarity, scale 1.3; not dlib reproduction",
+    "compression_variant": "One extra libx264 fast CRF18 yuv420p encode of existing REAL export, no scale/fps filter",
+    "fixed_factors": [
+      "checkpoint",
+      "source frame indices",
+      "RGB normalization",
+      "fixed 0.5 binary threshold",
+      "alignment: identical decoded frame and saved landmarks",
+      "compression: original saved crop geometry, reflection border and cubic resize"
+    ],
+    "baseline": {
+      "videos": 10,
+      "video_log_loss": 1.1040067082444338,
+      "binary_accuracy": 0.4,
+      "balanced_accuracy": 0.4,
+      "real_recall": 0.0,
+      "fake_recall": 0.8,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 5,
+        "fn": 1,
+        "tp": 4
+      },
+      "outcomes": {
+        "UNCERTAIN": 3,
+        "FAKE": 7
+      },
+      "predictions": [
+        {
+          "source_video_id": "fake_001.mp4",
+          "source_label": 1,
+          "fake_score": 0.492090035478274,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "fake_002.mp4",
+          "source_label": 1,
+          "fake_score": 0.7821179209277034,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_003.mp4",
+          "source_label": 1,
+          "fake_score": 0.8516798540949821,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_004.mp4",
+          "source_label": 1,
+          "fake_score": 0.5897095277905464,
+          "label": "UNCERTAIN",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_005.mp4",
+          "source_label": 1,
+          "fake_score": 0.6245691017671064,
+          "label": "UNCERTAIN",
+          "crops": 11
+        },
+        {
+          "source_video_id": "real_001.mp4",
+          "source_label": 0,
+          "fake_score": 0.7748058130343755,
+          "label": "FAKE",
+          "crops": 15
+        },
+        {
+          "source_video_id": "real_002.mp4",
+          "source_label": 0,
+          "fake_score": 0.7634881408885121,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "real_003.mp4",
+          "source_label": 0,
+          "fake_score": 0.9063282832503319,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "real_004.mp4",
+          "source_label": 0,
+          "fake_score": 0.739486743696034,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "real_005.mp4",
+          "source_label": 0,
+          "fake_score": 0.8977414667606354,
+          "label": "FAKE",
+          "crops": 11
+        }
+      ]
+    },
+    "videos": [
+      {
+        "video": "fake_001.mp4",
+        "source_label": 1,
+        "source_sha256": "00ca5ea6909f42c66dd9c6538a8800b9307f4a01136fca7505ee8a14efa292e4",
+        "alignment_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.29449284076690674,
+            "status": "READY",
+            "alignment_border_fraction": 0.1416,
+            "aligned_score": 0.2433294802904129
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.7401084303855896,
+            "status": "READY",
+            "alignment_border_fraction": 0.0234,
+            "aligned_score": 0.9309450387954712
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.6713466048240662,
+            "status": "READY",
+            "alignment_border_fraction": 0.0465,
+            "aligned_score": 0.9151223301887512
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.2065153568983078,
+            "status": "READY",
+            "alignment_border_fraction": 0.0889,
+            "aligned_score": 0.38878148794174194
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.19158393144607544,
+            "status": "READY",
+            "alignment_border_fraction": 0.0943,
+            "aligned_score": 0.7164984941482544
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.5145485997200012,
+            "status": "READY",
+            "alignment_border_fraction": 0.0002,
+            "aligned_score": 0.8967288732528687
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.6923379302024841,
+            "status": "READY",
+            "alignment_border_fraction": 0.0271,
+            "aligned_score": 0.8840411305427551
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.6236222386360168,
+            "status": "READY",
+            "alignment_border_fraction": 0.0651,
+            "aligned_score": 0.9251465201377869
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.6357121467590332,
+            "status": "READY",
+            "alignment_border_fraction": 0.0448,
+            "aligned_score": 0.6969149708747864
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.2948760688304901,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.7356957793235779
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.8405606746673584,
+            "status": "READY",
+            "alignment_border_fraction": 0.0522,
+            "aligned_score": 0.9738765954971313
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.8597339391708374,
+            "status": "READY",
+            "alignment_border_fraction": 0.1415,
+            "aligned_score": 0.8759826421737671
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.0649276077747345,
+            "status": "READY",
+            "alignment_border_fraction": 0.2151,
+            "aligned_score": 0.27976951003074646
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.4766142666339874,
+            "status": "READY",
+            "alignment_border_fraction": 0.0014,
+            "aligned_score": 0.6788944005966187
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.27436989545822144,
+            "status": "READY",
+            "alignment_border_fraction": 0.0999,
+            "aligned_score": 0.6726846694946289
+          }
+        ],
+        "compression_frames": [],
+        "alignment_common_baseline": {
+          "videos": 1,
+          "video_log_loss": 0.709093580292511,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": null,
+          "fake_recall": 0.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 1,
+            "tp": 0
+          },
+          "outcomes": {
+            "UNCERTAIN": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_001.mp4",
+              "source_label": 1,
+              "fake_score": 0.492090035478274,
+              "label": "UNCERTAIN",
+              "crops": 15
+            }
+          ]
+        },
+        "alignment_common_variant": {
+          "videos": 1,
+          "video_log_loss": 0.3271705192006478,
+          "binary_accuracy": 1.0,
+          "balanced_accuracy": null,
+          "real_recall": null,
+          "fake_recall": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "tp": 1
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_001.mp4",
+              "source_label": 1,
+              "fake_score": 0.7209607948859532,
+              "label": "FAKE",
+              "crops": 15
+            }
+          ]
+        }
+      },
+      {
+        "video": "fake_002.mp4",
+        "source_label": 1,
+        "source_sha256": "f0af3f86011844386a80f952f9d09a8ea1af8c3c01c4acc79592510946699e31",
+        "alignment_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.17439314723014832,
+            "status": "READY",
+            "alignment_border_fraction": 0.0118,
+            "aligned_score": 0.3956131637096405
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.9720640778541565,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9951328635215759
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.9249905347824097,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9920986890792847
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.9563312530517578,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9636812210083008
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.6790630221366882,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9522642493247986
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.8335707187652588,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.8461135029792786
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.6756788492202759,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9623099565505981
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.16628505289554596,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.8116759061813354
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.5423644185066223,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.5258491635322571
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.9684945940971375,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9610931277275085
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.8746197819709778,
+            "status": "READY",
+            "alignment_border_fraction": 0.0105,
+            "aligned_score": 0.8260805010795593
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.9403858184814453,
+            "status": "READY",
+            "alignment_border_fraction": 0.0676,
+            "aligned_score": 0.9466875791549683
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.9986911416053772,
+            "status": "READY",
+            "alignment_border_fraction": 0.0104,
+            "aligned_score": 0.9992734789848328
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.991454005241394,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9921368360519409
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.9827835559844971,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9637179970741272
+          },
+          {
+            "frame_index": 360,
+            "baseline_score": 0.8327167630195618,
+            "status": "READY",
+            "alignment_border_fraction": 0.0236,
+            "aligned_score": 0.8838151693344116
+          }
+        ],
+        "compression_frames": [],
+        "alignment_common_baseline": {
+          "videos": 1,
+          "video_log_loss": 0.24574975577990602,
+          "binary_accuracy": 1.0,
+          "balanced_accuracy": null,
+          "real_recall": null,
+          "fake_recall": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "tp": 1
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_002.mp4",
+              "source_label": 1,
+              "fake_score": 0.7821179209277034,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "alignment_common_variant": {
+          "videos": 1,
+          "video_log_loss": 0.13227907672134656,
+          "binary_accuracy": 1.0,
+          "balanced_accuracy": null,
+          "real_recall": null,
+          "fake_recall": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "tp": 1
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_002.mp4",
+              "source_label": 1,
+              "fake_score": 0.8760964628309011,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        }
+      },
+      {
+        "video": "fake_003.mp4",
+        "source_label": 1,
+        "source_sha256": "44063c1bd768eb2bda46c6eeb064afeec15e2ab7e550720126ff1ca41a5c0e55",
+        "alignment_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.9984546899795532,
+            "status": "READY",
+            "alignment_border_fraction": 0.111,
+            "aligned_score": 0.9983627200126648
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.9929870963096619,
+            "status": "READY",
+            "alignment_border_fraction": 0.0045,
+            "aligned_score": 0.9954173564910889
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.9797676801681519,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9943205118179321
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.9981434345245361,
+            "status": "READY",
+            "alignment_border_fraction": 0.1382,
+            "aligned_score": 0.9992669224739075
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.9971213936805725,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.996683657169342
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.784807562828064,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.3992702066898346
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.9487807750701904,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9971007704734802
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.6920241713523865,
+            "status": "READY",
+            "alignment_border_fraction": 0.025,
+            "aligned_score": 0.9145087599754333
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.7226611971855164,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9563701152801514
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.7770193219184875,
+            "status": "READY",
+            "alignment_border_fraction": 0.0186,
+            "aligned_score": 0.6602293252944946
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.9150819182395935,
+            "status": "READY",
+            "alignment_border_fraction": 0.0615,
+            "aligned_score": 0.9924976229667664
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.9858039617538452,
+            "status": "READY",
+            "alignment_border_fraction": 0.0015,
+            "aligned_score": 0.9982624650001526
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.6289083361625671,
+            "status": "READY",
+            "alignment_border_fraction": 0.0224,
+            "aligned_score": 0.7892662286758423
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.3401956558227539,
+            "status": "READY",
+            "alignment_border_fraction": 0.3713,
+            "aligned_score": 0.3204648494720459
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.990630567073822,
+            "status": "READY",
+            "alignment_border_fraction": 0.1121,
+            "aligned_score": 0.9928100109100342
+          },
+          {
+            "frame_index": 360,
+            "baseline_score": 0.8744899034500122,
+            "status": "READY",
+            "alignment_border_fraction": 0.0803,
+            "aligned_score": 0.9937520623207092
+          }
+        ],
+        "compression_frames": [],
+        "alignment_common_baseline": {
+          "videos": 1,
+          "video_log_loss": 0.16054458087206885,
+          "binary_accuracy": 1.0,
+          "balanced_accuracy": null,
+          "real_recall": null,
+          "fake_recall": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "tp": 1
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_003.mp4",
+              "source_label": 1,
+              "fake_score": 0.8516798540949821,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "alignment_common_variant": {
+          "videos": 1,
+          "video_log_loss": 0.13363257024109934,
+          "binary_accuracy": 1.0,
+          "balanced_accuracy": null,
+          "real_recall": null,
+          "fake_recall": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "tp": 1
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_003.mp4",
+              "source_label": 1,
+              "fake_score": 0.8749114740639925,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        }
+      },
+      {
+        "video": "fake_004.mp4",
+        "source_label": 1,
+        "source_sha256": "a187624cf68c8dd9cf0383c56bbe3ebd942e1791dd145843527ef4f89afbf9ab",
+        "alignment_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.1261439323425293,
+            "status": "READY",
+            "alignment_border_fraction": 0.0612,
+            "aligned_score": 0.1725848913192749
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.06586940586566925,
+            "status": "READY",
+            "alignment_border_fraction": 0.0329,
+            "aligned_score": 0.7524405121803284
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.8177424669265747,
+            "status": "READY",
+            "alignment_border_fraction": 0.0623,
+            "aligned_score": 0.93107670545578
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.8345056772232056,
+            "status": "READY",
+            "alignment_border_fraction": 0.0072,
+            "aligned_score": 0.9255585074424744
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.946154773235321,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9844580292701721
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.992297351360321,
+            "status": "READY",
+            "alignment_border_fraction": 0.0123,
+            "aligned_score": 0.9855344295501709
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.7157137393951416,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.936387836933136
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.901344358921051,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9714773893356323
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.48555588722229004,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.2955114245414734
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.7239400148391724,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.7734454274177551
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.46706727147102356,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9402884840965271
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.6158941984176636,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9696990847587585
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.9872106313705444,
+            "status": "READY",
+            "alignment_border_fraction": 0.0023,
+            "aligned_score": 0.9857389330863953
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.190499946475029,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.3217065632343292
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.2776297330856323,
+            "status": "READY",
+            "alignment_border_fraction": 0.1517,
+            "aligned_score": 0.5586986541748047
+          },
+          {
+            "frame_index": 360,
+            "baseline_score": 0.28778305649757385,
+            "status": "READY",
+            "alignment_border_fraction": 0.0499,
+            "aligned_score": 0.3822323679924011
+          }
+        ],
+        "compression_frames": [],
+        "alignment_common_baseline": {
+          "videos": 1,
+          "video_log_loss": 0.5281251890932351,
+          "binary_accuracy": 1.0,
+          "balanced_accuracy": null,
+          "real_recall": null,
+          "fake_recall": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "tp": 1
+          },
+          "outcomes": {
+            "UNCERTAIN": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_004.mp4",
+              "source_label": 1,
+              "fake_score": 0.5897095277905464,
+              "label": "UNCERTAIN",
+              "crops": 16
+            }
+          ]
+        },
+        "alignment_common_variant": {
+          "videos": 1,
+          "video_log_loss": 0.2971568802841682,
+          "binary_accuracy": 1.0,
+          "balanced_accuracy": null,
+          "real_recall": null,
+          "fake_recall": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "tp": 1
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_004.mp4",
+              "source_label": 1,
+              "fake_score": 0.7429274525493383,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        }
+      },
+      {
+        "video": "fake_005.mp4",
+        "source_label": 1,
+        "source_sha256": "d20eb4f2cddf856bbec9011a378e35d77abc0827b13152a2346727b2a1550b30",
+        "alignment_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.5910667181015015,
+            "status": "READY",
+            "alignment_border_fraction": 0.1104,
+            "aligned_score": 0.6857478618621826
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.6948624849319458,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9212936162948608
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.3276238441467285,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.6170227527618408
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.8169559836387634,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.8830906748771667
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.520347535610199,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.714771568775177
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.5459038019180298,
+            "status": "READY",
+            "alignment_border_fraction": 0.0001,
+            "aligned_score": 0.7283754348754883
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.5217598676681519,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.7472976446151733
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.5358302593231201,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.6601054072380066
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.8176854252815247,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9362543821334839
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.8621934652328491,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.8950528502464294
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.6360307335853577,
+            "status": "READY",
+            "alignment_border_fraction": 0.0144,
+            "aligned_score": 0.765117347240448
+          }
+        ],
+        "compression_frames": [],
+        "alignment_common_baseline": {
+          "videos": 1,
+          "video_log_loss": 0.47069330418946453,
+          "binary_accuracy": 1.0,
+          "balanced_accuracy": null,
+          "real_recall": null,
+          "fake_recall": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "tp": 1
+          },
+          "outcomes": {
+            "UNCERTAIN": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_005.mp4",
+              "source_label": 1,
+              "fake_score": 0.6245691017671064,
+              "label": "UNCERTAIN",
+              "crops": 11
+            }
+          ]
+        },
+        "alignment_common_variant": {
+          "videos": 1,
+          "video_log_loss": 0.25148111920836136,
+          "binary_accuracy": 1.0,
+          "balanced_accuracy": null,
+          "real_recall": null,
+          "fake_recall": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "tp": 1
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_005.mp4",
+              "source_label": 1,
+              "fake_score": 0.7776481400836598,
+              "label": "FAKE",
+              "crops": 11
+            }
+          ]
+        }
+      },
+      {
+        "video": "real_001.mp4",
+        "source_label": 0,
+        "source_sha256": "00983cb2672f31f23d5515ef5e4b932a7ef9afeec3c45ae03bd3383602868d3d",
+        "alignment_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.20138128101825714,
+            "status": "READY",
+            "alignment_border_fraction": 0.1278,
+            "aligned_score": 0.31278347969055176
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.31887829303741455,
+            "status": "READY",
+            "alignment_border_fraction": 0.0449,
+            "aligned_score": 0.5179778933525085
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.5713871717453003,
+            "status": "READY",
+            "alignment_border_fraction": 0.0669,
+            "aligned_score": 0.8568992018699646
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.7832397222518921,
+            "status": "READY",
+            "alignment_border_fraction": 0.1021,
+            "aligned_score": 0.8684090971946716
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.9873852729797363,
+            "status": "READY",
+            "alignment_border_fraction": 0.0873,
+            "aligned_score": 0.9846408367156982
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.9521427154541016,
+            "status": "READY",
+            "alignment_border_fraction": 0.0009,
+            "aligned_score": 0.9486899971961975
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.9839285612106323,
+            "status": "READY",
+            "alignment_border_fraction": 0.0413,
+            "aligned_score": 0.9702872633934021
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.9604616761207581,
+            "status": "READY",
+            "alignment_border_fraction": 0.0594,
+            "aligned_score": 0.9930928945541382
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.9791614413261414,
+            "status": "READY",
+            "alignment_border_fraction": 0.0764,
+            "aligned_score": 0.9936443567276001
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.8305790424346924,
+            "status": "READY",
+            "alignment_border_fraction": 0.0041,
+            "aligned_score": 0.963546872138977
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.7005361914634705,
+            "status": "READY",
+            "alignment_border_fraction": 0.055,
+            "aligned_score": 0.9156947135925293
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.8257194757461548,
+            "status": "READY",
+            "alignment_border_fraction": 0.1336,
+            "aligned_score": 0.9531161785125732
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.7804015874862671,
+            "status": "READY",
+            "alignment_border_fraction": 0.1917,
+            "aligned_score": 0.9622281789779663
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.8722313046455383,
+            "status": "READY",
+            "alignment_border_fraction": 0.0002,
+            "aligned_score": 0.6402668356895447
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.8746534585952759,
+            "status": "READY",
+            "alignment_border_fraction": 0.0817,
+            "aligned_score": 0.9304895401000977
+          }
+        ],
+        "compression_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.20138128101825714,
+            "compressed_score": 0.21765805780887604
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.31887829303741455,
+            "compressed_score": 0.3577597141265869
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.5713871717453003,
+            "compressed_score": 0.29435664415359497
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.7832397222518921,
+            "compressed_score": 0.6626406311988831
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.9873852729797363,
+            "compressed_score": 0.8038086295127869
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.9521427154541016,
+            "compressed_score": 0.830946683883667
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.9839285612106323,
+            "compressed_score": 0.9575667977333069
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.9604616761207581,
+            "compressed_score": 0.9210355877876282
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.9791614413261414,
+            "compressed_score": 0.6623974442481995
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.8305790424346924,
+            "compressed_score": 0.8306200504302979
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.7005361914634705,
+            "compressed_score": 0.3647584021091461
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.8257194757461548,
+            "compressed_score": 0.7890464067459106
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.7804015874862671,
+            "compressed_score": 0.9433450102806091
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.8722313046455383,
+            "compressed_score": 0.8122657537460327
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.8746534585952759,
+            "compressed_score": 0.937329113483429
+          }
+        ],
+        "alignment_common_baseline": {
+          "videos": 1,
+          "video_log_loss": 1.4907921958134134,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_001.mp4",
+              "source_label": 0,
+              "fake_score": 0.7748058130343755,
+              "label": "FAKE",
+              "crops": 15
+            }
+          ]
+        },
+        "alignment_common_variant": {
+          "videos": 1,
+          "video_log_loss": 1.9249559875093276,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_001.mp4",
+              "source_label": 0,
+              "fake_score": 0.8541178226470947,
+              "label": "FAKE",
+              "crops": 15
+            }
+          ]
+        },
+        "compression_control_sha256": "f55980ca5b40fe9cba3fa7928cf69c04e0bbd3f6e987518b5122e42ccb3e74c7",
+        "compression_baseline": {
+          "videos": 1,
+          "video_log_loss": 1.4907921958134134,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_001.mp4",
+              "source_label": 0,
+              "fake_score": 0.7748058130343755,
+              "label": "FAKE",
+              "crops": 15
+            }
+          ]
+        },
+        "compression_variant": {
+          "videos": 1,
+          "video_log_loss": 1.178854250428697,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "UNCERTAIN": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_001.mp4",
+              "source_label": 0,
+              "fake_score": 0.6923689951499303,
+              "label": "UNCERTAIN",
+              "crops": 15
+            }
+          ]
+        }
+      },
+      {
+        "video": "real_002.mp4",
+        "source_label": 0,
+        "source_sha256": "048e953661f9f4e6adf3d89ffc87c2cf0d7d34a83028539520eb9cd540fb2960",
+        "alignment_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.04574136435985565,
+            "status": "READY",
+            "alignment_border_fraction": 0.0005,
+            "aligned_score": 0.047461818903684616
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.6092560291290283,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.8595667481422424
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.7759773135185242,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.8895529508590698
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.9962943196296692,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9954581260681152
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.9813659191131592,
+            "status": "READY",
+            "alignment_border_fraction": 0.0035,
+            "aligned_score": 0.9966784715652466
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.6917973160743713,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.2806984484195709
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.9997215867042542,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9995571970939636
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.9956822395324707,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9928868412971497
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.9548858404159546,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9495813250541687
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.7672193050384521,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.969607949256897
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.9960117340087891,
+            "status": "READY",
+            "alignment_border_fraction": 0.0315,
+            "aligned_score": 0.9984878301620483
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.9133626222610474,
+            "status": "READY",
+            "alignment_border_fraction": 0.0714,
+            "aligned_score": 0.9668096303939819
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.9791776537895203,
+            "status": "READY",
+            "alignment_border_fraction": 0.026,
+            "aligned_score": 0.9739104509353638
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.8565360903739929,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9743253588676453
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.19429147243499756,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.33602267503738403
+          },
+          {
+            "frame_index": 360,
+            "baseline_score": 0.45848944783210754,
+            "status": "READY",
+            "alignment_border_fraction": 0.0426,
+            "aligned_score": 0.8983091711997986
+          }
+        ],
+        "compression_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.04574136435985565,
+            "compressed_score": 0.05144372954964638
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.6092560291290283,
+            "compressed_score": 0.6884623169898987
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.7759773135185242,
+            "compressed_score": 0.8970369696617126
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.9962943196296692,
+            "compressed_score": 0.9882412552833557
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.9813659191131592,
+            "compressed_score": 0.9885305762290955
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.6917973160743713,
+            "compressed_score": 0.6585927605628967
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.9997215867042542,
+            "compressed_score": 0.997955322265625
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.9956822395324707,
+            "compressed_score": 0.9935411214828491
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.9548858404159546,
+            "compressed_score": 0.9373995065689087
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.7672193050384521,
+            "compressed_score": 0.6813898086547852
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.9960117340087891,
+            "compressed_score": 0.9830001592636108
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.9133626222610474,
+            "compressed_score": 0.9285743832588196
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.9791776537895203,
+            "compressed_score": 0.934416651725769
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.8565360903739929,
+            "compressed_score": 0.9228538870811462
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.19429147243499756,
+            "compressed_score": 0.16565610468387604
+          },
+          {
+            "frame_index": 360,
+            "baseline_score": 0.45848944783210754,
+            "compressed_score": 0.3283464312553406
+          }
+        ],
+        "alignment_common_baseline": {
+          "videos": 1,
+          "video_log_loss": 1.4417569280727085,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_002.mp4",
+              "source_label": 0,
+              "fake_score": 0.7634881408885121,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "alignment_common_variant": {
+          "videos": 1,
+          "video_log_loss": 1.717898712781376,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_002.mp4",
+              "source_label": 0,
+              "fake_score": 0.8205571870785207,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "compression_control_sha256": "8ed3a11862fa44665faaa953d82acafda464b22c6a0aad7d18be50611c56bb4d",
+        "compression_baseline": {
+          "videos": 1,
+          "video_log_loss": 1.4417569280727085,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_002.mp4",
+              "source_label": 0,
+              "fake_score": 0.7634881408885121,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "compression_variant": {
+          "videos": 1,
+          "video_log_loss": 1.423332114638756,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_002.mp4",
+              "source_label": 0,
+              "fake_score": 0.7590900615323335,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        }
+      },
+      {
+        "video": "real_003.mp4",
+        "source_label": 0,
+        "source_sha256": "5c61d3543da061b9fd43345a03ff54a1d3c60027c6a2674880638fc31d0dda4e",
+        "alignment_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.9965357780456543,
+            "status": "READY",
+            "alignment_border_fraction": 0.1218,
+            "aligned_score": 0.9952829480171204
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.9776875376701355,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.977709174156189
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.9980342984199524,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9993261098861694
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.8550860285758972,
+            "status": "READY",
+            "alignment_border_fraction": 0.1067,
+            "aligned_score": 0.9705703854560852
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.9939743876457214,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.995501697063446
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.8705512881278992,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.975947916507721
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.9782178997993469,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9793577194213867
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.7376832365989685,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9723667502403259
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.9610206484794617,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9891296625137329
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.9841575026512146,
+            "status": "READY",
+            "alignment_border_fraction": 0.0115,
+            "aligned_score": 0.9797152280807495
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.9829575419425964,
+            "status": "READY",
+            "alignment_border_fraction": 0.068,
+            "aligned_score": 0.9957738518714905
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.9980846643447876,
+            "status": "READY",
+            "alignment_border_fraction": 0.004,
+            "aligned_score": 0.9994615912437439
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.6823948621749878,
+            "status": "READY",
+            "alignment_border_fraction": 0.0151,
+            "aligned_score": 0.8479069471359253
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.7134948372840881,
+            "status": "READY",
+            "alignment_border_fraction": 0.3597,
+            "aligned_score": 0.9376192092895508
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.9559068083763123,
+            "status": "READY",
+            "alignment_border_fraction": 0.0941,
+            "aligned_score": 0.9907054305076599
+          },
+          {
+            "frame_index": 360,
+            "baseline_score": 0.8154652118682861,
+            "status": "READY",
+            "alignment_border_fraction": 0.0689,
+            "aligned_score": 0.9235203862190247
+          }
+        ],
+        "compression_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.9965357780456543,
+            "compressed_score": 0.9985709190368652
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.9776875376701355,
+            "compressed_score": 0.9724655151367188
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.9980342984199524,
+            "compressed_score": 0.9990466237068176
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.8550860285758972,
+            "compressed_score": 0.9059092998504639
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.9939743876457214,
+            "compressed_score": 0.9677944183349609
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.8705512881278992,
+            "compressed_score": 0.4855979084968567
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.9782178997993469,
+            "compressed_score": 0.9693595767021179
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.7376832365989685,
+            "compressed_score": 0.7174933552742004
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.9610206484794617,
+            "compressed_score": 0.9151950478553772
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.9841575026512146,
+            "compressed_score": 0.9733603000640869
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.9829575419425964,
+            "compressed_score": 0.9458595514297485
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.9980846643447876,
+            "compressed_score": 0.9806444048881531
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.6823948621749878,
+            "compressed_score": 0.9416494369506836
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.7134948372840881,
+            "compressed_score": 0.6850924491882324
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.9559068083763123,
+            "compressed_score": 0.9847865700721741
+          },
+          {
+            "frame_index": 360,
+            "baseline_score": 0.8154652118682861,
+            "compressed_score": 0.9467016458511353
+          }
+        ],
+        "alignment_common_baseline": {
+          "videos": 1,
+          "video_log_loss": 2.367958984293004,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_003.mp4",
+              "source_label": 0,
+              "fake_score": 0.9063282832503319,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "alignment_common_variant": {
+          "videos": 1,
+          "video_log_loss": 3.5273879434020654,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_003.mp4",
+              "source_label": 0,
+              "fake_score": 0.9706184379756451,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "compression_control_sha256": "7454cb63fb9be752a83f7dd28ab06e0d3c00ee929dc6c1d4cc99cea2e0c0e2a2",
+        "compression_baseline": {
+          "videos": 1,
+          "video_log_loss": 2.367958984293004,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_003.mp4",
+              "source_label": 0,
+              "fake_score": 0.9063282832503319,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "compression_variant": {
+          "videos": 1,
+          "video_log_loss": 2.2960608117523136,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_003.mp4",
+              "source_label": 0,
+              "fake_score": 0.899345438927412,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        }
+      },
+      {
+        "video": "real_004.mp4",
+        "source_label": 0,
+        "source_sha256": "93b8a7f3b9c1714d9ae23c27b24b7d0d59372895c201a905732b07c9c826a339",
+        "alignment_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.22596292197704315,
+            "status": "READY",
+            "alignment_border_fraction": 0.0579,
+            "aligned_score": 0.6567631363868713
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.7426514625549316,
+            "status": "READY",
+            "alignment_border_fraction": 0.0315,
+            "aligned_score": 0.9926322102546692
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.1949334293603897,
+            "status": "READY",
+            "alignment_border_fraction": 0.0624,
+            "aligned_score": 0.3896012604236603
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.7768722772598267,
+            "status": "READY",
+            "alignment_border_fraction": 0.0121,
+            "aligned_score": 0.9118117690086365
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.965691089630127,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.992749035358429
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.9972825050354004,
+            "status": "READY",
+            "alignment_border_fraction": 0.0178,
+            "aligned_score": 0.9951761960983276
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.986869752407074,
+            "status": "READY",
+            "alignment_border_fraction": 0.0036,
+            "aligned_score": 0.9964939951896667
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.8957607746124268,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.972564160823822
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.21624940633773804,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.6037304997444153
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.999427318572998,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9999035596847534
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.9913005232810974,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.985857367515564
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.8881303668022156,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9766231775283813
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.9988924860954285,
+            "status": "READY",
+            "alignment_border_fraction": 0.0056,
+            "aligned_score": 0.9987108707427979
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.8949272036552429,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9862743020057678
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.8197460174560547,
+            "status": "READY",
+            "alignment_border_fraction": 0.1489,
+            "aligned_score": 0.9634343981742859
+          },
+          {
+            "frame_index": 360,
+            "baseline_score": 0.2370903640985489,
+            "status": "READY",
+            "alignment_border_fraction": 0.0626,
+            "aligned_score": 0.8522254228591919
+          }
+        ],
+        "compression_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.22596292197704315,
+            "compressed_score": 0.4095799922943115
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.7426514625549316,
+            "compressed_score": 0.684238851070404
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.1949334293603897,
+            "compressed_score": 0.4454955756664276
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.7768722772598267,
+            "compressed_score": 0.2793212831020355
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.965691089630127,
+            "compressed_score": 0.8702735900878906
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.9972825050354004,
+            "compressed_score": 0.9991231560707092
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.986869752407074,
+            "compressed_score": 0.990882158279419
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.8957607746124268,
+            "compressed_score": 0.8098695874214172
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.21624940633773804,
+            "compressed_score": 0.11382096260786057
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.999427318572998,
+            "compressed_score": 0.999901294708252
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.9913005232810974,
+            "compressed_score": 0.9976727366447449
+          },
+          {
+            "frame_index": 264,
+            "baseline_score": 0.8881303668022156,
+            "compressed_score": 0.937814474105835
+          },
+          {
+            "frame_index": 288,
+            "baseline_score": 0.9988924860954285,
+            "compressed_score": 0.999610960483551
+          },
+          {
+            "frame_index": 312,
+            "baseline_score": 0.8949272036552429,
+            "compressed_score": 0.8341851234436035
+          },
+          {
+            "frame_index": 336,
+            "baseline_score": 0.8197460174560547,
+            "compressed_score": 0.7951958179473877
+          },
+          {
+            "frame_index": 360,
+            "baseline_score": 0.2370903640985489,
+            "compressed_score": 0.14811477065086365
+          }
+        ],
+        "alignment_common_baseline": {
+          "videos": 1,
+          "video_log_loss": 1.3451015311603676,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_004.mp4",
+              "source_label": 0,
+              "fake_score": 0.739486743696034,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "alignment_common_variant": {
+          "videos": 1,
+          "video_log_loss": 2.227101625455046,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_004.mp4",
+              "source_label": 0,
+              "fake_score": 0.8921594601124525,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "compression_control_sha256": "e05d4c42b9a01a26f022ea3b4d0a81491c2c9bddb7dfdf5286828bf8fc1c3dc8",
+        "compression_baseline": {
+          "videos": 1,
+          "video_log_loss": 1.3451015311603676,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_004.mp4",
+              "source_label": 0,
+              "fake_score": 0.739486743696034,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        },
+        "compression_variant": {
+          "videos": 1,
+          "video_log_loss": 1.2282442229120676,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_004.mp4",
+              "source_label": 0,
+              "fake_score": 0.7071937709115446,
+              "label": "FAKE",
+              "crops": 16
+            }
+          ]
+        }
+      },
+      {
+        "video": "real_005.mp4",
+        "source_label": 0,
+        "source_sha256": "34f6028db2a5512b9b5d0add3b268e44562d864f85255799e7abdf2f626a402e",
+        "alignment_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.3288519084453583,
+            "status": "READY",
+            "alignment_border_fraction": 0.1044,
+            "aligned_score": 0.4851783215999603
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.9497445225715637,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9635418653488159
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.9066625833511353,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.8910703063011169
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.9964652061462402,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9947681427001953
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.9724022746086121,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9693107604980469
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.9943335056304932,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9835673570632935
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.984263002872467,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9935178756713867
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.9148239493370056,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.8862265944480896
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.990312933921814,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.9971303343772888
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.9144048094749451,
+            "status": "READY",
+            "alignment_border_fraction": 0.0,
+            "aligned_score": 0.927174985408783
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.9228914380073547,
+            "status": "READY",
+            "alignment_border_fraction": 0.0212,
+            "aligned_score": 0.8889996409416199
+          }
+        ],
+        "compression_frames": [
+          {
+            "frame_index": 0,
+            "baseline_score": 0.3288519084453583,
+            "compressed_score": 0.2615826427936554
+          },
+          {
+            "frame_index": 24,
+            "baseline_score": 0.9497445225715637,
+            "compressed_score": 0.6276847124099731
+          },
+          {
+            "frame_index": 48,
+            "baseline_score": 0.9066625833511353,
+            "compressed_score": 0.8347339630126953
+          },
+          {
+            "frame_index": 72,
+            "baseline_score": 0.9964652061462402,
+            "compressed_score": 0.996793806552887
+          },
+          {
+            "frame_index": 96,
+            "baseline_score": 0.9724022746086121,
+            "compressed_score": 0.9750334024429321
+          },
+          {
+            "frame_index": 120,
+            "baseline_score": 0.9943335056304932,
+            "compressed_score": 0.9768012762069702
+          },
+          {
+            "frame_index": 144,
+            "baseline_score": 0.984263002872467,
+            "compressed_score": 0.8994728326797485
+          },
+          {
+            "frame_index": 168,
+            "baseline_score": 0.9148239493370056,
+            "compressed_score": 0.7773988842964172
+          },
+          {
+            "frame_index": 192,
+            "baseline_score": 0.990312933921814,
+            "compressed_score": 0.9950671195983887
+          },
+          {
+            "frame_index": 216,
+            "baseline_score": 0.9144048094749451,
+            "compressed_score": 0.7709712386131287
+          },
+          {
+            "frame_index": 240,
+            "baseline_score": 0.9228914380073547,
+            "compressed_score": 0.856722354888916
+          }
+        ],
+        "alignment_common_baseline": {
+          "videos": 1,
+          "video_log_loss": 2.28025103287766,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_005.mp4",
+              "source_label": 0,
+              "fake_score": 0.8977414667606354,
+              "label": "FAKE",
+              "crops": 11
+            }
+          ]
+        },
+        "alignment_common_variant": {
+          "videos": 1,
+          "video_log_loss": 2.378569410468505,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_005.mp4",
+              "source_label": 0,
+              "fake_score": 0.9073169258507815,
+              "label": "FAKE",
+              "crops": 11
+            }
+          ]
+        },
+        "compression_control_sha256": "efca7f7ea42eeb6ff4c66f78bf8a0550328d30758dcbe05fb004ba626c5fff5a",
+        "compression_baseline": {
+          "videos": 1,
+          "video_log_loss": 2.28025103287766,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_005.mp4",
+              "source_label": 0,
+              "fake_score": 0.8977414667606354,
+              "label": "FAKE",
+              "crops": 11
+            }
+          ]
+        },
+        "compression_variant": {
+          "videos": 1,
+          "video_log_loss": 1.690974501887686,
+          "binary_accuracy": 0.0,
+          "balanced_accuracy": null,
+          "real_recall": 0.0,
+          "fake_recall": null,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "outcomes": {
+            "FAKE": 1
+          },
+          "predictions": [
+            {
+              "source_video_id": "real_005.mp4",
+              "source_label": 0,
+              "fake_score": 0.8156602030450647,
+              "label": "FAKE",
+              "crops": 11
+            }
+          ]
+        }
+      }
+    ],
+    "production_changed": false,
+    "training_performed": false,
+    "limitations": [
+      "YuNet landmark semantics differ from original dlib preprocessing.",
+      "Extra encoding is a proxy, not an exact reconstruction of FaceFusion encoding history.",
+      "No new face detection drives the compression crop; this isolates fixed crop response.",
+      "Only 5 reference videos for compression and 5 previously observed pairs for alignment.",
+      "Neither experiment identifies causal source of existing REAL false alarms alone."
+    ],
+    "alignment": {
+      "common_frames": 148,
+      "baseline": {
+        "videos": 10,
+        "video_log_loss": 1.1040067082444338,
+        "binary_accuracy": 0.4,
+        "balanced_accuracy": 0.4,
+        "real_recall": 0.0,
+        "fake_recall": 0.8,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 5,
+          "fn": 1,
+          "tp": 4
+        },
+        "outcomes": {
+          "UNCERTAIN": 3,
+          "FAKE": 7
+        },
+        "predictions": [
+          {
+            "source_video_id": "fake_001.mp4",
+            "source_label": 1,
+            "fake_score": 0.492090035478274,
+            "label": "UNCERTAIN",
+            "crops": 15
+          },
+          {
+            "source_video_id": "fake_002.mp4",
+            "source_label": 1,
+            "fake_score": 0.7821179209277034,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "fake_003.mp4",
+            "source_label": 1,
+            "fake_score": 0.8516798540949821,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "fake_004.mp4",
+            "source_label": 1,
+            "fake_score": 0.5897095277905464,
+            "label": "UNCERTAIN",
+            "crops": 16
+          },
+          {
+            "source_video_id": "fake_005.mp4",
+            "source_label": 1,
+            "fake_score": 0.6245691017671064,
+            "label": "UNCERTAIN",
+            "crops": 11
+          },
+          {
+            "source_video_id": "real_001.mp4",
+            "source_label": 0,
+            "fake_score": 0.7748058130343755,
+            "label": "FAKE",
+            "crops": 15
+          },
+          {
+            "source_video_id": "real_002.mp4",
+            "source_label": 0,
+            "fake_score": 0.7634881408885121,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_003.mp4",
+            "source_label": 0,
+            "fake_score": 0.9063282832503319,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_004.mp4",
+            "source_label": 0,
+            "fake_score": 0.739486743696034,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_005.mp4",
+            "source_label": 0,
+            "fake_score": 0.8977414667606354,
+            "label": "FAKE",
+            "crops": 11
+          }
+        ]
+      },
+      "variant": {
+        "videos": 10,
+        "video_log_loss": 1.2917633845271943,
+        "binary_accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "real_recall": 0.0,
+        "fake_recall": 1.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 5,
+          "fn": 0,
+          "tp": 5
+        },
+        "outcomes": {
+          "FAKE": 10
+        },
+        "predictions": [
+          {
+            "source_video_id": "fake_001.mp4",
+            "source_label": 1,
+            "fake_score": 0.7209607948859532,
+            "label": "FAKE",
+            "crops": 15
+          },
+          {
+            "source_video_id": "fake_002.mp4",
+            "source_label": 1,
+            "fake_score": 0.8760964628309011,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "fake_003.mp4",
+            "source_label": 1,
+            "fake_score": 0.8749114740639925,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "fake_004.mp4",
+            "source_label": 1,
+            "fake_score": 0.7429274525493383,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "fake_005.mp4",
+            "source_label": 1,
+            "fake_score": 0.7776481400836598,
+            "label": "FAKE",
+            "crops": 11
+          },
+          {
+            "source_video_id": "real_001.mp4",
+            "source_label": 0,
+            "fake_score": 0.8541178226470947,
+            "label": "FAKE",
+            "crops": 15
+          },
+          {
+            "source_video_id": "real_002.mp4",
+            "source_label": 0,
+            "fake_score": 0.8205571870785207,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_003.mp4",
+            "source_label": 0,
+            "fake_score": 0.9706184379756451,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_004.mp4",
+            "source_label": 0,
+            "fake_score": 0.8921594601124525,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_005.mp4",
+            "source_label": 0,
+            "fake_score": 0.9073169258507815,
+            "label": "FAKE",
+            "crops": 11
+          }
+        ]
+      },
+      "failed_frames": 0
+    },
+    "compression": {
+      "common_frames": 74,
+      "baseline_real_only": {
+        "videos": 5,
+        "video_log_loss": 1.7851721344434306,
+        "binary_accuracy": 0.0,
+        "balanced_accuracy": null,
+        "real_recall": 0.0,
+        "fake_recall": null,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 5,
+          "fn": 0,
+          "tp": 0
+        },
+        "outcomes": {
+          "FAKE": 5
+        },
+        "predictions": [
+          {
+            "source_video_id": "real_001.mp4",
+            "source_label": 0,
+            "fake_score": 0.7748058130343755,
+            "label": "FAKE",
+            "crops": 15
+          },
+          {
+            "source_video_id": "real_002.mp4",
+            "source_label": 0,
+            "fake_score": 0.7634881408885121,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_003.mp4",
+            "source_label": 0,
+            "fake_score": 0.9063282832503319,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_004.mp4",
+            "source_label": 0,
+            "fake_score": 0.739486743696034,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_005.mp4",
+            "source_label": 0,
+            "fake_score": 0.8977414667606354,
+            "label": "FAKE",
+            "crops": 11
+          }
+        ]
+      },
+      "extra_encode_real_only": {
+        "videos": 5,
+        "video_log_loss": 1.563493180323904,
+        "binary_accuracy": 0.0,
+        "balanced_accuracy": null,
+        "real_recall": 0.0,
+        "fake_recall": null,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 5,
+          "fn": 0,
+          "tp": 0
+        },
+        "outcomes": {
+          "UNCERTAIN": 1,
+          "FAKE": 4
+        },
+        "predictions": [
+          {
+            "source_video_id": "real_001.mp4",
+            "source_label": 0,
+            "fake_score": 0.6923689951499303,
+            "label": "UNCERTAIN",
+            "crops": 15
+          },
+          {
+            "source_video_id": "real_002.mp4",
+            "source_label": 0,
+            "fake_score": 0.7590900615323335,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_003.mp4",
+            "source_label": 0,
+            "fake_score": 0.899345438927412,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_004.mp4",
+            "source_label": 0,
+            "fake_score": 0.7071937709115446,
+            "label": "FAKE",
+            "crops": 16
+          },
+          {
+            "source_video_id": "real_005.mp4",
+            "source_label": 0,
+            "fake_score": 0.8156602030450647,
+            "label": "FAKE",
+            "crops": 11
+          }
+        ]
+      }
+    },
+    "wall_seconds": 319.91
+  },
+  "verification": {
+    "frame_metric_recomputation_passed": true,
+    "alignment_common_frames": 148,
+    "compression_common_frames": 74,
+    "original_checkpoint_hash_unchanged": true,
+    "alignment_auc_before": 0.24,
+    "alignment_auc_after": 0.16,
+    "real_video_scores": [
+      {
+        "video": "real_001.mp4",
+        "baseline": 0.7748058130343755,
+        "aligned": 0.8541178226470947,
+        "extra_encode": 0.6923689951499303,
+        "compression_delta": -0.08243681788444512
+      },
+      {
+        "video": "real_002.mp4",
+        "baseline": 0.7634881408885121,
+        "aligned": 0.8205571870785207,
+        "extra_encode": 0.7590900615323335,
+        "compression_delta": -0.004398079356178641
+      },
+      {
+        "video": "real_003.mp4",
+        "baseline": 0.9063282832503319,
+        "aligned": 0.9706184379756451,
+        "extra_encode": 0.899345438927412,
+        "compression_delta": -0.006982844322919846
+      },
+      {
+        "video": "real_004.mp4",
+        "baseline": 0.739486743696034,
+        "aligned": 0.8921594601124525,
+        "extra_encode": 0.7071937709115446,
+        "compression_delta": -0.03229297278448939
+      },
+      {
+        "video": "real_005.mp4",
+        "baseline": 0.8977414667606354,
+        "aligned": 0.9073169258507815,
+        "extra_encode": 0.8156602030450647,
+        "compression_delta": -0.08208126371557067
+      }
+    ],
+    "mean_compression_score_delta": -0.04163839561272074,
+    "software_tests_passed": 12,
+    "temporary_video_folders_remaining": 0,
+    "visual_review": "Viewed 10 midpoint square/aligned pairs and 5 square/recompressed pairs; not every frame",
+    "production_changed": false
+  }
+}

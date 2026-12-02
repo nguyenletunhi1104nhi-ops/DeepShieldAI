@@ -1,0 +1,46 @@
+{
+  "input_crops": 674,
+  "three_regions_ready": 674,
+  "status_counts": {
+    "READY": 674
+  },
+  "eyes_status_counts": {
+    "READY": 674
+  },
+  "mouth_status_counts": {
+    "READY": 674
+  },
+  "ready_by_split": {
+    "train": 462,
+    "val": 66,
+    "test": 146
+  },
+  "model_scores_produced": false,
+  "training_performed": false,
+  "full_face_changed": false,
+  "config": {
+    "mode": "experimental_full_eyes_mouth",
+    "input_manifest_sha256": "97c1c79866e4b1ef16c3a6ffe63c9dde80ab681274d3ae431bb8477fda1445b4",
+    "input_config_sha256": "93b8d7ada46d2225c3ca9a17dd99a0c7cdd1245d67410a73c4d4271e1c74936d",
+    "full_face_size_wh": [
+      256,
+      256
+    ],
+    "eyes_size_wh": [
+      128,
+      64
+    ],
+    "mouth_size_wh": [
+      128,
+      96
+    ],
+    "minimum_native_short_side": 8,
+    "minimum_retained_area": 0.8,
+    "minimum_region_training_status": "Not trained; no region confidence is produced",
+    "full_face_changed": false,
+    "reflection_padding_excluded_from_regional_ROIs": true,
+    "labels": "Inherited video labels; not verified per-region manipulation labels",
+    "training_performed": false,
+    "baseline_scores_recomputed": false
+  }
+}

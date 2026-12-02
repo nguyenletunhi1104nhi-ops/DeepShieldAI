@@ -1,8 +1,142 @@
 # DeepShieldAI
 
+[Tổng hợp kết quả train, checkpoint đi kèm và giới hạn đánh giá](docs/TRAINING_RESULTS.md).
+
+Đã thêm **Grad-CAM cho ảnh và frame có điểm cao nhất**: SigLIP toàn ảnh,
+Xception toàn mặt hoặc đúng nhánh mắt/miệng ba seed. Heatmap giải thích ảnh hưởng
+tới điểm model, không xác nhận vùng bị giả mạo và không làm tăng accuracy.
+[Cách xem, kiểm chứng và giới hạn](docs/GRADCAM.md).
+
+Đã bổ sung Direct CAM đối chiếu SigLIP, viewer ảnh gốc/heatmap/chồng lớp và kiểm tra
+ROI/TTL. Phát hiện một mẫu có AI score đảo chiều sau nén JPEG; chưa đủ độ ổn định
+để dùng làm kết luận. [Báo cáo kiểm chứng XAI và độ tin cậy](docs/XAI_RELIABILITY.md).
+
+Đã nhập và bật model ảnh AI riêng, kiểm chứng API thật. Trên 100 ảnh REAL/StyleGAN
+đã quan sát, model đúng **54/100** tại ngưỡng 0,5; còn báo nhầm nhiều và chưa có
+hiệu chỉnh xác suất hoặc test độc lập. Giao diện ghi rõ trạng thái thử nghiệm.
+[Nguồn model, kết quả thực tế và giới hạn](docs/AI_IMAGE_BRANCH.md).
+
+**Cập nhật luồng video:** web dùng nhánh mắt+miệng đã train, trung bình ba seed,
+có timestamp, ảnh toàn khung hình/crop mặt, cụm mẫu điểm cao và xuất CSV/JSON.
+Model vẫn là bản thử nghiệm chưa hiệu chỉnh xác suất. Các ghi chú “web giữ nguyên”
+ở báo cáo cũ mô tả giai đoạn trước lần tích hợp này.
+[Luồng mới, cách chạy và kiểm chứng](docs/VIDEO_PREDICTION_TIMESTAMPS.md).
+
+Đã phát triển riêng từng thành phần và lặp ba seed trên cùng 10 video validation đã
+quan sát: mắt+miệng 6–7/10, FFT 5/10, GRU 5–6/10; đối chứng toàn mặt phi tuyến không
+dùng thứ tự đạt 6–7/10 nhưng có một seed chọn epoch 0. Không thay model web.
+[Kết quả từng phần và 30 checkpoint đã kiểm chứng](docs/COMPONENT_DEVELOPMENT.md).
+
+Đã chạy thử bốn nhánh trên cùng 10 video custom validation đã quan sát: toàn mặt
+4/10, mắt/miệng 6/10, FFT-CNN 5/10, GRU 5/10 (chọn epoch 0), fusion 4/10.
+Đây là điểm development chưa hiệu chỉnh xác suất; model web giữ nguyên.
+[Kiến trúc, kết quả từng nhánh và giới hạn](docs/FOUR_BRANCH_CUSTOM_EXPERIMENT.md).
+
+Đã chấm lại ZIP V3 (42 video mới + 100 ảnh): video có điểm 41/42, accuracy nhị phân
+56,10% trên các video có điểm; ở ngưỡng giao diện chỉ cảnh báo đúng 7/21 bản ghép và
+báo nhầm 12/21 bản nguồn. Kết quả development, không phải test độc lập.
+[Báo cáo đầy đủ và giới hạn](docs/MOMO_V3_PRETRAINED_EVALUATION.md).
+
+Xception pretrained đã được kiểm chứng qua API ảnh/video thực tế; CLI hiện hỗ trợ cả
+`image` và `video`, cùng normalization/scoring mặc định với web. **42 tests đạt**,
+điểm video CLI/API khớp trong smoke test. Mẫu ghép mới vẫn có trường hợp bỏ sót hoặc
+chưa đủ căn cứ; đây không phải bằng chứng accuracy đã tăng.
+[Hướng dẫn và kết quả tích hợp Xception](docs/XCEPTION_PRETRAINED_INTEGRATION.md).
+
+Đã thử crop sát biên và fine-tune `conv4`/classifier cho hướng toàn mặt;
+chưa đủ bằng chứng thay model web. [Kết quả partial-backbone](docs/SDFVD_FULL_FACE_TAIL.md).
+
+Đối chứng cách crop sát biên, giữ nguyên checkpoint để đo riêng tác động:
+[docs/CROP_BOUNDARY_EXPERIMENT.md](docs/CROP_BOUNDARY_EXPERIMENT.md).
+
+Run huấn luyện thử fusion head trên SDFVD, đóng băng Xception và đối chứng cùng split
+với full-face-only: [docs/SDFVD_FUSION_TRAINING.md](docs/SDFVD_FUSION_TRAINING.md).
+
+Đã thêm tách vùng mắt/miệng và kiến trúc Xception nhiều vùng ở chế độ thử nghiệm.
+Tài liệu dưới đây ghi bước chuẩn bị dữ liệu ban đầu; kết quả train mới được dẫn ở trên.
+Dữ liệu, kiểm chứng hình học và giới hạn:
+[docs/MULTI_REGION_EXPERIMENT.md](docs/MULTI_REGION_EXPERIMENT.md).
+
+Baseline ngoài nguồn trên 106 video SDFVD, xuất chính crop dùng để suy luận và
+báo đủ các trường hợp thiếu dữ liệu/chưa kết luận: [docs/SDFVD_BASELINE.md](docs/SDFVD_BASELINE.md).
+
+Đã duyệt 253 crop bị gắn cờ, tạo bản MoMo đã duyệt gồm 674 crop; đối chiếu nhãn
+với mirror và bổ sung SDFVD v1 gồm 106 video vào nguồn holdout ứng viên riêng.
+Chi tiết kết quả, nhãn xác minh được tới đâu và điều kiện trước khi train tiếp:
+[docs/DATA_REVIEW_AND_EXPANSION.md](docs/DATA_REVIEW_AND_EXPANSION.md).
+
+## Kiểm kê và split bộ MoMo
+
+Đã bổ sung script kiểm kê file, giải mã toàn video, đối chiếu hash với ZIP và tạo
+manifest theo split nguồn FF++. Giữ nhóm video gốc/bản thao tác cùng split;
+100 ảnh StyleGAN/REAL để riêng ngoài tập train video, nguồn chưa rõ vào quarantine.
+Hướng dẫn, hợp đồng crop mở rộng và giới hạn đánh giá: [docs/MOMO_DATASET_SPLIT.md](docs/MOMO_DATASET_SPLIT.md).
+
+Tạo crop RGB PNG 256×256 theo manifest, lề 20%, giữ split và truy vết timestamp:
+[docs/MOMO_FACE_CROPS.md](docs/MOMO_FACE_CROPS.md). Khi train, đọc CSV đã lọc chất lượng;
+thư mục PNG có thể chứa cả crop cần review.
+
+Pipeline thử fine-tune lớp phân loại cuối của Xception, cân bằng loss theo video
+và chọn checkpoint theo validation cấp video: [docs/XCEPTION_HEAD_TRAINING.md](docs/XCEPTION_HEAD_TRAINING.md).
+Backbone đóng băng; không tự thay checkpoint trên web.
+
+## Web local — phát hiện dấu hiệu ghép/thay mặt (T07)
+
+React + FastAPI, chạy local tại **http://127.0.0.1:8000**. Nhận JPG/PNG ≤10 MiB,
+MP4/MOV ≤50 MiB và ≤30 giây. Video được chuẩn hóa H.264, 24 fps, cạnh dài ≤720 px;
+sau đó lấy mẫu 1 fps (tối đa 30 mẫu). Xception chấm từng crop, tổng hợp trung bình,
+hiển thị coverage, timestamp và thumbnail khuôn mặt; bấm vào mẫu để xem lại video.
+Đây là detector face manipulation, không xác minh danh tính/liveness hoặc phân loại filter.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+cd frontend
+npm ci
+npm run build
+cd ..
+# Cấu hình đường dẫn FFmpeg; ffprobe phải nằm cùng thư mục.
+$env:DEEPSHIELD_FFMPEG = 'D:\Temp\DeepShieldFaceFusion\runtime\Library\bin\ffmpeg.exe'
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+Trên máy đã cấu hình, chạy `Open-DeepShield.cmd` hoặc `scripts/Start-DeepShield.ps1`.
+FFmpeg có thể cài riêng và nằm trên PATH; không bắt buộc FaceFusion để chạy web.
+Trọng số cần tải riêng theo hướng dẫn bên dưới. Thiếu/sai model trả lỗi, không tạo điểm giả.
+Mặc định web dùng **CPU** của môi trường dự án; CUDA của FaceFusion là môi trường khác.
+
+API upload: `POST /api/jobs?filename=clip.mp4` với raw file body, không phải multipart.
+Nhận request_id → `GET /api/jobs/{id}` để lấy tiến độ/kết quả.
+`GET /api/jobs/{id}/media` phục vụ bản MP4 xem lại; `DELETE /api/jobs/{id}` hủy/xóa.
+Một worker, tối đa 4 tác vụ nhận đồng thời; hàng đợi đầy trả 429.
+Input được xóa trước khi công bố hoàn tất. Preview/kết quả ở lại tối đa khoảng 10 phút
+(reaper mỗi 15 giây), hoặc xóa thủ công. Không có tài khoản/lịch sử lưu lâu dài.
+Chỉ bind localhost; chưa phải dịch vụ public có xác thực, TLS hoặc nhiều người dùng.
+
+Video nhiều mặt → chưa đủ căn cứ, label/score null; không gộp điểm các người.
+Một mặt mỗi frame vẫn chưa bảo đảm cùng người xuyên suốt; chưa có tracking danh tính.
+Ngưỡng 0,30/0,70 chưa hiệu chỉnh; sampling/trung bình có thể bỏ sót đoạn giả ngắn.
+Điểm không phải xác suất; thumbnail không phải Grad-CAM/bằng chứng vùng đã chỉnh sửa.
+Giới hạn chất lượng và quyền checkpoint/dataset vẫn áp dụng.
+
+Đánh giá 40 video qua cùng pipeline web:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_video_samples.py --dataset data/raw --output outputs/t07-new-run
+```
+
+Chọn thư mục output mới. Báo mọi lỗi/thiếu dữ liệu/UNCERTAIN cùng metrics có điều kiện;
+40 video là smoke/debug vì đã biết có ID train FF++ trùng nguồn pretrained.
+Chi tiết triển khai và kiểm chứng: [docs/T07_HANDOFF.md](docs/T07_HANDOFF.md).
+
+Thử nghiệm video: `DEEPSHIELD_VIDEO_FPS=2` lấy tối đa 60 mẫu trong 30 giây;
+`DEEPSHIELD_VIDEO_AGGREGATION=mean_or_sustained_run` xét thêm chuỗi điểm cao.
+Đặt các biến trước khi khởi động backend. Mặc định vẫn là `1` và `mean`.
+Đối chứng 6 clip chưa cải thiện kết luận, thời gian CPU trung bình tăng từ 15,77 lên
+30,14 giây. Chi tiết và cách chạy lại: [thử nghiệm lấy mẫu video](docs/VIDEO_POLICY_EXPERIMENT.md).
+
 Pipeline phát hiện/cắt khuôn mặt và tiền xử lý **ảnh JPG/JPEG/PNG, video MP4** (T05),
 kèm **Xception pretrained dự đoán ảnh thật/giả** (T06).
-Lấy mẫu video đã có; dự đoán và tổng hợp điểm video thuộc T07.
+Phần dưới lưu hướng dẫn CLI T05/T06; web/T07 bổ sung ở trên.
 
 ## Dự đoán ảnh bằng Xception (T06)
 
@@ -10,6 +144,11 @@ Checkpoint: **DeepfakeBench v1.0.1 `xception_best.pth`**, đã huấn luyện tr
 không phải backbone chỉ pretrained ImageNet. Trọng số ~87,8 MB tải riêng, không đưa vào Git.
 Nguồn model và mã kiến trúc có giấy phép **CC BY-NC 4.0**; cần quyền riêng nếu dùng thương mại.
 Chi tiết nguồn, contract và giới hạn: [docs/T06_HANDOFF.md](docs/T06_HANDOFF.md).
+
+Biến thể căn chỉnh 5 điểm hiện ở chế độ thử nghiệm; mặc định vẫn crop square.
+Thử bằng `--alignment yunet_5pt` trên CLI ảnh hoặc `DEEPSHIELD_ALIGNMENT=yunet_5pt`
+trước khi khởi động web. 59 test kỹ thuật đạt; phép so sánh 6 clip chưa chứng minh
+cải thiện phát hiện. Xem [thử nghiệm alignment và nguồn phương pháp](docs/ALIGNMENT_EXPERIMENT.md).
 
 ```powershell
 # CPU: cài trước để tránh tải bản torch ngoài nhu cầu demo.

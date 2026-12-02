@@ -1,0 +1,56 @@
+{
+  "dataset": {
+    "dataset": "SDFVD v1",
+    "doi": "10.17632/bcmkfgct2s.1",
+    "page": "https://data.mendeley.com/datasets/bcmkfgct2s/1",
+    "authors": [
+      "Shilpa Kaman",
+      "Dr. Aziz Makandar"
+    ],
+    "publisher_declared_license": "CC BY 4.0",
+    "api": "https://data.mendeley.com/public-api/datasets/bcmkfgct2s/files?folder_id=root&version=1",
+    "file_id": "a9ef71a3-b625-4682-a21c-f0579e85cdd4",
+    "sha256": "734a101fdfd89d5b20ac69f510d6a7cf3b588a145c1993ba2488322ae50d95a5",
+    "bytes": 182044263,
+    "status": "external_candidate_holdout_not_automatically_admitted_to_training",
+    "limitations": [
+      "Publisher supplies labels; independent forensic verification not performed.",
+      "Publisher cites Pexels video and Freepik face sources; item-level rights provenance is not supplied here."
+    ]
+  },
+  "download_sha256_verified": true,
+  "total_videos": 106,
+  "labels": {
+    "FAKE": 53,
+    "REAL": 53
+  },
+  "decode_status": {
+    "OK": 106
+  },
+  "filename_candidate_pairs": 53,
+  "pair_correspondence_confirmed": false,
+  "within_dataset_exact_duplicates": [],
+  "within_dataset_decoded_duplicates": [],
+  "exact_file_overlap_with_momo": 0,
+  "exact_decoded_overlap_with_momo": 0,
+  "web_limit_issues": {},
+  "split": "external_candidate_holdout",
+  "training_performed": false,
+  "model_scoring_performed": false,
+  "limitations": [
+    "No frame-level manipulation labels or independent authenticity verification.",
+    "Paired numbers are inferred from filenames; do not split until correspondence/lineage checked.",
+    "Publisher CC BY 4.0 declaration recorded; underlying item-level rights/consent not independently audited.",
+    "Exact hash checks do not exclude near duplicates, shared identities, or pretrained model exposure.",
+    "No claims that this is an independent benchmark; preserve as unused candidate before evaluation."
+  ],
+  "first_frame_visual_review": {
+    "pairs_reviewed": 53,
+    "matching_scene_context": 53,
+    "full_temporal_alignment_verified": false,
+    "independent_forensic_labels_verified": false,
+    "notes": {
+      "22": "Scene context matches, pose/timing differs; do not assume exact frame alignment."
+    }
+  }
+}

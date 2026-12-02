@@ -1,0 +1,29 @@
+{
+  "mode": "frozen_backbone_linear_head_only",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.1+cpu",
+  "batch_size": 2,
+  "epochs": 20,
+  "lr": 0.0001,
+  "pretrained_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+  "crop_config_sha256": "b6a7eaf138e529c49b818cc7466090f1a451414c7423971c6b883aae955f999e",
+  "manifest_sha256": {
+    "train": "9b3986ac3ea5f0f175956c69170a51d182fe7780f6641900bdb67b36d7d05fce",
+    "val": "55c74168ffed627ce8454d6ea3c3dac5d558645129661e12275855691be3db1e",
+    "test": "8ef5781f11de76be6ff772d3b582c63f195fc371b30f0a5d1bc68eb7684ba86f"
+  },
+  "counts": {
+    "train": 476,
+    "val": 66,
+    "test": 146
+  },
+  "test_used_for_feature_extraction_or_selection": false,
+  "limitations": [
+    "Small development set; not independent evaluation.",
+    "Weak video labels inherited by frames; manual review not complete.",
+    "Rights remain NOT_VERIFIED; experimental artifact, not cleared for deployment.",
+    "Frozen-backbone head fine-tune only; does not implement temporal modeling.",
+    "Production checkpoint is not modified or automatically replaced."
+  ]
+}

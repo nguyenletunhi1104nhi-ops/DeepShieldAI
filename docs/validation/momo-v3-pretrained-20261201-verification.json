@@ -1,0 +1,11 @@
+{
+  "archive_sha256_verified": true,
+  "all_manifest_inputs_reported": 142,
+  "labels_and_thresholds_verified": true,
+  "mean_frame_aggregations_verified": 41,
+  "confusion_matrices_and_denominators_verified": true,
+  "csv_inputs_verified": 142,
+  "pairs_verified": 21,
+  "temporary_media_cleaned": true,
+  "training_performed": false
+}

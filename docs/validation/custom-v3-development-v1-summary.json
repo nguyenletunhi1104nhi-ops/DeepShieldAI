@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-01",
+  "purpose": "EXPLORATORY_DEVELOPMENT_NOT_BLIND_TEST",
+  "selection": "Train B 006-012,014-015; validation A 001-005; reserve 013,016-021",
+  "counts": {
+    "train": {
+      "crops": 289,
+      "videos": 18,
+      "pairs": 9,
+      "crop_classes": {
+        "REAL": 144,
+        "FAKE": 145
+      }
+    },
+    "val": {
+      "crops": 148,
+      "videos": 10,
+      "pairs": 5,
+      "crop_classes": {
+        "REAL": 74,
+        "FAKE": 74
+      }
+    },
+    "test": {
+      "crops": 0,
+      "videos": 0,
+      "pairs": 0,
+      "crop_classes": {}
+    },
+    "reserved": {
+      "crops": 189,
+      "videos": 14,
+      "pairs": 7,
+      "crop_classes": {
+        "REAL": 93,
+        "FAKE": 96
+      }
+    }
+  },
+  "source_group_donor_pair_video_crop_hash_disjointness_checks_passed": true,
+  "all_selected_crop_hashes_rgb256_verified": true,
+  "source_group_attestation": "User supplied; no identity matching",
+  "cross_role_donor_target_identity_disjointness_verified": false,
+  "validation_independent_group_count": 1,
+  "empty_test_csv_is_schema_placeholder_only": true,
+  "limitations": [
+    "Only two user-reported source groups and two donor records.",
+    "Five validation pairs all belong to one source group.",
+    "Entire collection previously observed; no independent final test.",
+    "Video-level labels do not verify each frame manipulation."
+  ],
+  "training_performed": false,
+  "production_changed": false
+}

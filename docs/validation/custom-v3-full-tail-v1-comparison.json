@@ -1,0 +1,786 @@
+{
+  "date": "2026-12-01",
+  "run": {
+    "mode": "full_face_conv4_and_head_finetune",
+    "seed": 42,
+    "epochs_max": 3,
+    "batch_size": 8,
+    "prefix_batch_size": 2,
+    "conv4_lr": 1e-05,
+    "head_lr": 0.0001,
+    "weight_decay": 0.0001,
+    "all_batchnorm_stats_and_affine_frozen": true,
+    "augmentation": false,
+    "pretrained_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+    "source_region_manifest_sha256": {
+      "train": "761ab6e1efb697f3a2221775e8afb195e37ba956e94bdb442f7553175725e24a",
+      "val": "bd5f882912fb71b8009805acc96ccd4d010a6e4b536e7f5bc6effcf864f4f3de",
+      "test": "132bdf435b21e817f61ccb538317d763829f047a7d86755c52876debe9936b66"
+    },
+    "split_manifest_sha256": {
+      "train": "761ab6e1efb697f3a2221775e8afb195e37ba956e94bdb442f7553175725e24a",
+      "val": "bd5f882912fb71b8009805acc96ccd4d010a6e4b536e7f5bc6effcf864f4f3de"
+    },
+    "counts": {
+      "train": {
+        "crops": 289,
+        "videos": 18
+      },
+      "val": {
+        "crops": 148,
+        "videos": 10
+      }
+    },
+    "selection": "maximum validation VIDEO balanced accuracy at 0.5; ties: minimum video log loss; includes epoch 0; test not evaluated",
+    "patience": 2,
+    "crop_policy": "unchanged square RGB256 cubic crop, reflect padding, margin .2 each side",
+    "thresholds": {
+      "real_max": 0.3,
+      "fake_min": 0.7,
+      "binary": 0.5
+    },
+    "test_available": false,
+    "production_updated": false,
+    "limitations": [
+      "Custom development data and validation already observed; not independent test.",
+      "Train B 006-012,014-015; validation A 001-005; reserve 013,016-021.",
+      "Source-group/donor-record disjoint subset; cross-role identities not verified.",
+      "Only one source group in validation; 5 pairs do not establish general accuracy.",
+      "REAL labels user-attested; FAKE video labels inherited by frames."
+    ],
+    "dataset_mode": "generic_whole_face_crops",
+    "crop_directory": "data\\processed\\custom-v3-development-v1",
+    "crop_config_sha256": "a1e94956ed6ab79831a868dc73739fe1cde0d17f5f2a8e4dd97f95b7af0b948a",
+    "reference_features_sha256": "7796ab65eb90ba0a0fd7bbfa24ac9bed1f3ffdba662e8915dfcfd9e34dfbb7b3"
+  },
+  "report": {
+    "best_epoch": 3,
+    "history": [
+      {
+        "epoch": 1,
+        "weighted_train_loss": 1.0060272356495261,
+        "validation": {
+          "videos": 10,
+          "video_log_loss": 1.0554057866852076,
+          "binary_accuracy": 0.4,
+          "balanced_accuracy": 0.4,
+          "real_recall": 0.0,
+          "fake_recall": 0.8,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 5,
+            "fn": 1,
+            "tp": 4
+          },
+          "outcomes": {
+            "UNCERTAIN": 3,
+            "FAKE": 7
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_001.mp4",
+              "source_label": 1,
+              "fake_score": 0.46746186216672264,
+              "label": "UNCERTAIN",
+              "crops": 15
+            },
+            {
+              "source_video_id": "fake_002.mp4",
+              "source_label": 1,
+              "fake_score": 0.7560173710808158,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "fake_003.mp4",
+              "source_label": 1,
+              "fake_score": 0.830342061817646,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "fake_004.mp4",
+              "source_label": 1,
+              "fake_score": 0.562587661202997,
+              "label": "UNCERTAIN",
+              "crops": 16
+            },
+            {
+              "source_video_id": "fake_005.mp4",
+              "source_label": 1,
+              "fake_score": 0.5879224999384447,
+              "label": "UNCERTAIN",
+              "crops": 11
+            },
+            {
+              "source_video_id": "real_001.mp4",
+              "source_label": 0,
+              "fake_score": 0.7464297662178675,
+              "label": "FAKE",
+              "crops": 15
+            },
+            {
+              "source_video_id": "real_002.mp4",
+              "source_label": 0,
+              "fake_score": 0.7388080491218716,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "real_003.mp4",
+              "source_label": 0,
+              "fake_score": 0.884075466543436,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "real_004.mp4",
+              "source_label": 0,
+              "fake_score": 0.7153592417016625,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "real_005.mp4",
+              "source_label": 0,
+              "fake_score": 0.877014157446948,
+              "label": "FAKE",
+              "crops": 11
+            }
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "weighted_train_loss": 0.9412456619320437,
+        "validation": {
+          "videos": 10,
+          "video_log_loss": 1.0130041439664002,
+          "binary_accuracy": 0.4,
+          "balanced_accuracy": 0.4,
+          "real_recall": 0.0,
+          "fake_recall": 0.8,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 5,
+            "fn": 1,
+            "tp": 4
+          },
+          "outcomes": {
+            "UNCERTAIN": 4,
+            "FAKE": 6
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_001.mp4",
+              "source_label": 1,
+              "fake_score": 0.4493583247065544,
+              "label": "UNCERTAIN",
+              "crops": 15
+            },
+            {
+              "source_video_id": "fake_002.mp4",
+              "source_label": 1,
+              "fake_score": 0.7304927157238126,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "fake_003.mp4",
+              "source_label": 1,
+              "fake_score": 0.8091167267411947,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "fake_004.mp4",
+              "source_label": 1,
+              "fake_score": 0.5405716742388904,
+              "label": "UNCERTAIN",
+              "crops": 16
+            },
+            {
+              "source_video_id": "fake_005.mp4",
+              "source_label": 1,
+              "fake_score": 0.5587262971834703,
+              "label": "UNCERTAIN",
+              "crops": 11
+            },
+            {
+              "source_video_id": "real_001.mp4",
+              "source_label": 0,
+              "fake_score": 0.7194990734259288,
+              "label": "FAKE",
+              "crops": 15
+            },
+            {
+              "source_video_id": "real_002.mp4",
+              "source_label": 0,
+              "fake_score": 0.7156780324876308,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "real_003.mp4",
+              "source_label": 0,
+              "fake_score": 0.8609871044754982,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "real_004.mp4",
+              "source_label": 0,
+              "fake_score": 0.6929028835147619,
+              "label": "UNCERTAIN",
+              "crops": 16
+            },
+            {
+              "source_video_id": "real_005.mp4",
+              "source_label": 0,
+              "fake_score": 0.8540409261530096,
+              "label": "FAKE",
+              "crops": 11
+            }
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "weighted_train_loss": 0.8954868102446198,
+        "validation": {
+          "videos": 10,
+          "video_log_loss": 0.9826767081674446,
+          "binary_accuracy": 0.4,
+          "balanced_accuracy": 0.4,
+          "real_recall": 0.0,
+          "fake_recall": 0.8,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 5,
+            "fn": 1,
+            "tp": 4
+          },
+          "outcomes": {
+            "UNCERTAIN": 6,
+            "FAKE": 4
+          },
+          "predictions": [
+            {
+              "source_video_id": "fake_001.mp4",
+              "source_label": 1,
+              "fake_score": 0.4390761688351631,
+              "label": "UNCERTAIN",
+              "crops": 15
+            },
+            {
+              "source_video_id": "fake_002.mp4",
+              "source_label": 1,
+              "fake_score": 0.7106082160025835,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "fake_003.mp4",
+              "source_label": 1,
+              "fake_score": 0.7922762166708708,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "fake_004.mp4",
+              "source_label": 1,
+              "fake_score": 0.5255964654497802,
+              "label": "UNCERTAIN",
+              "crops": 16
+            },
+            {
+              "source_video_id": "fake_005.mp4",
+              "source_label": 1,
+              "fake_score": 0.5406181432984092,
+              "label": "UNCERTAIN",
+              "crops": 11
+            },
+            {
+              "source_video_id": "real_001.mp4",
+              "source_label": 0,
+              "fake_score": 0.6993843346834183,
+              "label": "UNCERTAIN",
+              "crops": 15
+            },
+            {
+              "source_video_id": "real_002.mp4",
+              "source_label": 0,
+              "fake_score": 0.6982462299056351,
+              "label": "UNCERTAIN",
+              "crops": 16
+            },
+            {
+              "source_video_id": "real_003.mp4",
+              "source_label": 0,
+              "fake_score": 0.8420690782368183,
+              "label": "FAKE",
+              "crops": 16
+            },
+            {
+              "source_video_id": "real_004.mp4",
+              "source_label": 0,
+              "fake_score": 0.6760011715814471,
+              "label": "UNCERTAIN",
+              "crops": 16
+            },
+            {
+              "source_video_id": "real_005.mp4",
+              "source_label": 0,
+              "fake_score": 0.8344136259772561,
+              "label": "FAKE",
+              "crops": 11
+            }
+          ]
+        }
+      }
+    ],
+    "baseline_validation": {
+      "videos": 10,
+      "video_log_loss": 1.1040068165781491,
+      "binary_accuracy": 0.4,
+      "balanced_accuracy": 0.4,
+      "real_recall": 0.0,
+      "fake_recall": 0.8,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 5,
+        "fn": 1,
+        "tp": 4
+      },
+      "outcomes": {
+        "UNCERTAIN": 3,
+        "FAKE": 7
+      },
+      "predictions": [
+        {
+          "source_video_id": "fake_001.mp4",
+          "source_label": 1,
+          "fake_score": 0.4920901934305827,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "fake_002.mp4",
+          "source_label": 1,
+          "fake_score": 0.7821179078891873,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_003.mp4",
+          "source_label": 1,
+          "fake_score": 0.8516798932105303,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_004.mp4",
+          "source_label": 1,
+          "fake_score": 0.5897093126550317,
+          "label": "UNCERTAIN",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_005.mp4",
+          "source_label": 1,
+          "fake_score": 0.6245691288601268,
+          "label": "UNCERTAIN",
+          "crops": 11
+        },
+        {
+          "source_video_id": "real_001.mp4",
+          "source_label": 0,
+          "fake_score": 0.7748057077328364,
+          "label": "FAKE",
+          "crops": 15
+        },
+        {
+          "source_video_id": "real_002.mp4",
+          "source_label": 0,
+          "fake_score": 0.7634880028199404,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "real_003.mp4",
+          "source_label": 0,
+          "fake_score": 0.9063283987343311,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "real_004.mp4",
+          "source_label": 0,
+          "fake_score": 0.7394866617396474,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "real_005.mp4",
+          "source_label": 0,
+          "fake_score": 0.897741594097831,
+          "label": "FAKE",
+          "crops": 11
+        }
+      ]
+    },
+    "selected_validation": {
+      "videos": 10,
+      "video_log_loss": 0.9826767081674446,
+      "binary_accuracy": 0.4,
+      "balanced_accuracy": 0.4,
+      "real_recall": 0.0,
+      "fake_recall": 0.8,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 5,
+        "fn": 1,
+        "tp": 4
+      },
+      "outcomes": {
+        "UNCERTAIN": 6,
+        "FAKE": 4
+      },
+      "predictions": [
+        {
+          "source_video_id": "fake_001.mp4",
+          "source_label": 1,
+          "fake_score": 0.4390761688351631,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "fake_002.mp4",
+          "source_label": 1,
+          "fake_score": 0.7106082160025835,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_003.mp4",
+          "source_label": 1,
+          "fake_score": 0.7922762166708708,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_004.mp4",
+          "source_label": 1,
+          "fake_score": 0.5255964654497802,
+          "label": "UNCERTAIN",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_005.mp4",
+          "source_label": 1,
+          "fake_score": 0.5406181432984092,
+          "label": "UNCERTAIN",
+          "crops": 11
+        },
+        {
+          "source_video_id": "real_001.mp4",
+          "source_label": 0,
+          "fake_score": 0.6993843346834183,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "real_002.mp4",
+          "source_label": 0,
+          "fake_score": 0.6982462299056351,
+          "label": "UNCERTAIN",
+          "crops": 16
+        },
+        {
+          "source_video_id": "real_003.mp4",
+          "source_label": 0,
+          "fake_score": 0.8420690782368183,
+          "label": "FAKE",
+          "crops": 16
+        },
+        {
+          "source_video_id": "real_004.mp4",
+          "source_label": 0,
+          "fake_score": 0.6760011715814471,
+          "label": "UNCERTAIN",
+          "crops": 16
+        },
+        {
+          "source_video_id": "real_005.mp4",
+          "source_label": 0,
+          "fake_score": 0.8344136259772561,
+          "label": "FAKE",
+          "crops": 11
+        }
+      ]
+    },
+    "selected_train": {
+      "videos": 18,
+      "video_log_loss": 0.7045765130772849,
+      "binary_accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.6666666666666666,
+      "real_recall": 0.4444444444444444,
+      "fake_recall": 0.8888888888888888,
+      "confusion_matrix": {
+        "tn": 4,
+        "fp": 5,
+        "fn": 1,
+        "tp": 8
+      },
+      "outcomes": {
+        "UNCERTAIN": 17,
+        "FAKE": 1
+      },
+      "predictions": [
+        {
+          "source_video_id": "fake_006.mp4",
+          "source_label": 1,
+          "fake_score": 0.566173467040062,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "fake_007.mp4",
+          "source_label": 1,
+          "fake_score": 0.6003357576472419,
+          "label": "UNCERTAIN",
+          "crops": 14
+        },
+        {
+          "source_video_id": "fake_008.mp4",
+          "source_label": 1,
+          "fake_score": 0.5924851056188345,
+          "label": "UNCERTAIN",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_009.mp4",
+          "source_label": 1,
+          "fake_score": 0.45273776203393934,
+          "label": "UNCERTAIN",
+          "crops": 10
+        },
+        {
+          "source_video_id": "fake_010.mp4",
+          "source_label": 1,
+          "fake_score": 0.5079765962436795,
+          "label": "UNCERTAIN",
+          "crops": 16
+        },
+        {
+          "source_video_id": "fake_011.mp4",
+          "source_label": 1,
+          "fake_score": 0.5211052676041921,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "fake_012.mp4",
+          "source_label": 1,
+          "fake_score": 0.6140743484099705,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "fake_014.mp4",
+          "source_label": 1,
+          "fake_score": 0.6888365134596824,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "fake_015.mp4",
+          "source_label": 1,
+          "fake_score": 0.6788786690810631,
+          "label": "UNCERTAIN",
+          "crops": 29
+        },
+        {
+          "source_video_id": "real_006.mp4",
+          "source_label": 0,
+          "fake_score": 0.6911023944616318,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "real_007.mp4",
+          "source_label": 0,
+          "fake_score": 0.6423626116343907,
+          "label": "UNCERTAIN",
+          "crops": 14
+        },
+        {
+          "source_video_id": "real_008.mp4",
+          "source_label": 0,
+          "fake_score": 0.45101219159550965,
+          "label": "UNCERTAIN",
+          "crops": 16
+        },
+        {
+          "source_video_id": "real_009.mp4",
+          "source_label": 0,
+          "fake_score": 0.40465162017128686,
+          "label": "UNCERTAIN",
+          "crops": 11
+        },
+        {
+          "source_video_id": "real_010.mp4",
+          "source_label": 0,
+          "fake_score": 0.4872748295466105,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "real_011.mp4",
+          "source_label": 0,
+          "fake_score": 0.44893204101494383,
+          "label": "UNCERTAIN",
+          "crops": 14
+        },
+        {
+          "source_video_id": "real_012.mp4",
+          "source_label": 0,
+          "fake_score": 0.5262728390594323,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "real_014.mp4",
+          "source_label": 0,
+          "fake_score": 0.6859795431296031,
+          "label": "UNCERTAIN",
+          "crops": 15
+        },
+        {
+          "source_video_id": "real_015.mp4",
+          "source_label": 0,
+          "fake_score": 0.7047568271900045,
+          "label": "FAKE",
+          "crops": 29
+        }
+      ]
+    },
+    "prefix_seconds": 452.57801409999956,
+    "wall_seconds": 520.5002533000006,
+    "checkpoint_sha256": "a104142826f2583a8577b5ab8b83f30f77c674d2afc58c3ecf5ecba6a0958e14",
+    "checkpoint_bytes": 87753621,
+    "checkpoint_strict_reload": true,
+    "full_vs_cached_max_abs_difference": 0.0,
+    "test_evaluated": false,
+    "production_updated": false
+  },
+  "verification": {
+    "changed_tensor_names": [
+      "conv4.conv1.weight",
+      "conv4.pointwise.weight",
+      "last_linear.weight",
+      "last_linear.bias"
+    ],
+    "frozen_prefix_and_all_BatchNorm_tensors_unchanged": true,
+    "checkpoint_strict_reload": true,
+    "validation_metrics_reproduced": true,
+    "full_forward_vs_cached_prefix_score_abs_difference": 1.4901161193847656e-08,
+    "test_evaluated": false,
+    "production_updated": false
+  },
+  "baseline_auc": 0.24,
+  "selected_auc": 0.24,
+  "head_only_validation": {
+    "videos": 10,
+    "video_log_loss": 1.0897847712390185,
+    "binary_accuracy": 0.4,
+    "balanced_accuracy": 0.4,
+    "real_recall": 0.0,
+    "fake_recall": 0.8,
+    "confusion_matrix": {
+      "tn": 0,
+      "fp": 5,
+      "fn": 1,
+      "tp": 4
+    },
+    "outcomes": {
+      "UNCERTAIN": 3,
+      "FAKE": 7
+    },
+    "predictions": [
+      {
+        "source_video_id": "fake_001.mp4",
+        "source_label": 1,
+        "fake_score": 0.49296700159708656,
+        "label": "UNCERTAIN",
+        "crops": 15
+      },
+      {
+        "source_video_id": "fake_002.mp4",
+        "source_label": 1,
+        "fake_score": 0.7777317576110363,
+        "label": "FAKE",
+        "crops": 16
+      },
+      {
+        "source_video_id": "fake_003.mp4",
+        "source_label": 1,
+        "fake_score": 0.8460113424807787,
+        "label": "FAKE",
+        "crops": 16
+      },
+      {
+        "source_video_id": "fake_004.mp4",
+        "source_label": 1,
+        "fake_score": 0.5900589050725102,
+        "label": "UNCERTAIN",
+        "crops": 16
+      },
+      {
+        "source_video_id": "fake_005.mp4",
+        "source_label": 1,
+        "fake_score": 0.620134023102847,
+        "label": "UNCERTAIN",
+        "crops": 11
+      },
+      {
+        "source_video_id": "real_001.mp4",
+        "source_label": 0,
+        "fake_score": 0.7689639498790105,
+        "label": "FAKE",
+        "crops": 15
+      },
+      {
+        "source_video_id": "real_002.mp4",
+        "source_label": 0,
+        "fake_score": 0.7603764219675213,
+        "label": "FAKE",
+        "crops": 16
+      },
+      {
+        "source_video_id": "real_003.mp4",
+        "source_label": 0,
+        "fake_score": 0.8996909409761429,
+        "label": "FAKE",
+        "crops": 16
+      },
+      {
+        "source_video_id": "real_004.mp4",
+        "source_label": 0,
+        "fake_score": 0.7385034263134003,
+        "label": "FAKE",
+        "crops": 16
+      },
+      {
+        "source_video_id": "real_005.mp4",
+        "source_label": 0,
+        "fake_score": 0.8926740803501823,
+        "label": "FAKE",
+        "crops": 11
+      }
+    ]
+  },
+  "software_tests_passed": 9,
+  "scope": "Observed custom development set; no independent test or production update",
+  "comparison_limit": "Tail run uses mini-batch updates; earlier head-only used full-batch updates. Not a single-factor conv4 ablation."
+}

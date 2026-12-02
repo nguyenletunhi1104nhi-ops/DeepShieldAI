@@ -51,6 +51,9 @@ def test_predict_image_reuses_checkpoint_preprocessing_and_score(tmp_path):
     Image.new('RGB', (90, 90), 'red').save(path)
     result = predict_image(path, FaceDetector(), StubClassifier())
     assert result['status'] == 'SUCCESS' and result['label'] == 'FAKE'
+    assert result['analysis_task']=='face_manipulation_signals'
+    assert result['ai_generation_assessment']['supported'] is False
+    assert result['ai_generation_assessment']['label'] is None
     assert result['binary_label'] == 'FAKE' and result['fake_score'] == pytest.approx(.8)
     assert result['real_score'] == pytest.approx(.2)
     assert result['face']['output_size'] == 256
@@ -63,6 +66,20 @@ def test_no_face_never_calls_classifier_or_assigns_label(tmp_path):
     result = predict_image(path, FaceDetector(face=False), classifier)
     assert not hasattr(classifier, 'called')
     assert result['status'] == 'INSUFFICIENT_DATA'
+    assert all(result[key] is None for key in ('label', 'binary_label', 'fake_score', 'real_score', 'risk_level'))
+
+
+def test_multiple_image_faces_do_not_score_one_person_as_the_whole_image(tmp_path):
+    class MultipleFaces:
+        def detect(self, image):
+            return [Detection((10, 10, 60, 60), .95), Detection((95, 10, 60, 60), .96)]
+    path = tmp_path / 'group.png'
+    Image.new('RGB', (180, 100), 'red').save(path)
+    classifier = StubClassifier()
+    result = predict_image(path, MultipleFaces(), classifier)
+    assert result['faces_detected'] == 2 and result['status'] == 'INSUFFICIENT_DATA'
+    assert not hasattr(classifier, 'called')
+    assert result['face'] is None and 'MULTIPLE_FACES_NOT_SUPPORTED' in result['warnings']
     assert all(result[key] is None for key in ('label', 'binary_label', 'fake_score', 'real_score', 'risk_level'))
 
 

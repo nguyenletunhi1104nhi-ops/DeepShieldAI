@@ -1,0 +1,29 @@
+{
+  "model_version": "deepshield-regional-eyes-mouth-3seed-v1",
+  "display_name": "Mắt + miệng · 3 seed · thử nghiệm",
+  "encoder_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+  "head_code_sha256": "5da971fbcce3fc8ec63a786d8da38144aa4c37a09da8b1c5e8e3bfaaa762d52e",
+  "roi_code_sha256": "265719c06a19613394dc8e7301e45c632ddb3fbc862fec60f2eeaca53c090b44",
+  "labels": {
+    "REAL": 0,
+    "FAKE": 1
+  },
+  "members": [
+    {
+      "seed": 42,
+      "path": "artifacts/models/regional-ensemble-v1/both-seed42.pt",
+      "sha256": "9f568609561f9e357e794a6379a0b3a2cd9da350b7817302b3915ec563991eff"
+    },
+    {
+      "seed": 43,
+      "path": "artifacts/models/regional-ensemble-v1/both-seed43.pt",
+      "sha256": "c77a79baed61cc8e3a92699d38151a582af8aefed461fd1fc7dee480e7de91da"
+    },
+    {
+      "seed": 44,
+      "path": "artifacts/models/regional-ensemble-v1/both-seed44.pt",
+      "sha256": "a94cbf4f4a9bdc01ab97e44a77832c3fc87d10c77e7c52fd2d843cd848457661"
+    }
+  ],
+  "probability_calibrated": false
+}

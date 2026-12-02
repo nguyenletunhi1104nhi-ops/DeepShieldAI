@@ -1,0 +1,97 @@
+{
+  "total_videos": 106,
+  "scored_videos": 106,
+  "status_counts": {
+    "SUCCESS": 106
+  },
+  "label_or_status_counts": {
+    "REAL": 61,
+    "FAKE": 5,
+    "UNCERTAIN": 40
+  },
+  "decisions_by_source_label": {
+    "REAL": {
+      "REAL": 33,
+      "UNCERTAIN": 20
+    },
+    "FAKE": {
+      "REAL": 28,
+      "FAKE": 5,
+      "UNCERTAIN": 20
+    }
+  },
+  "scored_coverage": 1.0,
+  "confident_coverage_all_inputs": 0.6226415094339622,
+  "binary_confusion_matrix_scored_only_threshold_0_5": {
+    "tn": 47,
+    "fp": 6,
+    "fn": 35,
+    "tp": 18
+  },
+  "binary_accuracy_scored_only": 0.6132075471698113,
+  "mean_wall_seconds_per_input": 6.000710150943396,
+  "mean_inference_seconds_scored_video": 4.932173417924547,
+  "saved_crops": 400,
+  "saved_crops_from_scored_videos": 400,
+  "frames_expected": 410,
+  "frames_valid": 400,
+  "wall_seconds": 636.394,
+  "config": {
+    "purpose": "Frozen SDFVD external-source baseline, not a training run",
+    "checkpoint_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+    "model_version": "deepfakebench-xception-ffpp-c23-v1.0.1",
+    "detector_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "manifest_sha256": "972245e47d267429d17eee6c685d84148170c16b48abd90a1f4ff23e08dc8dd0",
+    "preprocessing": {
+      "size": 256,
+      "margin": 0.2,
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "min_face_size": 32,
+      "max_image_bytes": 10485760,
+      "max_video_bytes": 52428800,
+      "max_pixels": 25000000,
+      "sample_fps": 1.0,
+      "max_frames": 30,
+      "max_duration": 30.0,
+      "min_video_coverage": 0.5,
+      "min_valid_frames": 1,
+      "interpolation": "cubic",
+      "alignment": "square",
+      "alignment_scale": 1.3
+    },
+    "thresholds": {
+      "real_max": 0.3,
+      "fake_min": 0.7,
+      "binary": 0.5
+    },
+    "policy": {
+      "sample_fps": 1.0,
+      "aggregation": "mean",
+      "run_min_samples": 3,
+      "run_min_seconds": 1.0
+    },
+    "device": "cpu",
+    "normalization": "h264_24fps_max720_crf20",
+    "training_performed": false,
+    "threshold_tuning_performed": false,
+    "production_model_updated": false,
+    "crop_contract": "Lossless RGB uint8 PNG, 256x256; exact samples scored by web inference helper",
+    "crop_export_policy": "Only single-face samples; retain diagnostic crops even from an insufficient-data video, explicitly marked unscored",
+    "limitations": [
+      "Source labels supplied by SDFVD publisher, not independently verified frame annotations.",
+      "No verified person-level disjointness or unknown pretrained data exposure exclusion.",
+      "Single-face-only policy and 1 fps sampling may miss edits.",
+      "Binary accuracy is conditional on scored videos; uncertainty and no-result counts reported separately.",
+      "These videos are evaluation data and are not added to training automatically."
+    ]
+  }
+}

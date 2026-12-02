@@ -1,0 +1,38 @@
+{
+  "purpose": "smoke/debug; not independent benchmark",
+  "total": 40,
+  "status_counts": {
+    "SUCCESS": 31,
+    "ERROR": 6,
+    "INSUFFICIENT_DATA": 3
+  },
+  "label_counts": {
+    "REAL": 12,
+    "NO_RESULT": 9,
+    "UNCERTAIN": 5,
+    "FAKE": 14
+  },
+  "scored_videos": 31,
+  "binary_confusion_matrix_scored_only": {
+    "tn": 11,
+    "fp": 2,
+    "fn": 4,
+    "tp": 14
+  },
+  "binary_accuracy_scored_only": 0.8064516129032258,
+  "wall_seconds": 674.72,
+  "limitations": [
+    "Known FF++ train ID overlap; not independent from pretrained checkpoint.",
+    "Source labels are inherited from manifest, not independently verified.",
+    "No-score/error/uncertain counts must be reported alongside conditional metrics.",
+    "Single-face-only policy; 1 fps can miss short manipulations.",
+    "H264 24 fps max720 crf20 profile; initial batch auto thread policy differs from final web 2-thread policy."
+  ],
+  "error_reason_recheck": {
+    "VIDEO_TOO_LONG": 6
+  },
+  "normalization_note": "Initial batch used automatic FFmpeg threads. Final web uses fixed 2 threads; re-encoding can change scores. This batch is a smoke baseline, not an exact regression snapshot of the final web.",
+  "technical_tests_passed": 49,
+  "source_labels_verified_independently": false,
+  "confident_coverage_all_videos": 0.65
+}

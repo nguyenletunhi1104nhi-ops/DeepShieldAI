@@ -1,0 +1,9 @@
+{
+  "ready_triplets_verified": 400,
+  "source_full_image_bytes_unchanged": true,
+  "split_group_and_labels_preserved": true,
+  "regional_png_hashes_shapes_verified": true,
+  "regional_bounds_exclude_reflection_padding": true,
+  "training_performed": false,
+  "regional_scores_produced": false
+}

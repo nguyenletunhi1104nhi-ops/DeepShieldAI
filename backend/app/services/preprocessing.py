@@ -33,8 +33,14 @@ class PreprocessConfig:
     min_video_coverage: float = 0.5
     min_valid_frames: int = 1
     interpolation: str = 'auto'
+    alignment: str = 'square'
+    alignment_scale: float = 1.3
 
     def __post_init__(self):
+        if self.alignment not in {'square', 'yunet_5pt'}:
+            raise ValueError('alignment must be square or yunet_5pt')
+        if not math.isfinite(self.alignment_scale) or not 1 <= self.alignment_scale <= 2:
+            raise ValueError('alignment_scale must be between 1 and 2')
         if self.interpolation not in {'auto', 'cubic'}:
             raise ValueError('interpolation must be auto or cubic')
         if self.size < 1 or self.min_face_size < 1:
@@ -72,6 +78,7 @@ class FaceSample:
     rgb: np.ndarray
     tensor: np.ndarray  # float32 CHW; add batch dimension for PyTorch
     metadata: dict
+    context_rgb: np.ndarray | None = None  # bounded video preview; never used as model input
 
 
 @dataclass
@@ -171,6 +178,19 @@ def process_frame(bgr: np.ndarray, detector: Detector, config: PreprocessConfig,
     # Largest face is the MVP main-face policy; it does not track identity.
     selected = max(candidates, key=lambda d: (d.bbox[2]*d.bbox[3], d.confidence))
     sample = crop_face(bgr, selected, config)
+    if config.alignment == 'yunet_5pt':
+        from .face_alignment import AlignmentError, align_face
+        try:
+            aligned, alignment_metadata = align_face(bgr, selected, config.size, config.alignment_scale)
+        except AlignmentError as exc:
+            record.update(status='INVALID_LANDMARKS')
+            record['warnings'].append('ALIGNMENT_FAILED: ' + str(exc))
+            return None, record
+        rgb = cv2.cvtColor(aligned, cv2.COLOR_BGR2RGB)
+        sample = FaceSample(rgb, normalize_rgb(rgb, config), {
+            'bbox_xywh': list(selected.bbox), 'landmarks_xy': selected.landmarks,
+            'confidence': selected.confidence, 'source_size_wh': [width,height],
+            'output_size': config.size, **alignment_metadata})
     record.update(sample.metadata)
     record['status'] = 'READY'
     if len(candidates) > 1:

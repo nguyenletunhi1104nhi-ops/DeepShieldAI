@@ -1,0 +1,35 @@
+{
+  "model_version": "deepfakebench-xception-ffpp-c23-v1.0.1",
+  "checkpoint_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+  "real_checkpoint_used": true,
+  "api": {
+    "image": {
+      "status": "SUCCESS",
+      "model_version": "deepfakebench-xception-ffpp-c23-v1.0.1",
+      "label": "REAL",
+      "binary_label": "REAL",
+      "fake_score": 0.08423925191164017,
+      "frames_sampled": 1,
+      "frames_valid": 1,
+      "coverage": 1.0,
+      "end_to_end_ms": 1511.64
+    },
+    "video": {
+      "status": "SUCCESS",
+      "model_version": "deepfakebench-xception-ffpp-c23-v1.0.1",
+      "label": "UNCERTAIN",
+      "binary_label": "FAKE",
+      "fake_score": 0.6505278371274471,
+      "frames_sampled": 16,
+      "frames_valid": 15,
+      "coverage": 0.9375,
+      "end_to_end_ms": 18860.68
+    }
+  },
+  "cli_api_video_score_difference": 0.0,
+  "engine_reused": true,
+  "explicit_delete_verified": true,
+  "accuracy_evaluation": false,
+  "production_checkpoint_changed": false,
+  "wall_seconds": 42.04
+}

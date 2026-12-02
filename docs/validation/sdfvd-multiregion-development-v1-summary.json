@@ -1,0 +1,41 @@
+{
+  "purpose": "SDFVD repurposed for training/development by explicit user instruction",
+  "seed": 42,
+  "input_manifest_sha256": "5edb0bacd43a0cac74846edd87a25f7f03f0aea71535882c7b14a04c68461207",
+  "prior_baseline_observed": true,
+  "independent_final_test_available": false,
+  "near_duplicate_scene_edges": [],
+  "scene_signature_rule": {
+    "frames": "first/middle/last of original videos",
+    "phash_max_hamming": 6,
+    "dhash_max_hamming": 6,
+    "max_mean_color_difference": 0.05
+  },
+  "splits": {
+    "train": {
+      "crops": 317,
+      "videos": 84,
+      "groups": 42,
+      "video_labels": {
+        "FAKE": 42,
+        "REAL": 42
+      }
+    },
+    "val": {
+      "crops": 83,
+      "videos": 22,
+      "groups": 11,
+      "video_labels": {
+        "REAL": 11,
+        "FAKE": 11
+      }
+    }
+  },
+  "limitations": [
+    "Pairs follow matching filename numbers and previously inspected first-frame scene correspondence.",
+    "Scene pHash/dHash checks are conservative heuristics; they do not prove near-duplicate absence.",
+    "Person identities and face donor reuse are not verified; validation is pair/scene-disjoint only.",
+    "All SDFVD baseline scores already observed; validation is development evidence, not final independent accuracy.",
+    "No MoMo/FF++ media added to training."
+  ]
+}

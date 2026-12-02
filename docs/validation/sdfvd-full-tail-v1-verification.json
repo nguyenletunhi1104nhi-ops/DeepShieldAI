@@ -1,0 +1,14 @@
+{
+  "changed_tensor_names": [
+    "conv4.conv1.weight",
+    "conv4.pointwise.weight",
+    "last_linear.weight",
+    "last_linear.bias"
+  ],
+  "frozen_prefix_and_all_BatchNorm_tensors_unchanged": true,
+  "checkpoint_strict_reload": true,
+  "validation_metrics_reproduced": true,
+  "full_forward_vs_cached_prefix_score_abs_difference": 0.0,
+  "test_evaluated": false,
+  "production_updated": false
+}

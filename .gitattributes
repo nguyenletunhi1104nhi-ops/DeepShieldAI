@@ -1,0 +1,5 @@
+* text=auto
+# Model manifests verify source-file hashes; keep these bytes stable on Windows.
+*.py text eol=lf
+*.json text eol=lf
+*.pt binary

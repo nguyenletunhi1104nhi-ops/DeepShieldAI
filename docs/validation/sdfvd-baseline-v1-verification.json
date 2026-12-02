@@ -1,0 +1,17 @@
+{
+  "videos_verified": 106,
+  "source_label_counts": {
+    "1": 53,
+    "0": 53
+  },
+  "crop_pngs_verified": 400,
+  "scored_frames_verified": 400,
+  "mean_aggregation_verified": true,
+  "frozen_thresholds_verified": true,
+  "error_and_insufficient_results_have_no_scores": true,
+  "summary_denominators_verified": true,
+  "crop_hashes_geometry_and_source_labels_verified": true,
+  "training_allowed": false,
+  "exported_png_reinference_samples": 2,
+  "exported_png_reinference_max_abs_difference": 7.450580596923828e-09
+}

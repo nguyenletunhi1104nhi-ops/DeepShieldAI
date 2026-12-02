@@ -1,0 +1,157 @@
+{
+  "purpose": "Source-disjoint diagnostic/experimental split; NOT independent checkpoint validation",
+  "metadata_sha256": "30c6269240308b9f06c728fab4d3b7c5e271bfa08eb0c4a05fcdf19d0d793e45",
+  "official_sources": {
+    "repository": "https://github.com/ondyari/FaceForensics",
+    "commit": "e452f055b6eefee41289f9f4cf62718057688c5e",
+    "files": {
+      "train": {
+        "url": "https://raw.githubusercontent.com/ondyari/FaceForensics/e452f055b6eefee41289f9f4cf62718057688c5e/dataset/splits/train.json",
+        "sha256": "e59386911255e6fb0a79a7808ec2210536b8c0474268342694c4bca766d1b347",
+        "pairs": 360
+      },
+      "val": {
+        "url": "https://raw.githubusercontent.com/ondyari/FaceForensics/e452f055b6eefee41289f9f4cf62718057688c5e/dataset/splits/val.json",
+        "sha256": "b48cc511f66938e05356aaa9c67e150b1e3638c355db3d745225b0022884b36e",
+        "pairs": 70
+      },
+      "test": {
+        "url": "https://raw.githubusercontent.com/ondyari/FaceForensics/e452f055b6eefee41289f9f4cf62718057688c5e/dataset/splits/test.json",
+        "sha256": "886f5a0da623c25820692e0d8dc33d197ddb1db527a7f1cfcb9bcbca60fe4f40",
+        "pairs": 70
+      }
+    }
+  },
+  "archive_sha256": "3c151706e041362acba8a5ca11ccea9bd3e1d975e26853ab4830b5b944481e4f",
+  "total": 140,
+  "by_type_label": {
+    "image/REAL": 50,
+    "image/FAKE": 50,
+    "video/REAL": 20,
+    "video/FAKE": 20
+  },
+  "decode_status": {
+    "OK": 140
+  },
+  "integrity_issue_count": 0,
+  "splits": {
+    "train": {
+      "total": 27,
+      "labels": {
+        "REAL": 15,
+        "FAKE": 12
+      },
+      "methods": {
+        "original": 15,
+        "Deepfakes": 5,
+        "FaceSwap": 3,
+        "NeuralTextures": 2,
+        "FaceShifter": 2
+      },
+      "groups": 26
+    },
+    "val": {
+      "total": 5,
+      "labels": {
+        "REAL": 2,
+        "FAKE": 3
+      },
+      "methods": {
+        "original": 2,
+        "FaceSwap": 2,
+        "NeuralTextures": 1
+      },
+      "groups": 5
+    },
+    "test": {
+      "total": 6,
+      "labels": {
+        "REAL": 3,
+        "FAKE": 3
+      },
+      "methods": {
+        "original": 3,
+        "NeuralTextures": 1,
+        "Face2Face": 1,
+        "FaceShifter": 1
+      },
+      "groups": 6
+    },
+    "quarantine": {
+      "total": 2,
+      "labels": {
+        "FAKE": 2
+      },
+      "methods": {
+        "DeepFakeDetection": 2
+      },
+      "groups": 2
+    },
+    "excluded": {
+      "total": 100,
+      "labels": {
+        "REAL": 50,
+        "FAKE": 50
+      },
+      "methods": {
+        "real_image": 50,
+        "StyleGAN": 50
+      },
+      "groups": 100
+    }
+  },
+  "web_limit_issues": {
+    "video_real_002.mp4": [
+      "VIDEO_TOO_LONG"
+    ],
+    "video_real_008.mp4": [
+      "VIDEO_TOO_LONG"
+    ],
+    "video_real_015.mp4": [
+      "VIDEO_TOO_LONG"
+    ],
+    "video_real_020.mp4": [
+      "VIDEO_TOO_LONG"
+    ],
+    "video_fake_007.mp4": [
+      "VIDEO_TOO_LONG"
+    ],
+    "video_fake_017.mp4": [
+      "VIDEO_TOO_LONG"
+    ]
+  },
+  "quarantined": {
+    "video_fake_005.mp4": "unmapped_source_lineage",
+    "video_fake_017.mp4": "unmapped_source_lineage"
+  },
+  "unlisted_media": [],
+  "exact_duplicate_groups": [],
+  "decoded_duplicate_groups": [],
+  "cross_split_source_or_exact_duplicate_leakage": false,
+  "rights_status": "NOT_VERIFIED: upstream access/usage terms must be confirmed before training/use",
+  "crop_contract": {
+    "mode": "square",
+    "margin_each_side": 0.2,
+    "output_size": 256,
+    "rgb": true,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "limitations": [
+    "All 40 videos already used for development smoke checks; test is not blind.",
+    "Source IDs and duplicate hashes do not verify person identity separation.",
+    "No perceptual near-duplicate or face-identity audit; leakage absence is limited to known lineage/exact pixels.",
+    "FF++ train source overlap with pretrained checkpoint; official mapping is inferred from manifest paths, not authenticated provenance.",
+    "38 mapped videos are too few for reliable generalization claims; rights remain unverified.",
+    "100 StyleGAN/real images excluded from face-manipulation video training.",
+    "Long videos keep their source split; any later clips/crops must inherit it. No media transformed here."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "crops_audited": 688,
+  "videos_represented": 35,
+  "flagged_for_review": 253,
+  "flags": {
+    "LOW_LAPLACIAN_VARIANCE": 235,
+    "REFLECTION_PADDING_REVIEW": 18
+  },
+  "manual_review_complete": false,
+  "labels_independently_verified": false,
+  "auto_thresholds": {
+    "min_laplacian_variance": 40,
+    "min_gray_std": 10,
+    "max_padding_fraction": 0.05
+  },
+  "limitations": [
+    "Heuristic flags prioritize review; no crops automatically removed or relabeled.",
+    "Contact sheets show three samples per video, not every crop.",
+    "Pixel quality cannot verify whether a face was manipulated."
+  ]
+}

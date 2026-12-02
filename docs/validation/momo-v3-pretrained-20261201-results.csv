@@ -1,0 +1,143 @@
+﻿id,media_type,source_label,status,label,binary_label,fake_score,pair_id,group_id,donor_id,coverage,frames_valid,frames_expected,wall_seconds,reason,error_code,source
+real_001.mp4,video,0,SUCCESS,FAKE,FAKE,0.774805815021197,custom_pair_001,custom_collection_pending_lineage,,1.0,15,15,19.473,,,DeepShield custom/user-supplied reference
+fake_001.mp4,video,1,SUCCESS,UNCERTAIN,REAL,0.49209002157052356,custom_pair_001,custom_collection_pending_lineage,user_donor_001,1.0,15,15,19.121,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_002.mp4,video,0,SUCCESS,FAKE,FAKE,0.7634881464764476,custom_pair_002,custom_collection_pending_lineage,,1.0,16,16,20.584,,,DeepShield custom/user-supplied reference
+fake_002.mp4,video,1,SUCCESS,FAKE,FAKE,0.7821179199963808,custom_pair_002,custom_collection_pending_lineage,user_donor_001,1.0,16,16,20.188,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_003.mp4,video,0,SUCCESS,FAKE,FAKE,0.9063282832503319,custom_pair_003,custom_collection_pending_lineage,,1.0,16,16,20.358,,,DeepShield custom/user-supplied reference
+fake_003.mp4,video,1,SUCCESS,FAKE,FAKE,0.8516798540949821,custom_pair_003,custom_collection_pending_lineage,user_donor_001,1.0,16,16,19.843,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_004.mp4,video,0,SUCCESS,FAKE,FAKE,0.7394867427647114,custom_pair_004,custom_collection_pending_lineage,,1.0,16,16,19.918,,,DeepShield custom/user-supplied reference
+fake_004.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.5897095277905464,custom_pair_004,custom_collection_pending_lineage,user_donor_001,1.0,16,16,19.73,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_005.mp4,video,0,SUCCESS,FAKE,FAKE,0.8977414559234272,custom_pair_005,custom_collection_pending_lineage,,1.0,11,11,13.738,,,DeepShield custom/user-supplied reference
+fake_005.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.6245690990578044,custom_pair_005,custom_collection_pending_lineage,user_donor_001,1.0,11,11,13.822,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_006.mp4,video,0,SUCCESS,FAKE,FAKE,0.7648811941345532,custom_pair_006,custom_collection_pending_lineage,,1.0,15,15,18.768,,,DeepShield custom/user-supplied reference
+fake_006.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.6356454491615295,custom_pair_006,custom_collection_pending_lineage,user_donor_002,1.0,15,15,18.732,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_007.mp4,video,0,SUCCESS,UNCERTAIN,FAKE,0.6999556422233582,custom_pair_007,custom_collection_pending_lineage,,1.0,14,14,18.72,,,DeepShield custom/user-supplied reference
+fake_007.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.6742030807903835,custom_pair_007,custom_collection_pending_lineage,user_donor_002,1.0,14,14,17.723,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_008.mp4,video,0,SUCCESS,UNCERTAIN,REAL,0.49896861030720174,custom_pair_008,custom_collection_pending_lineage,,1.0,16,16,19.125,,,DeepShield custom/user-supplied reference
+fake_008.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.6320228967815638,custom_pair_008,custom_collection_pending_lineage,user_donor_002,1.0,16,16,19.136,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_009.mp4,video,0,SUCCESS,UNCERTAIN,REAL,0.43670778382908215,custom_pair_009,custom_collection_pending_lineage,,0.7333,11,15,14.195,,,DeepShield custom/user-supplied reference
+fake_009.mp4,video,1,SUCCESS,UNCERTAIN,REAL,0.49420731514692307,custom_pair_009,custom_collection_pending_lineage,user_donor_002,0.6667,10,15,12.851,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_010.mp4,video,0,SUCCESS,UNCERTAIN,FAKE,0.5233122954765955,custom_pair_010,custom_collection_pending_lineage,,0.9375,15,16,18.938,,,DeepShield custom/user-supplied reference
+fake_010.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.5593083393760026,custom_pair_010,custom_collection_pending_lineage,user_donor_002,1.0,16,16,20.116,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_011.mp4,video,0,SUCCESS,UNCERTAIN,REAL,0.49346564364220413,custom_pair_011,custom_collection_pending_lineage,,0.9333,14,15,17.567,,,DeepShield custom/user-supplied reference
+fake_011.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.5743842452764512,custom_pair_011,custom_collection_pending_lineage,user_donor_002,1.0,15,15,18.606,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_012.mp4,video,0,SUCCESS,UNCERTAIN,FAKE,0.5747241715590159,custom_pair_012,custom_collection_pending_lineage,,0.9375,15,16,18.036,,,DeepShield custom/user-supplied reference
+fake_012.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.6681274612744649,custom_pair_012,custom_collection_pending_lineage,user_donor_002,0.9375,15,16,18.259,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_013.mp4,video,0,INSUFFICIENT_DATA,,,,custom_pair_013,custom_collection_pending_lineage,,0.375,6,16,3.59,Không đủ khung hình có khuôn mặt để phân tích.,,DeepShield custom/user-supplied reference
+fake_013.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.6526507337888082,custom_pair_013,custom_collection_pending_lineage,user_donor_002,0.5625,9,16,12.747,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_014.mp4,video,0,SUCCESS,FAKE,FAKE,0.7528118809064229,custom_pair_014,custom_collection_pending_lineage,,1.0,15,15,18.92,,,DeepShield custom/user-supplied reference
+fake_014.mp4,video,1,SUCCESS,FAKE,FAKE,0.7510002454121908,custom_pair_014,custom_collection_pending_lineage,user_donor_002,1.0,15,15,18.78,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_015.mp4,video,0,SUCCESS,FAKE,FAKE,0.7871523766682066,custom_pair_015,custom_collection_pending_lineage,,1.0,29,29,35.119,,,DeepShield custom/user-supplied reference
+fake_015.mp4,video,1,SUCCESS,FAKE,FAKE,0.7576865512749245,custom_pair_015,custom_collection_pending_lineage,user_donor_002,1.0,29,29,34.784,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_016.mp4,video,0,SUCCESS,FAKE,FAKE,0.8119567067999589,custom_pair_016,custom_collection_pending_lineage,,0.9048,19,21,23.372,,,DeepShield custom/user-supplied reference
+fake_016.mp4,video,1,SUCCESS,FAKE,FAKE,0.8858881404525355,custom_pair_016,custom_collection_pending_lineage,user_donor_002,0.9048,19,21,23.473,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_017.mp4,video,0,SUCCESS,UNCERTAIN,REAL,0.4961930854866902,custom_pair_017,custom_collection_pending_lineage,,1.0,15,15,19.107,,,DeepShield custom/user-supplied reference
+fake_017.mp4,video,1,SUCCESS,FAKE,FAKE,0.8883218248685201,custom_pair_017,custom_collection_pending_lineage,user_donor_002,0.9375,15,16,19.311,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_018.mp4,video,0,SUCCESS,FAKE,FAKE,0.7744855796297391,custom_pair_018,custom_collection_pending_lineage,,1.0,15,15,18.614,,,DeepShield custom/user-supplied reference
+fake_018.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.6505278371274471,custom_pair_018,custom_collection_pending_lineage,user_donor_002,0.9375,15,16,18.469,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_019.mp4,video,0,SUCCESS,FAKE,FAKE,0.7013003006577492,custom_pair_019,custom_collection_pending_lineage,,1.0,16,16,19.464,,,DeepShield custom/user-supplied reference
+fake_019.mp4,video,1,SUCCESS,UNCERTAIN,REAL,0.48642691620625556,custom_pair_019,custom_collection_pending_lineage,user_donor_002,1.0,16,16,19.525,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_020.mp4,video,0,SUCCESS,FAKE,FAKE,0.7871244996786118,custom_pair_020,custom_collection_pending_lineage,,0.9091,10,11,12.413,,,DeepShield custom/user-supplied reference
+fake_020.mp4,video,1,SUCCESS,FAKE,FAKE,0.7637800469994545,custom_pair_020,custom_collection_pending_lineage,user_donor_002,0.9091,10,11,12.502,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+real_021.mp4,video,0,SUCCESS,UNCERTAIN,REAL,0.337533094920218,custom_pair_021,custom_collection_pending_lineage,,0.8571,12,14,15.469,,,DeepShield custom/user-supplied reference
+fake_021.mp4,video,1,SUCCESS,UNCERTAIN,FAKE,0.6058438053975502,custom_pair_021,custom_collection_pending_lineage,user_donor_002,0.8571,12,14,15.347,,,DeepShield custom/FaceFusion 3.9.2 hyperswap_1a_256
+face_fake_001.jpg,image,1,SUCCESS,REAL,REAL,0.23378674685955048,,,,1.0,1,,1.138,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_002.jpg,image,1,SUCCESS,REAL,REAL,0.05724896863102913,,,,1.0,1,,1.071,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_003.jpg,image,1,SUCCESS,REAL,REAL,0.028641508892178535,,,,1.0,1,,1.067,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_004.jpg,image,1,SUCCESS,REAL,REAL,0.21517935395240784,,,,1.0,1,,1.069,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_005.jpg,image,1,SUCCESS,REAL,REAL,0.054391298443078995,,,,1.0,1,,1.089,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_006.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.46199938654899597,,,,1.0,1,,1.01,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_007.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.46572181582450867,,,,1.0,1,,1.041,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_008.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.33107542991638184,,,,1.0,1,,1.079,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_009.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.3090790808200836,,,,1.0,1,,1.061,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_010.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.4842607080936432,,,,1.0,1,,1.089,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_011.jpg,image,1,SUCCESS,REAL,REAL,0.2635476589202881,,,,1.0,1,,1.076,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_012.jpg,image,1,SUCCESS,REAL,REAL,0.11417229473590851,,,,1.0,1,,1.021,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_013.jpg,image,1,SUCCESS,REAL,REAL,0.14927874505519867,,,,1.0,1,,1.043,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_014.jpg,image,1,SUCCESS,REAL,REAL,0.19164463877677917,,,,1.0,1,,1.033,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_015.jpg,image,1,SUCCESS,REAL,REAL,0.2062646746635437,,,,1.0,1,,0.971,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_016.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.3075564503669739,,,,1.0,1,,1.065,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_017.jpg,image,1,SUCCESS,REAL,REAL,0.19919784367084503,,,,1.0,1,,1.026,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_018.jpg,image,1,SUCCESS,REAL,REAL,0.05898690223693848,,,,1.0,1,,1.075,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_019.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.43899598717689514,,,,1.0,1,,1.054,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_020.jpg,image,1,SUCCESS,UNCERTAIN,FAKE,0.5595895648002625,,,,1.0,1,,1.11,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_021.jpg,image,1,SUCCESS,REAL,REAL,0.07203560322523117,,,,1.0,1,,1.096,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_022.jpg,image,1,SUCCESS,REAL,REAL,0.10977815836668015,,,,1.0,1,,1.064,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_023.jpg,image,1,SUCCESS,REAL,REAL,0.2900473177433014,,,,1.0,1,,1.084,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_024.jpg,image,1,SUCCESS,REAL,REAL,0.2120826095342636,,,,1.0,1,,1.075,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_025.jpg,image,1,SUCCESS,REAL,REAL,0.24512185156345367,,,,1.0,1,,1.117,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_026.jpg,image,1,SUCCESS,REAL,REAL,0.11071448028087616,,,,1.0,1,,1.068,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_027.jpg,image,1,SUCCESS,REAL,REAL,0.026341527700424194,,,,1.0,1,,1.059,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_028.jpg,image,1,SUCCESS,REAL,REAL,0.09503167867660522,,,,1.0,1,,1.032,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_029.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.41365981101989746,,,,1.0,1,,1.085,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_030.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.4728124141693115,,,,1.0,1,,1.068,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_031.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.3128184676170349,,,,1.0,1,,1.063,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_032.jpg,image,1,SUCCESS,REAL,REAL,0.25845932960510254,,,,1.0,1,,1.036,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_033.jpg,image,1,SUCCESS,REAL,REAL,0.1059412956237793,,,,1.0,1,,1.027,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_034.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.45577844977378845,,,,1.0,1,,1.01,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_035.jpg,image,1,SUCCESS,UNCERTAIN,FAKE,0.6207554936408997,,,,1.0,1,,1.091,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_036.jpg,image,1,SUCCESS,REAL,REAL,0.21208637952804565,,,,1.0,1,,1.037,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_037.jpg,image,1,SUCCESS,FAKE,FAKE,0.9693642854690552,,,,1.0,1,,1.067,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_038.jpg,image,1,SUCCESS,FAKE,FAKE,0.8739091753959656,,,,1.0,1,,1.069,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_039.jpg,image,1,SUCCESS,REAL,REAL,0.2023969441652298,,,,1.0,1,,1.068,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_040.jpg,image,1,SUCCESS,FAKE,FAKE,0.7722855806350708,,,,1.0,1,,1.072,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_041.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.49910056591033936,,,,1.0,1,,1.069,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_042.jpg,image,1,SUCCESS,REAL,REAL,0.2940860092639923,,,,1.0,1,,1.078,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_043.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.46982038021087646,,,,1.0,1,,1.124,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_044.jpg,image,1,SUCCESS,FAKE,FAKE,0.7025936245918274,,,,1.0,1,,1.135,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_045.jpg,image,1,SUCCESS,REAL,REAL,0.19386081397533417,,,,1.0,1,,1.057,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_046.jpg,image,1,SUCCESS,REAL,REAL,0.14219319820404053,,,,1.0,1,,1.086,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_047.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.3425186574459076,,,,1.0,1,,1.057,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_048.jpg,image,1,SUCCESS,UNCERTAIN,REAL,0.3743375539779663,,,,1.0,1,,1.039,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_049.jpg,image,1,SUCCESS,REAL,REAL,0.02694026753306389,,,,1.0,1,,1.11,,,RajuFace/140k-Real-and-Fake-Faces
+face_fake_050.jpg,image,1,SUCCESS,UNCERTAIN,FAKE,0.573805570602417,,,,1.0,1,,1.055,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_001.jpg,image,0,SUCCESS,REAL,REAL,0.14907003939151764,,,,1.0,1,,1.049,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_002.jpg,image,0,SUCCESS,UNCERTAIN,FAKE,0.5839893221855164,,,,1.0,1,,1.084,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_003.jpg,image,0,SUCCESS,FAKE,FAKE,0.7179459929466248,,,,1.0,1,,1.139,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_004.jpg,image,0,SUCCESS,REAL,REAL,0.07193806767463684,,,,1.0,1,,1.075,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_005.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.38712653517723083,,,,1.0,1,,1.046,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_006.jpg,image,0,SUCCESS,REAL,REAL,0.2634819746017456,,,,1.0,1,,1.087,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_007.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.4141010344028473,,,,1.0,1,,0.958,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_008.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.4840025305747986,,,,1.0,1,,1.021,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_009.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.31246450543403625,,,,1.0,1,,1.057,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_010.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.4747033715248108,,,,1.0,1,,1.048,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_011.jpg,image,0,SUCCESS,REAL,REAL,0.1307908594608307,,,,1.0,1,,1.087,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_012.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.39948487281799316,,,,1.0,1,,1.066,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_013.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.4513510465621948,,,,1.0,1,,1.077,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_014.jpg,image,0,SUCCESS,UNCERTAIN,FAKE,0.5605513453483582,,,,1.0,1,,1.12,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_015.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.44947633147239685,,,,1.0,1,,1.117,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_016.jpg,image,0,SUCCESS,REAL,REAL,0.26096799969673157,,,,1.0,1,,1.079,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_017.jpg,image,0,SUCCESS,REAL,REAL,0.20543137192726135,,,,1.0,1,,1.044,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_018.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.3162247836589813,,,,1.0,1,,1.054,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_019.jpg,image,0,SUCCESS,UNCERTAIN,FAKE,0.5503630042076111,,,,1.0,1,,1.085,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_020.jpg,image,0,SUCCESS,REAL,REAL,0.1487332582473755,,,,1.0,1,,1.059,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_021.jpg,image,0,SUCCESS,REAL,REAL,0.20941713452339172,,,,1.0,1,,1.114,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_022.jpg,image,0,SUCCESS,REAL,REAL,0.2869411110877991,,,,1.0,1,,1.068,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_023.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.4478329122066498,,,,1.0,1,,1.037,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_024.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.42250391840934753,,,,1.0,1,,1.084,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_025.jpg,image,0,SUCCESS,REAL,REAL,0.2371237725019455,,,,1.0,1,,1.105,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_026.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.4248042702674866,,,,1.0,1,,0.993,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_027.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.46418455243110657,,,,1.0,1,,1.108,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_028.jpg,image,0,SUCCESS,REAL,REAL,0.23244081437587738,,,,1.0,1,,1.086,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_029.jpg,image,0,SUCCESS,REAL,REAL,0.08270034193992615,,,,1.0,1,,1.069,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_030.jpg,image,0,SUCCESS,FAKE,FAKE,0.8348894715309143,,,,1.0,1,,1.05,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_031.jpg,image,0,SUCCESS,FAKE,FAKE,0.7727615833282471,,,,1.0,1,,1.083,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_032.jpg,image,0,SUCCESS,REAL,REAL,0.18758372962474823,,,,1.0,1,,1.072,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_033.jpg,image,0,SUCCESS,REAL,REAL,0.25079023838043213,,,,1.0,1,,0.987,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_034.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.31758344173431396,,,,1.0,1,,1.002,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_035.jpg,image,0,SUCCESS,REAL,REAL,0.14731034636497498,,,,1.0,1,,1.059,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_036.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.4837053120136261,,,,1.0,1,,1.087,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_037.jpg,image,0,SUCCESS,FAKE,FAKE,0.8076289892196655,,,,1.0,1,,1.102,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_038.jpg,image,0,SUCCESS,UNCERTAIN,FAKE,0.6219126582145691,,,,1.0,1,,1.232,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_039.jpg,image,0,SUCCESS,REAL,REAL,0.22374029457569122,,,,1.0,1,,1.095,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_040.jpg,image,0,SUCCESS,REAL,REAL,0.29892876744270325,,,,1.0,1,,1.085,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_041.jpg,image,0,SUCCESS,FAKE,FAKE,0.9763240814208984,,,,1.0,1,,1.063,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_042.jpg,image,0,SUCCESS,REAL,REAL,0.1832612007856369,,,,1.0,1,,1.039,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_043.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.40419015288352966,,,,1.0,1,,1.096,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_044.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.30762970447540283,,,,1.0,1,,1.026,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_045.jpg,image,0,SUCCESS,REAL,REAL,0.18350300192832947,,,,1.0,1,,1.055,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_046.jpg,image,0,SUCCESS,UNCERTAIN,FAKE,0.5523161292076111,,,,1.0,1,,1.09,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_047.jpg,image,0,SUCCESS,REAL,REAL,0.20436465740203857,,,,1.0,1,,1.014,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_048.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.4538474678993225,,,,1.0,1,,1.031,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_049.jpg,image,0,SUCCESS,UNCERTAIN,REAL,0.3773200809955597,,,,1.0,1,,1.099,,,RajuFace/140k-Real-and-Fake-Faces
+face_real_050.jpg,image,0,SUCCESS,FAKE,FAKE,0.9351122975349426,,,,1.0,1,,1.04,,,RajuFace/140k-Real-and-Fake-Faces

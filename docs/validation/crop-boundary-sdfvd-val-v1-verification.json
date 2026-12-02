@@ -1,0 +1,9 @@
+{
+  "frames_verified": 83,
+  "reference_exact": true,
+  "shift_padding_zero": true,
+  "visible_face_bbox_retained": true,
+  "all_png_hashes_and_geometry_verified": true,
+  "training_performed": false,
+  "production_default_changed": false
+}

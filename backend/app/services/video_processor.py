@@ -60,6 +60,9 @@ def preprocess_video(path: str | Path, detector: Detector,
             sample, record = process_frame(frame, detector, config, index, timestamp)
             result.records.append(record)
             if sample:
+                scale=min(1.,480/max(frame.shape[:2]))
+                context=cv2.resize(frame,(max(1,round(frame.shape[1]*scale)),max(1,round(frame.shape[0]*scale))))
+                sample.context_rgb=cv2.cvtColor(context,cv2.COLOR_BGR2RGB)
                 result.samples.append(sample)
         recorded = {r['frame_index'] for r in result.records}
         for index in targets:

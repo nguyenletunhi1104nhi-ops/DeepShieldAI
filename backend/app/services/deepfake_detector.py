@@ -3,7 +3,7 @@
 No fallback to ImageNet weights, random initialization or fabricated scores.
 Weights are downloaded explicitly, outside request processing.
 """
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import math
 from pathlib import Path
@@ -93,7 +93,7 @@ def classify_score(score: float, thresholds: PredictionThresholds) -> tuple[str,
 
 class XceptionDetector:
     def __init__(self, checkpoint: str | Path = DEFAULT_CHECKPOINT, device: str = 'cpu',
-                 threads: int | None = 4):
+                 threads: int | None = 4, alignment: str = 'square'):
         checkpoint = Path(checkpoint)
         if not checkpoint.is_file():
             raise ModelError('Xception checkpoint missing. Run: python -m backend.predict_cli download-model')
@@ -109,7 +109,7 @@ class XceptionDetector:
             raise ModelError('CUDA requested but unavailable')
         self.device = torch.device(device)
         self.model_version = MODEL_VERSION
-        self.preprocess_config = MODEL_CONFIG
+        self.preprocess_config = replace(MODEL_CONFIG, alignment=alignment)
         self.model = Xception({'num_classes': 2, 'mode': 'original', 'inc': 3, 'dropout': False})
         try:
             state = torch.load(checkpoint, map_location='cpu', weights_only=True)
@@ -119,6 +119,20 @@ class XceptionDetector:
         except (RuntimeError, ValueError, KeyError) as exc:
             raise ModelError('Could not load the verified Xception state dict') from exc
         self.model.to(self.device).eval()
+
+    def explain_sample(self,sample):
+        from .gradcam import cam_map,render_region,explanation
+        with torch.no_grad():
+            features=self.model.features(torch.from_numpy(sample.tensor[None]).to(self.device))
+            features=torch.relu(features)
+        with torch.enable_grad():
+            activation=features.detach().clone().requires_grad_(True)
+            pooled=torch.nn.functional.adaptive_avg_pool2d(activation,1).flatten(1)
+            logits=self.model.last_linear(pooled)
+            gradient,=torch.autograd.grad(logits[0,1],activation)
+            heat=cam_map(activation,gradient)
+        return explanation('FAKE','Xception final features after ReLU',torch.softmax(logits,1)[0,1].detach(),
+                           [render_region(sample.rgb,heat,'Crop mặt')],'face_crop')
 
     def predict_batch(self, batch: np.ndarray) -> np.ndarray:
         """Accept normalized float32 [N,3,256,256], return FAKE scores [N]."""
@@ -145,18 +159,34 @@ def predict_image(path: str | Path, face_detector: Detector, classifier: Xceptio
         'media_type': 'image', 'status': 'INSUFFICIENT_DATA',
         'label': None, 'binary_label': None, 'fake_score': None, 'real_score': None,
         'risk_level': None, 'model_version': classifier.model_version,
+        'analysis_task':'face_manipulation_signals',
+        'ai_generation_assessment':{'supported':False,'label':None,
+            'message':'Chưa có model chuyên biệt để kết luận ảnh do AI tạo hay ảnh chụp thật.'},
         'faces_detected': processed.summary()['faces_detected'],
         'frames_sampled': 1, 'frames_valid': len(processed.samples),
         'face': processed.records[0] if processed.samples else None,
-        'warnings': [CROP_WARNING], 'thresholds': asdict(thresholds),
+        'alignment_mode': classifier.preprocess_config.alignment,
+        'preprocessing_status': processed.records[0].get('status'),
+        'warnings': [CROP_WARNING if classifier.preprocess_config.alignment == 'square' else
+                     'YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS'], 'thresholds': asdict(thresholds),
         'message': 'Khong phat hien duoc khuon mat hop le.', 'disclaimer': DISCLAIMER,
     }
-    if processed.status == 'READY':
+    if result['faces_detected'] > 1:
+        result.update(face=None, reason='Ảnh có nhiều mặt; hãy chọn ảnh một khuôn mặt.',
+                      message='Không đủ dữ liệu để phân tích riêng từng người.')
+        result['warnings'].append('MULTIPLE_FACES_NOT_SUPPORTED')
+    elif processed.status == 'READY':
         score = float(classifier.predict_batch(np.stack([s.tensor for s in processed.samples]))[0])
         label, binary_label, risk = classify_score(score, thresholds)
         result.update(status='SUCCESS', label=label, binary_label=binary_label,
                       fake_score=score, real_score=1-score, risk_level=risk,
                       message='Da phan tich anh.' if label != 'UNCERTAIN' else 'Mo hinh chua du co so de ket luan.')
+        result['warnings'].extend(processed.records[0]['warnings'])
+        if hasattr(classifier,'explain_sample'):
+            from .gradcam import safe_explain
+            result['gradcam']=safe_explain(lambda:classifier.explain_sample(processed.samples[0]))
+    elif processed.records[0].get('status') == 'INVALID_LANDMARKS':
+        result['reason'] = 'Không đủ dữ liệu căn chỉnh khuôn mặt; không dùng crop thay thế.'
         result['warnings'].extend(processed.records[0]['warnings'])
     result['processing_ms'] = round((time.perf_counter()-start)*1000, 2)
     return result

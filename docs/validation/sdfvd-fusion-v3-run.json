@@ -1,0 +1,48 @@
+{
+  "mode": "frozen_shared_Xception_full_eyes_mouth_linear_fusion",
+  "seed": 42,
+  "device": "cpu",
+  "torch_version": "2.9.1+cpu",
+  "backbone_trainable": false,
+  "memory_format": "channels_last",
+  "epochs": 50,
+  "learning_rate": 0.001,
+  "patience": 10,
+  "batch_size": 2,
+  "pretrained_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+  "source_region_manifest_sha256": "5edb0bacd43a0cac74846edd87a25f7f03f0aea71535882c7b14a04c68461207",
+  "region_config_sha256": "8caa38167002cf2c055f9228aa3ef4a77400ccd594f6e694d99a4408b49f2a39",
+  "split_manifest_sha256": {
+    "train": "194bc05f710b6d3444e66b2395e68f1e7b6fd30dc219a63337906cf5ad478e7c",
+    "val": "a7605bba696f5e58b6ddbf6b79971bcf95c944c7f4a2ef2b7bd74460172cfb6e"
+  },
+  "source_decision_sha256": "417e362721e5437b9991398c803615924a19f0ccf06c7ec67ddf8c84ef27d9a3",
+  "counts": {
+    "train": {
+      "crops": 317,
+      "videos": 84,
+      "groups": 42
+    },
+    "val": {
+      "crops": 83,
+      "videos": 22,
+      "groups": 11
+    }
+  },
+  "test_split_available": false,
+  "prior_SDFVD_baseline_observed": true,
+  "selection": "validation video mean-score log loss including epoch-zero baseline",
+  "loss": "class-balanced and source-video-balanced cross entropy",
+  "thresholds": {
+    "real_max": 0.3,
+    "fake_min": 0.7,
+    "binary": 0.5
+  },
+  "production_updated": false,
+  "limitations": [
+    "SDFVD is now development data, not an independent final benchmark.",
+    "Split is pair/scene-disjoint; person identities and donor reuse are unverified.",
+    "Video-level source labels are weak labels for individual frames and regions.",
+    "No MoMo/FF++ training; only fusion and comparator linear heads are updated."
+  ]
+}

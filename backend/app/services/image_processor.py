@@ -11,9 +11,8 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from .preprocessing import Detector, MediaError, PreprocessConfig, PreprocessResult, process_frame, validate_file
 
 
-def preprocess_image(path: str | Path, detector: Detector,
-                     config: PreprocessConfig | None = None) -> PreprocessResult:
-    start = time.perf_counter()
+def decode_image_rgb(path: str | Path, config: PreprocessConfig | None = None) -> np.ndarray:
+    """Shared bounded decode; AI-image inference must not require a face crop."""
     config = config or PreprocessConfig()
     path = validate_file(path, {'.jpg', '.jpeg', '.png'}, config.max_image_bytes)
     try:
@@ -41,6 +40,14 @@ def preprocess_image(path: str | Path, detector: Detector,
         if isinstance(exc, MediaError):
             raise
         raise MediaError('DECODE_ERROR', 'Khong giai ma duoc anh.') from exc
+    return rgb
+
+
+def preprocess_image(path: str | Path, detector: Detector,
+                     config: PreprocessConfig | None = None) -> PreprocessResult:
+    start=time.perf_counter()
+    config=config or PreprocessConfig()
+    rgb=decode_image_rgb(path,config)
     sample, record = process_frame(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), detector, config)
     result = PreprocessResult('image', 'READY' if sample else 'INSUFFICIENT_DATA',
                               [sample] if sample else [], [record], frames_sampled=1, frames_expected=1)

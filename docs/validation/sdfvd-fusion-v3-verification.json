@@ -1,0 +1,11 @@
+{
+  "frozen_backbone_tensors_unchanged": true,
+  "checkpoint_strict_reload": true,
+  "split_and_region_manifest_hashes_match": true,
+  "train_and_val_metrics_reproduced": true,
+  "full_three_branch_vs_cache_max_abs_difference": 0.0,
+  "nonzero_eyes_weights": true,
+  "nonzero_mouth_weights": true,
+  "independent_test_evaluated": false,
+  "production_updated": false
+}

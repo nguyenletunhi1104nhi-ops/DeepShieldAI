@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-01",
+  "inventory": {
+    "pairs": 21,
+    "videos": 42,
+    "media_hashes_verified": 42,
+    "complete_source_generation_pairs": 21,
+    "known_generated_fake_labels": 21,
+    "reference_labels_pending_provenance": 0,
+    "duplicate_export_hashes": {},
+    "duplicate_original_source_hashes": {},
+    "donor_components_from_records": {
+      "user_donor_001": [
+        "custom_pair_001",
+        "custom_pair_002",
+        "custom_pair_003",
+        "custom_pair_004",
+        "custom_pair_005"
+      ],
+      "user_donor_002": [
+        "custom_pair_006",
+        "custom_pair_007",
+        "custom_pair_008",
+        "custom_pair_009",
+        "custom_pair_010",
+        "custom_pair_011",
+        "custom_pair_012",
+        "custom_pair_013",
+        "custom_pair_014",
+        "custom_pair_015",
+        "custom_pair_016",
+        "custom_pair_017",
+        "custom_pair_018",
+        "custom_pair_019",
+        "custom_pair_020",
+        "custom_pair_021"
+      ]
+    },
+    "known_donor_components": 2,
+    "target_identity_disjointness_verified": false,
+    "identity_matching_performed": false,
+    "independent_train_val_test_split_created": false,
+    "training_performed": false,
+    "scope_note": "Hash and generation-label correspondence only; does not verify camera authenticity or identify people.",
+    "preparation_status": "GROUPS_RECORDED_SINGLE_COMPONENT",
+    "review_flags": {
+      "REFERENCE_HIGH_ALERT": 12,
+      "FAKE_BINARY_MISS": 3,
+      "FAKE_UNCERTAIN": 14,
+      "REFERENCE_UNSUPPORTED": 1,
+      "FILENAME_MENTIONS_RESTORATION_NOT_PROOF": 2
+    },
+    "reference_labels_user_attested": 21,
+    "source_attestation": "data/manifests/custom-v3-review-20261201/source-attestation.json",
+    "target_subject_and_session_groups_pending": false,
+    "independent_camera_authenticity_verified": false,
+    "user_source_group_pair_counts": {
+      "user_group_A": 11,
+      "user_group_B": 10
+    },
+    "strict_lineage_components": 1,
+    "independent_internal_split_possible": false,
+    "training_allowed": false
+  },
+  "crop_summary": {
+    "source_videos": 42,
+    "sampled_frames": 668,
+    "saved_crops": 626,
+    "quality_eligible_videos": 41,
+    "eligible_for_review_crops": 620,
+    "diagnostic_only_crops": 6,
+    "frame_statuses": {
+      "READY": 626,
+      "NO_FACE": 42
+    },
+    "all_crop_hashes_and_rgb256_verified": true,
+    "baseline_frame_counts_and_quality_match": true,
+    "training_allowed": false,
+    "train_val_test_files_created": false,
+    "training_performed": false,
+    "wall_seconds": 110.59,
+    "preparation_status": "GROUPS_RECORDED_SINGLE_COMPONENT",
+    "reference_labels_pending_provenance": 0,
+    "reference_labels_user_attested": 21,
+    "source_attestation": "data/manifests/custom-v3-review-20261201/source-attestation.json",
+    "target_subject_and_session_groups_pending": false,
+    "independent_camera_authenticity_verified": false,
+    "user_source_group_pair_counts": {
+      "user_group_A": 11,
+      "user_group_B": 10
+    },
+    "strict_lineage_components": 1,
+    "independent_internal_split_possible": false
+  },
+  "visual_review": {
+    "review_date": "2026-12-01",
+    "reviewed_sheets": [
+      "crops-pairs-001-007.jpg",
+      "crops-pairs-008-014.jpg",
+      "crops-pairs-015-021.jpg",
+      "crops-max-padding-1.jpg",
+      "crops-max-padding-2.jpg",
+      "crops-max-padding-3.jpg"
+    ],
+    "representative_pair_tiles_reviewed": 126,
+    "additional_max_padding_tiles_reviewed": 42,
+    "tiles_may_overlap": true,
+    "all_626_crops_visually_reviewed": false,
+    "observations": [
+      "Sampled crops contain facial content; no clearly empty/background-only crop in these sheets.",
+      "Reflection padding visibly repeats facial/hair/background content in some crops, including 007 and 011.",
+      "Motion blur and hand occlusion occur in both reference and generated samples.",
+      "013 crops retain strong head tilt; baseline reference coverage is 6/16, so its six crops remain diagnostic-only.",
+      "Visual inspection does not verify reference authenticity or establish person identity."
+    ],
+    "flags": {
+      "crops": 626,
+      "source_videos": 42,
+      "flag_counts": {
+        "REFLECTION_PADDING_OVER_5_PERCENT": 174,
+        "LOW_LAPLACIAN_DETAIL": 121
+      },
+      "max_padding_fraction": 0.4364667445539231,
+      "representative_pair_crops": 126,
+      "max_padding_samples": 42,
+      "flags_are_heuristics_not_automatic_exclusions": true,
+      "labels_changed": false,
+      "splits_changed": false,
+      "training_performed": false
+    },
+    "decisions": [
+      "Keep original baseline preprocessing and all crop flags for controlled comparison.",
+      "Do not automatically delete low-detail or padded crops; doing so could bias class distribution.",
+      "Do not treat video-level FAKE as a verified pixel/frame manipulation annotation.",
+      "Source groups received; all pairs form one donor/source component. Independent data is needed for strict validation."
+    ],
+    "training_performed": false,
+    "production_model_changed": false
+  },
+  "source_group_review": {
+    "date": "2026-12-01",
+    "source": "user_reply_in_current_chat",
+    "statement_vi": "1-5 16-21 nhóm a còn lại b",
+    "group_meaning": "User-supplied source-person/session grouping; no identity matching performed",
+    "source_group_pairs": {
+      "user_group_A": [
+        "custom_pair_001",
+        "custom_pair_002",
+        "custom_pair_003",
+        "custom_pair_004",
+        "custom_pair_005",
+        "custom_pair_016",
+        "custom_pair_017",
+        "custom_pair_018",
+        "custom_pair_019",
+        "custom_pair_020",
+        "custom_pair_021"
+      ],
+      "user_group_B": [
+        "custom_pair_006",
+        "custom_pair_007",
+        "custom_pair_008",
+        "custom_pair_009",
+        "custom_pair_010",
+        "custom_pair_011",
+        "custom_pair_012",
+        "custom_pair_013",
+        "custom_pair_014",
+        "custom_pair_015"
+      ]
+    },
+    "donor_pairs": {
+      "user_donor_001": [
+        "custom_pair_001",
+        "custom_pair_002",
+        "custom_pair_003",
+        "custom_pair_004",
+        "custom_pair_005"
+      ],
+      "user_donor_002": [
+        "custom_pair_006",
+        "custom_pair_007",
+        "custom_pair_008",
+        "custom_pair_009",
+        "custom_pair_010",
+        "custom_pair_011",
+        "custom_pair_012",
+        "custom_pair_013",
+        "custom_pair_014",
+        "custom_pair_015",
+        "custom_pair_016",
+        "custom_pair_017",
+        "custom_pair_018",
+        "custom_pair_019",
+        "custom_pair_020",
+        "custom_pair_021"
+      ]
+    },
+    "source_group_pair_counts": {
+      "user_group_A": 11,
+      "user_group_B": 10
+    },
+    "strict_component_count": 1,
+    "components": {
+      "custom_lineage_component_001": [
+        "custom_pair_001",
+        "custom_pair_002",
+        "custom_pair_003",
+        "custom_pair_004",
+        "custom_pair_005",
+        "custom_pair_006",
+        "custom_pair_007",
+        "custom_pair_008",
+        "custom_pair_009",
+        "custom_pair_010",
+        "custom_pair_011",
+        "custom_pair_012",
+        "custom_pair_013",
+        "custom_pair_014",
+        "custom_pair_015",
+        "custom_pair_016",
+        "custom_pair_017",
+        "custom_pair_018",
+        "custom_pair_019",
+        "custom_pair_020",
+        "custom_pair_021"
+      ]
+    },
+    "cross_source_group_donors": [
+      "user_donor_002"
+    ],
+    "independent_internal_split_possible": false,
+    "reason": "Donor 002 joins source groups A and B; all 21 pairs form one connected component.",
+    "train_val_test_files_created": false,
+    "training_performed": false,
+    "production_changed": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "backbone_tensors_unchanged": true,
+  "changed_parameter_names": [],
+  "strict_checkpoint_reload": true,
+  "input_manifest_hashes_match": true,
+  "feature_cache_contains_test": false,
+  "cached_head_vs_full_network_max_abs_difference": 0.0,
+  "full_network_crop_samples_checked": 2,
+  "production_checkpoint_updated": false
+}

@@ -1,0 +1,11 @@
+{
+  "successful_run": "sdfvd-fusion-v3",
+  "previous_feature_attempts": [
+    "sdfvd-fusion-v1",
+    "sdfvd-fusion-v2"
+  ],
+  "reused_triplets_at_successful_run_start": 198,
+  "runtime_memory_format": "channels_last for new extraction; earlier cached batches may be contiguous",
+  "cache_math_and_preprocessing_unchanged": true,
+  "timing_note": "Reported wall time includes cache reuse, interruptions and local diagnostics; not cold-run training benchmark."
+}

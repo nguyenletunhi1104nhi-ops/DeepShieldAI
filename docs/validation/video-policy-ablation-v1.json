@@ -1,0 +1,2463 @@
+{
+  "purpose": "diagnostic ablation, not independent validation/test",
+  "model": "deepfakebench-xception-ffpp-c23-v1.0.1",
+  "alignment": "square",
+  "crop_margin": 0.2,
+  "thresholds": {
+    "real_max": 0.3,
+    "fake_min": 0.7,
+    "binary": 0.5
+  },
+  "run_rule": {
+    "minimum_samples": 3,
+    "minimum_span_seconds": 1.0,
+    "maximum_gap": "1.5 / sample_fps",
+    "all_run_scores_at_least": 0.7
+  },
+  "notes": [
+    "Same normalized file used for both sampling rates.",
+    "Mean and sustained rule share exactly the same predictions for each sampling rate.",
+    "Runtime excludes shared normalization/model loading; aggregation adds negligible overhead.",
+    "Six default debugging clips were previously inspected; no quality/generalization claim.",
+    "No threshold tuning. Production default remains 1 fps + mean."
+  ],
+  "clips": [
+    {
+      "id": "video_real_001.mp4",
+      "source_label": 0,
+      "policies": {
+        "1fps_mean": {
+          "fake_score": 0.0677673243369688,
+          "mean_fake_score": 0.0677673243369688,
+          "sustained_runs": [],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 19.988,
+          "frames_valid": 17,
+          "frames_expected": 17,
+          "coverage": 1.0
+        },
+        "1fps_mean_or_sustained_run": {
+          "fake_score": 0.0677673243369688,
+          "mean_fake_score": 0.0677673243369688,
+          "sustained_runs": [],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 19.988,
+          "frames_valid": 17,
+          "frames_expected": 17,
+          "coverage": 1.0
+        },
+        "2fps_mean": {
+          "fake_score": 0.10644480394143047,
+          "mean_fake_score": 0.10644480394143047,
+          "sustained_runs": [],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 35.756,
+          "frames_valid": 33,
+          "frames_expected": 33,
+          "coverage": 1.0
+        },
+        "2fps_mean_or_sustained_run": {
+          "fake_score": 0.10644480394143047,
+          "mean_fake_score": 0.10644480394143047,
+          "sustained_runs": [],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 35.756,
+          "frames_valid": 33,
+          "frames_expected": 33,
+          "coverage": 1.0
+        }
+      },
+      "normalization": {
+        "normalization": "h264_24fps_max720_crf20",
+        "source_duration_seconds": 16.4
+      },
+      "normalization_seconds": 1.617,
+      "frame_predictions": {
+        "1": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.006292018573731184,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04304398596286774,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.26295021176338196,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.014363442547619343,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.03783102333545685,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.049785155802965164,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 144,
+            "timestamp_seconds": 6.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.03216036409139633,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 168,
+            "timestamp_seconds": 7.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.015354552306234837,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 192,
+            "timestamp_seconds": 8.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.016224374994635582,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 216,
+            "timestamp_seconds": 9.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.11589887738227844,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 240,
+            "timestamp_seconds": 10.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.02073558233678341,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 264,
+            "timestamp_seconds": 11.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04363761842250824,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 288,
+            "timestamp_seconds": 12.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.09377693384885788,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 312,
+            "timestamp_seconds": 13.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.08796576410531998,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 336,
+            "timestamp_seconds": 14.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04398290812969208,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 360,
+            "timestamp_seconds": 15.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.08521190285682678,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 384,
+            "timestamp_seconds": 16.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.18282979726791382,
+            "label": "REAL"
+          }
+        ],
+        "2": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.006292018573731184,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 12,
+            "timestamp_seconds": 0.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.016799261793494225,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04304398596286774,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 36,
+            "timestamp_seconds": 1.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.06932537257671356,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.26295021176338196,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 60,
+            "timestamp_seconds": 2.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.49217531085014343,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.014363442547619343,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 84,
+            "timestamp_seconds": 3.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.005197320599108934,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.03783102333545685,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 108,
+            "timestamp_seconds": 4.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.021679101511836052,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.049785155802965164,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 132,
+            "timestamp_seconds": 5.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.008912663906812668,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 144,
+            "timestamp_seconds": 6.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.03216036409139633,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 156,
+            "timestamp_seconds": 6.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.11519186943769455,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 168,
+            "timestamp_seconds": 7.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.015354552306234837,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 180,
+            "timestamp_seconds": 7.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.03713216632604599,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 192,
+            "timestamp_seconds": 8.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.016224374994635582,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 204,
+            "timestamp_seconds": 8.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04911435395479202,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 216,
+            "timestamp_seconds": 9.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.11589887738227844,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 228,
+            "timestamp_seconds": 9.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.07364452630281448,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 240,
+            "timestamp_seconds": 10.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.02073558233678341,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 252,
+            "timestamp_seconds": 10.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.021596936509013176,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 264,
+            "timestamp_seconds": 11.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04363761842250824,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 276,
+            "timestamp_seconds": 11.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.026765473186969757,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 288,
+            "timestamp_seconds": 12.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.09377693384885788,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 300,
+            "timestamp_seconds": 12.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.031380973756313324,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 312,
+            "timestamp_seconds": 13.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.08796576410531998,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 324,
+            "timestamp_seconds": 13.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.229242742061615,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 336,
+            "timestamp_seconds": 14.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04398290812969208,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 348,
+            "timestamp_seconds": 14.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.5031084418296814,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 360,
+            "timestamp_seconds": 15.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.08521190285682678,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 372,
+            "timestamp_seconds": 15.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.6593675017356873,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 384,
+            "timestamp_seconds": 16.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.18282979726791382,
+            "label": "REAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video_real_009.mp4",
+      "source_label": 0,
+      "policies": {
+        "1fps_mean": {
+          "fake_score": 0.24154379491561226,
+          "mean_fake_score": 0.24154379491561226,
+          "sustained_runs": [],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 16.384,
+          "frames_valid": 14,
+          "frames_expected": 14,
+          "coverage": 1.0
+        },
+        "1fps_mean_or_sustained_run": {
+          "fake_score": 0.24154379491561226,
+          "mean_fake_score": 0.24154379491561226,
+          "sustained_runs": [],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 16.384,
+          "frames_valid": 14,
+          "frames_expected": 14,
+          "coverage": 1.0
+        },
+        "2fps_mean": {
+          "fake_score": 0.2109780824501757,
+          "mean_fake_score": 0.2109780824501757,
+          "sustained_runs": [],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 33.108,
+          "frames_valid": 27,
+          "frames_expected": 27,
+          "coverage": 1.0
+        },
+        "2fps_mean_or_sustained_run": {
+          "fake_score": 0.2109780824501757,
+          "mean_fake_score": 0.2109780824501757,
+          "sustained_runs": [],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 33.108,
+          "frames_valid": 27,
+          "frames_expected": 27,
+          "coverage": 1.0
+        }
+      },
+      "normalization": {
+        "normalization": "h264_24fps_max720_crf20",
+        "source_duration_seconds": 13.366667
+      },
+      "normalization_seconds": 1.791,
+      "frame_predictions": {
+        "1": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.005686813034117222,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.0750371441245079,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.015845347195863724,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.02094527706503868,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.15090186893939972,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.44995149970054626,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 144,
+            "timestamp_seconds": 6.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.05565913766622543,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 168,
+            "timestamp_seconds": 7.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.4070020318031311,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 192,
+            "timestamp_seconds": 8.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.3103284239768982,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 216,
+            "timestamp_seconds": 9.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.4304612874984741,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 240,
+            "timestamp_seconds": 10.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.3533441722393036,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 264,
+            "timestamp_seconds": 11.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.40223386883735657,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 288,
+            "timestamp_seconds": 12.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1260518580675125,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 312,
+            "timestamp_seconds": 13.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.5781643986701965,
+            "label": "UNCERTAIN"
+          }
+        ],
+        "2": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.005686813034117222,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 12,
+            "timestamp_seconds": 0.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.00674592237919569,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.0750371441245079,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 36,
+            "timestamp_seconds": 1.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.016298148781061172,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.015845347195863724,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 60,
+            "timestamp_seconds": 2.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.00934366974979639,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.02094527706503868,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 84,
+            "timestamp_seconds": 3.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.01024770736694336,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.15090186893939972,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 108,
+            "timestamp_seconds": 4.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.35493558645248413,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.44995149970054626,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 132,
+            "timestamp_seconds": 5.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.42092329263687134,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 144,
+            "timestamp_seconds": 6.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.05565913766622543,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 156,
+            "timestamp_seconds": 6.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.35300102829933167,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 168,
+            "timestamp_seconds": 7.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.4070020318031311,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 180,
+            "timestamp_seconds": 7.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.03322283923625946,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 192,
+            "timestamp_seconds": 8.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.3103284239768982,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 204,
+            "timestamp_seconds": 8.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04047555848956108,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 216,
+            "timestamp_seconds": 9.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.4304612874984741,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 228,
+            "timestamp_seconds": 9.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.8774617314338684,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 240,
+            "timestamp_seconds": 10.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.3533441722393036,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 252,
+            "timestamp_seconds": 10.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.0361776165664196,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 264,
+            "timestamp_seconds": 11.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.40223386883735657,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 276,
+            "timestamp_seconds": 11.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.13178139925003052,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 288,
+            "timestamp_seconds": 12.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1260518580675125,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 300,
+            "timestamp_seconds": 12.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.024180596694350243,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 312,
+            "timestamp_seconds": 13.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.5781643986701965,
+            "label": "UNCERTAIN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video_real_010.mp4",
+      "source_label": 0,
+      "policies": {
+        "1fps_mean": {
+          "fake_score": 0.2895362633280456,
+          "mean_fake_score": 0.2895362633280456,
+          "sustained_runs": [],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 18.242,
+          "frames_valid": 16,
+          "frames_expected": 16,
+          "coverage": 1.0
+        },
+        "1fps_mean_or_sustained_run": {
+          "fake_score": 0.2895362633280456,
+          "mean_fake_score": 0.2895362633280456,
+          "sustained_runs": [],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 18.242,
+          "frames_valid": 16,
+          "frames_expected": 16,
+          "coverage": 1.0
+        },
+        "2fps_mean": {
+          "fake_score": 0.24404818804994707,
+          "mean_fake_score": 0.24404818804994707,
+          "sustained_runs": [],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 34.388,
+          "frames_valid": 31,
+          "frames_expected": 31,
+          "coverage": 1.0
+        },
+        "2fps_mean_or_sustained_run": {
+          "fake_score": 0.24404818804994707,
+          "mean_fake_score": 0.24404818804994707,
+          "sustained_runs": [],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 34.388,
+          "frames_valid": 31,
+          "frames_expected": 31,
+          "coverage": 1.0
+        }
+      },
+      "normalization": {
+        "normalization": "h264_24fps_max720_crf20",
+        "source_duration_seconds": 15.4
+      },
+      "normalization_seconds": 1.868,
+      "frame_predictions": {
+        "1": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.07621382921934128,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.37680238485336304,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.10477618873119354,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.42276880145072937,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.09497874975204468,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.19204072654247284,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 144,
+            "timestamp_seconds": 6.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.23863311111927032,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 168,
+            "timestamp_seconds": 7.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.5170827507972717,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 192,
+            "timestamp_seconds": 8.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.17099954187870026,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 216,
+            "timestamp_seconds": 9.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.5911609530448914,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 240,
+            "timestamp_seconds": 10.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.4166249930858612,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 264,
+            "timestamp_seconds": 11.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.297557532787323,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 288,
+            "timestamp_seconds": 12.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.23122651875019073,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 312,
+            "timestamp_seconds": 13.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.33239272236824036,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 336,
+            "timestamp_seconds": 14.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.23944391310214996,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 360,
+            "timestamp_seconds": 15.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.32987749576568604,
+            "label": "UNCERTAIN"
+          }
+        ],
+        "2": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.07621382921934128,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 12,
+            "timestamp_seconds": 0.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.17267003655433655,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.37680238485336304,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 36,
+            "timestamp_seconds": 1.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1055368110537529,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.10477618873119354,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 60,
+            "timestamp_seconds": 2.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.11775889992713928,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.42276880145072937,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 84,
+            "timestamp_seconds": 3.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.06440683454275131,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.09497874975204468,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 108,
+            "timestamp_seconds": 4.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.20385897159576416,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.19204072654247284,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 132,
+            "timestamp_seconds": 5.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.42921823263168335,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 144,
+            "timestamp_seconds": 6.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.23863311111927032,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 156,
+            "timestamp_seconds": 6.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.15694375336170197,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 168,
+            "timestamp_seconds": 7.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.5170827507972717,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 180,
+            "timestamp_seconds": 7.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1608559489250183,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 192,
+            "timestamp_seconds": 8.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.17099954187870026,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 204,
+            "timestamp_seconds": 8.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.2549456059932709,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 216,
+            "timestamp_seconds": 9.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.5911609530448914,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 228,
+            "timestamp_seconds": 9.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.47536352276802063,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 240,
+            "timestamp_seconds": 10.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.4166249930858612,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 252,
+            "timestamp_seconds": 10.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1008952334523201,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 264,
+            "timestamp_seconds": 11.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.297557532787323,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 276,
+            "timestamp_seconds": 11.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.05811768025159836,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 288,
+            "timestamp_seconds": 12.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.23122651875019073,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 300,
+            "timestamp_seconds": 12.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.11958755552768707,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 312,
+            "timestamp_seconds": 13.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.33239272236824036,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 324,
+            "timestamp_seconds": 13.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.2916899621486664,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 336,
+            "timestamp_seconds": 14.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.23944391310214996,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 348,
+            "timestamp_seconds": 14.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.22106456756591797,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 360,
+            "timestamp_seconds": 15.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.32987749576568604,
+            "label": "UNCERTAIN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video_fake_001.mp4",
+      "source_label": 1,
+      "policies": {
+        "1fps_mean": {
+          "fake_score": 0.7697264676292738,
+          "mean_fake_score": 0.7697264676292738,
+          "sustained_runs": [
+            {
+              "start_seconds": 0.0,
+              "end_seconds": 4.0,
+              "samples": 5,
+              "mean_fake_score": 0.8179713010787963
+            },
+            {
+              "start_seconds": 6.0,
+              "end_seconds": 8.0,
+              "samples": 3,
+              "mean_fake_score": 0.8154835899670919
+            }
+          ],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "FAKE",
+          "status": "SUCCESS",
+          "measured_seconds": 14.999,
+          "frames_valid": 12,
+          "frames_expected": 12,
+          "coverage": 1.0
+        },
+        "1fps_mean_or_sustained_run": {
+          "fake_score": 0.8179713010787963,
+          "mean_fake_score": 0.7697264676292738,
+          "sustained_runs": [
+            {
+              "start_seconds": 0.0,
+              "end_seconds": 4.0,
+              "samples": 5,
+              "mean_fake_score": 0.8179713010787963
+            },
+            {
+              "start_seconds": 6.0,
+              "end_seconds": 8.0,
+              "samples": 3,
+              "mean_fake_score": 0.8154835899670919
+            }
+          ],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "FAKE",
+          "status": "SUCCESS",
+          "measured_seconds": 14.999,
+          "frames_valid": 12,
+          "frames_expected": 12,
+          "coverage": 1.0
+        },
+        "2fps_mean": {
+          "fake_score": 0.7539920547734136,
+          "mean_fake_score": 0.7539920547734136,
+          "sustained_runs": [
+            {
+              "start_seconds": 0.0,
+              "end_seconds": 2.0,
+              "samples": 5,
+              "mean_fake_score": 0.9191128492355347
+            },
+            {
+              "start_seconds": 3.0,
+              "end_seconds": 4.5,
+              "samples": 4,
+              "mean_fake_score": 0.7606189846992493
+            },
+            {
+              "start_seconds": 6.0,
+              "end_seconds": 7.0,
+              "samples": 3,
+              "mean_fake_score": 0.846951981385549
+            }
+          ],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "FAKE",
+          "status": "SUCCESS",
+          "measured_seconds": 28.835,
+          "frames_valid": 23,
+          "frames_expected": 23,
+          "coverage": 1.0
+        },
+        "2fps_mean_or_sustained_run": {
+          "fake_score": 0.9191128492355347,
+          "mean_fake_score": 0.7539920547734136,
+          "sustained_runs": [
+            {
+              "start_seconds": 0.0,
+              "end_seconds": 2.0,
+              "samples": 5,
+              "mean_fake_score": 0.9191128492355347
+            },
+            {
+              "start_seconds": 3.0,
+              "end_seconds": 4.5,
+              "samples": 4,
+              "mean_fake_score": 0.7606189846992493
+            },
+            {
+              "start_seconds": 6.0,
+              "end_seconds": 7.0,
+              "samples": 3,
+              "mean_fake_score": 0.846951981385549
+            }
+          ],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "FAKE",
+          "status": "SUCCESS",
+          "measured_seconds": 28.835,
+          "frames_valid": 23,
+          "frames_expected": 23,
+          "coverage": 1.0
+        }
+      },
+      "normalization": {
+        "normalization": "h264_24fps_max720_crf20",
+        "source_duration_seconds": 11.1
+      },
+      "normalization_seconds": 1.298,
+      "frame_predictions": {
+        "1": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.793030858039856,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.9247075915336609,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.9238370656967163,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.7263341546058655,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.7219468355178833,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.6816458702087402,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 144,
+            "timestamp_seconds": 6.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.8800747990608215,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 168,
+            "timestamp_seconds": 7.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.8660295605659485,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 192,
+            "timestamp_seconds": 8.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.7003464102745056,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 216,
+            "timestamp_seconds": 9.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.6067673563957214,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 240,
+            "timestamp_seconds": 10.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.48083266615867615,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 264,
+            "timestamp_seconds": 11.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.9311644434928894,
+            "label": "FAKE"
+          }
+        ],
+        "2": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.793030858039856,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 12,
+            "timestamp_seconds": 0.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.9742760062217712,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.9247075915336609,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 36,
+            "timestamp_seconds": 1.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.979712724685669,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.9238370656967163,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 60,
+            "timestamp_seconds": 2.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.5052363872528076,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.7263341546058655,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 84,
+            "timestamp_seconds": 3.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.7214860320091248,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.7219468355178833,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 108,
+            "timestamp_seconds": 4.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.8727089166641235,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.6816458702087402,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 132,
+            "timestamp_seconds": 5.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.3435297906398773,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 144,
+            "timestamp_seconds": 6.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.8800747990608215,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 156,
+            "timestamp_seconds": 6.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.7947515845298767,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 168,
+            "timestamp_seconds": 7.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.8660295605659485,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 180,
+            "timestamp_seconds": 7.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.6394299864768982,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 192,
+            "timestamp_seconds": 8.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.7003464102745056,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 204,
+            "timestamp_seconds": 8.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.6917921900749207,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 216,
+            "timestamp_seconds": 9.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.6067673563957214,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 228,
+            "timestamp_seconds": 9.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.6597657203674316,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 240,
+            "timestamp_seconds": 10.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.48083266615867615,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 252,
+            "timestamp_seconds": 10.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.9224103093147278,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 264,
+            "timestamp_seconds": 11.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.9311644434928894,
+            "label": "FAKE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video_fake_008.mp4",
+      "source_label": 1,
+      "policies": {
+        "1fps_mean": {
+          "fake_score": 0.44266384467482567,
+          "mean_fake_score": 0.44266384467482567,
+          "sustained_runs": [],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "UNCERTAIN",
+          "status": "SUCCESS",
+          "measured_seconds": 6.727,
+          "frames_valid": 6,
+          "frames_expected": 6,
+          "coverage": 1.0
+        },
+        "1fps_mean_or_sustained_run": {
+          "fake_score": 0.44266384467482567,
+          "mean_fake_score": 0.44266384467482567,
+          "sustained_runs": [],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "UNCERTAIN",
+          "status": "SUCCESS",
+          "measured_seconds": 6.727,
+          "frames_valid": 6,
+          "frames_expected": 6,
+          "coverage": 1.0
+        },
+        "2fps_mean": {
+          "fake_score": 0.4956633536653085,
+          "mean_fake_score": 0.4956633536653085,
+          "sustained_runs": [],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "UNCERTAIN",
+          "status": "SUCCESS",
+          "measured_seconds": 12.463,
+          "frames_valid": 11,
+          "frames_expected": 11,
+          "coverage": 1.0
+        },
+        "2fps_mean_or_sustained_run": {
+          "fake_score": 0.4956633536653085,
+          "mean_fake_score": 0.4956633536653085,
+          "sustained_runs": [],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "UNCERTAIN",
+          "status": "SUCCESS",
+          "measured_seconds": 12.463,
+          "frames_valid": 11,
+          "frames_expected": 11,
+          "coverage": 1.0
+        }
+      },
+      "normalization": {
+        "normalization": "h264_24fps_max720_crf20",
+        "source_duration_seconds": 5.066667
+      },
+      "normalization_seconds": 1.964,
+      "frame_predictions": {
+        "1": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.4662172496318817,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.43218353390693665,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.43151941895484924,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.8986772298812866,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.3979490399360657,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.029436595737934113,
+            "label": "REAL"
+          }
+        ],
+        "2": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.4662172496318817,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 12,
+            "timestamp_seconds": 0.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.8688473105430603,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.43218353390693665,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 36,
+            "timestamp_seconds": 1.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.6094499230384827,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.43151941895484924,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 60,
+            "timestamp_seconds": 2.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.37572750449180603,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.8986772298812866,
+            "label": "FAKE"
+          },
+          {
+            "frame_index": 84,
+            "timestamp_seconds": 3.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.5853161215782166,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.3979490399360657,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 108,
+            "timestamp_seconds": 4.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.35697296261787415,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.029436595737934113,
+            "label": "REAL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "video_fake_014.mp4",
+      "source_label": 1,
+      "policies": {
+        "1fps_mean": {
+          "fake_score": 0.09453355636009399,
+          "mean_fake_score": 0.09453355636009399,
+          "sustained_runs": [],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 18.268,
+          "frames_valid": 17,
+          "frames_expected": 17,
+          "coverage": 1.0
+        },
+        "1fps_mean_or_sustained_run": {
+          "fake_score": 0.09453355636009399,
+          "mean_fake_score": 0.09453355636009399,
+          "sustained_runs": [],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 18.268,
+          "frames_valid": 17,
+          "frames_expected": 17,
+          "coverage": 1.0
+        },
+        "2fps_mean": {
+          "fake_score": 0.10894978506600156,
+          "mean_fake_score": 0.10894978506600156,
+          "sustained_runs": [],
+          "aggregation_method": "mean_valid_sampled_frames",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 36.314,
+          "frames_valid": 34,
+          "frames_expected": 34,
+          "coverage": 1.0
+        },
+        "2fps_mean_or_sustained_run": {
+          "fake_score": 0.10894978506600156,
+          "mean_fake_score": 0.10894978506600156,
+          "sustained_runs": [],
+          "aggregation_method": "mean_or_sustained_run",
+          "label": "REAL",
+          "status": "SUCCESS",
+          "measured_seconds": 36.314,
+          "frames_valid": 34,
+          "frames_expected": 34,
+          "coverage": 1.0
+        }
+      },
+      "normalization": {
+        "normalization": "h264_24fps_max720_crf20",
+        "source_duration_seconds": 16.64
+      },
+      "normalization_seconds": 1.273,
+      "frame_predictions": {
+        "1": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.009349426254630089,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.020136088132858276,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.013775448314845562,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.016764681786298752,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.02467573806643486,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04994373396039009,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 144,
+            "timestamp_seconds": 6.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1258339136838913,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 168,
+            "timestamp_seconds": 7.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.12618723511695862,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 192,
+            "timestamp_seconds": 8.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.4647393226623535,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 216,
+            "timestamp_seconds": 9.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.0695856362581253,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 240,
+            "timestamp_seconds": 10.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.21160949766635895,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 264,
+            "timestamp_seconds": 11.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04161722585558891,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 288,
+            "timestamp_seconds": 12.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.0723407045006752,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 312,
+            "timestamp_seconds": 13.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1260439157485962,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 336,
+            "timestamp_seconds": 14.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1379057765007019,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 360,
+            "timestamp_seconds": 15.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.044020477682352066,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 384,
+            "timestamp_seconds": 16.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.05254163593053818,
+            "label": "REAL"
+          }
+        ],
+        "2": [
+          {
+            "frame_index": 0,
+            "timestamp_seconds": 0.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.009349426254630089,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 12,
+            "timestamp_seconds": 0.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.008742465637624264,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 24,
+            "timestamp_seconds": 1.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.020136088132858276,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 36,
+            "timestamp_seconds": 1.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.03843090310692787,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 48,
+            "timestamp_seconds": 2.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.013775448314845562,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 60,
+            "timestamp_seconds": 2.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.011692563071846962,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 72,
+            "timestamp_seconds": 3.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.016764681786298752,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 84,
+            "timestamp_seconds": 3.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.030548887327313423,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 96,
+            "timestamp_seconds": 4.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.02467573806643486,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 108,
+            "timestamp_seconds": 4.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.15880411863327026,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 120,
+            "timestamp_seconds": 5.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04994373396039009,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 132,
+            "timestamp_seconds": 5.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1027102991938591,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 144,
+            "timestamp_seconds": 6.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1258339136838913,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 156,
+            "timestamp_seconds": 6.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1193305253982544,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 168,
+            "timestamp_seconds": 7.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.12618723511695862,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 180,
+            "timestamp_seconds": 7.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.150140181183815,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 192,
+            "timestamp_seconds": 8.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.4647393226623535,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 204,
+            "timestamp_seconds": 8.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.2447013109922409,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 216,
+            "timestamp_seconds": 9.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.0695856362581253,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 228,
+            "timestamp_seconds": 9.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.5229305624961853,
+            "label": "UNCERTAIN"
+          },
+          {
+            "frame_index": 240,
+            "timestamp_seconds": 10.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.21160949766635895,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 252,
+            "timestamp_seconds": 10.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1999099999666214,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 264,
+            "timestamp_seconds": 11.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.04161722585558891,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 276,
+            "timestamp_seconds": 11.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.03197886049747467,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 288,
+            "timestamp_seconds": 12.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.0723407045006752,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 300,
+            "timestamp_seconds": 12.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.15024107694625854,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 312,
+            "timestamp_seconds": 13.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1260439157485962,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 324,
+            "timestamp_seconds": 13.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.07935444265604019,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 336,
+            "timestamp_seconds": 14.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.1379057765007019,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 348,
+            "timestamp_seconds": 14.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.062320586293935776,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 360,
+            "timestamp_seconds": 15.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.044020477682352066,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 372,
+            "timestamp_seconds": 15.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.052158936858177185,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 384,
+            "timestamp_seconds": 16.0,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.05254163593053818,
+            "label": "REAL"
+          },
+          {
+            "frame_index": 396,
+            "timestamp_seconds": 16.5,
+            "faces_detected": 1,
+            "status": "READY",
+            "fake_score": 0.13322651386260986,
+            "label": "REAL"
+          }
+        ]
+      }
+    }
+  ],
+  "wall_seconds": 285.414,
+  "summary": {
+    "1fps_mean": {
+      "clips": 6,
+      "outcomes": {
+        "REAL": 4,
+        "FAKE": 1,
+        "UNCERTAIN": 1
+      },
+      "fake_source_detected_FAKE": 1,
+      "fake_source_missed_as_REAL": 1,
+      "real_source_flagged_FAKE": 0,
+      "real_source_inconclusive": 0,
+      "mean_sampling_inference_seconds": 15.768
+    },
+    "1fps_mean_or_sustained_run": {
+      "clips": 6,
+      "outcomes": {
+        "REAL": 4,
+        "FAKE": 1,
+        "UNCERTAIN": 1
+      },
+      "fake_source_detected_FAKE": 1,
+      "fake_source_missed_as_REAL": 1,
+      "real_source_flagged_FAKE": 0,
+      "real_source_inconclusive": 0,
+      "mean_sampling_inference_seconds": 15.768
+    },
+    "2fps_mean": {
+      "clips": 6,
+      "outcomes": {
+        "REAL": 4,
+        "FAKE": 1,
+        "UNCERTAIN": 1
+      },
+      "fake_source_detected_FAKE": 1,
+      "fake_source_missed_as_REAL": 1,
+      "real_source_flagged_FAKE": 0,
+      "real_source_inconclusive": 0,
+      "mean_sampling_inference_seconds": 30.144000000000002
+    },
+    "2fps_mean_or_sustained_run": {
+      "clips": 6,
+      "outcomes": {
+        "REAL": 4,
+        "FAKE": 1,
+        "UNCERTAIN": 1
+      },
+      "fake_source_detected_FAKE": 1,
+      "fake_source_missed_as_REAL": 1,
+      "real_source_flagged_FAKE": 0,
+      "real_source_inconclusive": 0,
+      "mean_sampling_inference_seconds": 30.144000000000002
+    }
+  }
+}

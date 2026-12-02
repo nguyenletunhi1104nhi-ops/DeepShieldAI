@@ -1,0 +1,46 @@
+{
+  "pretrained_full": {
+    "video_log_loss": 0.7491400454430758,
+    "binary_accuracy": 0.5909090909090909,
+    "decisions_by_source": {
+      "REAL": {
+        "UNCERTAIN": 5,
+        "REAL": 6
+      },
+      "FAKE": {
+        "UNCERTAIN": 5,
+        "FAKE": 1,
+        "REAL": 5
+      }
+    }
+  },
+  "trained_full_only": {
+    "video_log_loss": 0.6631667667445703,
+    "binary_accuracy": 0.5,
+    "decisions_by_source": {
+      "REAL": {
+        "UNCERTAIN": 11
+      },
+      "FAKE": {
+        "UNCERTAIN": 9,
+        "FAKE": 2
+      }
+    }
+  },
+  "trained_multi_region": {
+    "video_log_loss": 0.694042606858817,
+    "binary_accuracy": 0.45454545454545453,
+    "decisions_by_source": {
+      "REAL": {
+        "UNCERTAIN": 6,
+        "FAKE": 1,
+        "REAL": 4
+      },
+      "FAKE": {
+        "UNCERTAIN": 7,
+        "FAKE": 3,
+        "REAL": 1
+      }
+    }
+  }
+}
