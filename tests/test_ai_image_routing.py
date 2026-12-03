@@ -8,7 +8,7 @@ from backend.app.services.preprocessing import MediaError
 def engine(mode):
     instance=main.Engine.__new__(main.Engine)
     instance.image_model=mode;instance.ai_classifier=None
-    instance.classifier=SimpleNamespace(device='cpu');instance.detector=None
+    instance.classifier=SimpleNamespace(device='cpu');instance.detector=object()
     return instance
 
 def test_ai_image_route_does_not_use_face_swap_scores(monkeypatch):

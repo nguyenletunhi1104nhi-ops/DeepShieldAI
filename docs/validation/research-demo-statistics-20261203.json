@@ -1,0 +1,120 @@
+{
+  "purpose": "RECORDED_DEVELOPMENT_DIAGNOSTIC_NOT_INDEPENDENT_TEST",
+  "predictions_sha256": "b041877f80ea99a1399ac3802f5e36639919c49c527c9bd102bc84203ee0c097",
+  "manifest_sha256": "bd5f882912fb71b8009805acc96ccd4d010a6e4b536e7f5bc6effcf864f4f3de",
+  "protocol_sha256": "7b4a340faedfb90a843c2db33c878537c44825f5ce855a01f71650e024ccd1d7",
+  "accepted_protocol": {
+    "protocol_version": "research-demo-v2",
+    "accepted_by_user": "2026-12-03",
+    "acceptance_targets": {
+      "tpr_min": 0.8,
+      "fpr_max": 0.05,
+      "abstention_rate_max": 0.3
+    },
+    "abstention_definition": "UNCERTAIN plus unscorable/error inputs, divided by all submitted videos",
+    "operating_thresholds": {
+      "real_max": 0.3,
+      "fake_min": 0.7
+    },
+    "operating_threshold_status": "existing demo thresholds; not validated to meet target FPR",
+    "report_fpr_targets": [
+      0.01,
+      0.05
+    ],
+    "bootstrap": {
+      "unit": "connected person/donor/source cluster",
+      "repetitions": 2000,
+      "seed": 42,
+      "confidence": 0.95
+    },
+    "calibration": {
+      "status": "disabled_pending_separate_calibration_set",
+      "fit_on_test": false
+    },
+    "test_policy": "freeze manifest/model/code/threshold hashes before scoring; never select or recalibrate on test",
+    "new_independent_test_available": false
+  },
+  "statistics": {
+    "point_estimates": {
+      "roc_auc_scored_only": 0.72,
+      "alert_tpr_all_fake_inputs": 0.2,
+      "alert_fpr_all_real_inputs": 0.0,
+      "alert_tpr_scored_fake": 0.2,
+      "alert_fpr_scored_real": 0.0,
+      "uncertain_rate_all_inputs": 0.7,
+      "unscorable_rate_all_inputs": 0.0,
+      "abstention_rate_all_inputs": 0.7
+    },
+    "cluster_bootstrap_ci95": {
+      "roc_auc_scored_only": null,
+      "alert_tpr_all_fake_inputs": null,
+      "alert_fpr_all_real_inputs": null,
+      "alert_tpr_scored_fake": null,
+      "alert_fpr_scored_real": null,
+      "uncertain_rate_all_inputs": null,
+      "unscorable_rate_all_inputs": null,
+      "abstention_rate_all_inputs": null
+    },
+    "bootstrap": {
+      "groups": 1,
+      "repetitions": 2000,
+      "seed": 42,
+      "valid_replicates": {
+        "roc_auc_scored_only": 0,
+        "alert_tpr_all_fake_inputs": 0,
+        "alert_fpr_all_real_inputs": 0,
+        "alert_tpr_scored_fake": 0,
+        "alert_fpr_scored_real": 0,
+        "uncertain_rate_all_inputs": 0,
+        "unscorable_rate_all_inputs": 0,
+        "abstention_rate_all_inputs": 0
+      },
+      "status": "INSUFFICIENT_INDEPENDENT_GROUPS",
+      "warning": "Few or unreviewed clusters limit interpretation; bootstrap cannot create new people."
+    },
+    "tpr_at_fixed_fpr_descriptive": {
+      "0.01": {
+        "empirical_tpr_at_or_below_fpr": 0.6,
+        "achieved_empirical_fpr": 0.0,
+        "scored_real_videos": 5,
+        "fpr_resolution": 0.2,
+        "resolution_sufficient": false,
+        "purpose": "descriptive ROC only; never select a deployment threshold from test",
+        "minimum_real_for_one_empirical_false_positive": 100
+      },
+      "0.05": {
+        "empirical_tpr_at_or_below_fpr": 0.6,
+        "achieved_empirical_fpr": 0.0,
+        "scored_real_videos": 5,
+        "fpr_resolution": 0.2,
+        "resolution_sufficient": false,
+        "purpose": "descriptive ROC only; never select a deployment threshold from test",
+        "minimum_real_for_one_empirical_false_positive": 20
+      }
+    },
+    "zero_false_positive_upper95_one_sided_binomial": 0.4507197283469412,
+    "binomial_bound_limits": "Assumes independent REAL videos; not a replacement for person-cluster inference.",
+    "thresholds": {
+      "real_max": 0.3,
+      "fake_min": 0.7
+    },
+    "evaluation_unit": "one aggregate per video; resample whole connected person/source groups"
+  },
+  "reviewed_identity_fields_complete": false,
+  "acceptance": {
+    "point_target_checks": {
+      "tpr": false,
+      "fpr": true,
+      "abstention": false
+    },
+    "point_targets_met": false,
+    "separate_test": false,
+    "intervals_available": false,
+    "fpr_resolution_sufficient": false,
+    "status": "FAIL_TARGETS",
+    "limits": "Point-target acceptance is not a guarantee on population CI bounds or a production certification."
+  },
+  "independent_test_performed": false,
+  "model_scoring_performed": false,
+  "production_updated": false
+}

@@ -1,0 +1,9 @@
+{
+  "reviewer": "",
+  "never_used_for_training_or_model_selection": false,
+  "groups_and_donors_reviewed": false,
+  "labels_and_rights_reviewed": false,
+  "person_ids_and_cross_roles_reviewed": false,
+  "pretrained_exposure": "unknown",
+  "notes": "Template only; a human must review real evidence before changing these fields."
+}

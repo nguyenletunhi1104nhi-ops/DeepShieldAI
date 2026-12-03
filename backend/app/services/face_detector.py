@@ -39,12 +39,14 @@ class YuNetDetector:
         model = Path(model)
         if not model.is_file():
             raise FileNotFoundError('YuNet model missing. Run: python -m backend.preprocess_cli download-model')
-        if hashlib.sha256(model.read_bytes()).hexdigest() != MODEL_SHA256:
+        model_bytes=model.read_bytes()
+        if hashlib.sha256(model_bytes).hexdigest() != MODEL_SHA256:
             raise ValueError('YuNet model checksum mismatch')
         self.max_side = max_side
         self.confidence = confidence
         self._lock = threading.Lock()
-        self._detector = cv2.FaceDetectorYN.create(str(model), '', (320, 320), confidence, 0.3, 5000)
+        self._detector = cv2.FaceDetectorYN.create('onnx',np.frombuffer(model_bytes,dtype=np.uint8),
+            np.empty(0,dtype=np.uint8),(320,320),confidence,0.3,5000)
 
     def detect(self, bgr: np.ndarray) -> list[Detection]:
         height, width = bgr.shape[:2]

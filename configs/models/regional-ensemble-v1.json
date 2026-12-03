@@ -25,5 +25,52 @@
       "sha256": "a94cbf4f4a9bdc01ab97e44a77832c3fc87d10c77e7c52fd2d843cd848457661"
     }
   ],
-  "probability_calibrated": false
+  "probability_calibrated": false,
+  "training_contract": {
+    "preprocessing": {
+      "size": 256,
+      "margin": 0.2,
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "min_face_size": 32,
+      "max_image_bytes": 10485760,
+      "max_video_bytes": 52428800,
+      "max_pixels": 25000000,
+      "sample_fps": 1.0,
+      "max_frames": 30,
+      "max_duration": 30.0,
+      "min_video_coverage": 0.5,
+      "min_valid_frames": 1,
+      "interpolation": "cubic",
+      "alignment": "square",
+      "alignment_scale": 1.3
+    },
+    "normalization": "h264_24fps_max720_crf20",
+    "crop_config_sha256": "a1e94956ed6ab79831a868dc73739fe1cde0d17f5f2a8e4dd97f95b7af0b948a",
+    "detector_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "runtime_min_valid_frames": 4,
+    "sampling_fps": 1.0,
+    "sampling_max_frames": 30,
+    "aggregation": "mean_valid_sampled_frames",
+    "pixel_format": "RGB uint8",
+    "padding": "BORDER_REFLECT_101",
+    "roi_sizes_wh": {
+      "eyes": [
+        128,
+        64
+      ],
+      "mouth": [
+        128,
+        96
+      ]
+    }
+  }
 }

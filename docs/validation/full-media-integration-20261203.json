@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "input": "face_real_001.jpg",
+      "task": "ai_image_generation",
+      "media_type": "image",
+      "model_version": "ateeqq-siglip-ai-image-60e8240-v1",
+      "label": "AI_GENERATED",
+      "score": 0.9965108036994934,
+      "unrelated_models_not_loaded": true,
+      "explanation_endpoint_and_cache": "verified with mocked provider; no paid call",
+      "job_deleted": true,
+      "wall_seconds": 14.681716399994912
+    },
+    {
+      "input": "face_real_001.jpg",
+      "task": "face_manipulation_signals",
+      "media_type": "image",
+      "model_version": "deepfakebench-xception-ffpp-c23-v1.0.1",
+      "label": "REAL",
+      "score": 0.14907003939151764,
+      "explanation_endpoint_and_cache": "verified with mocked provider; no paid call",
+      "job_deleted": true,
+      "wall_seconds": 8.469284399994649
+    },
+    {
+      "input": "fake_001.mp4",
+      "task": "face_manipulation_signals",
+      "media_type": "video",
+      "model_version": "deepshield-regional-eyes-mouth-3seed-v1",
+      "label": "FAKE",
+      "score": 0.7205660382906596,
+      "scored_frames": 15,
+      "peak_timestamp": 7.0,
+      "preview_available": true,
+      "explanation_endpoint_and_cache": "verified with mocked provider; no paid call",
+      "job_deleted": true,
+      "wall_seconds": 35.97007409999787
+    },
+    {
+      "input": "broken.jpg",
+      "state": "error",
+      "error_code": "DECODE_ERROR",
+      "no_prediction": true,
+      "job_deleted": true,
+      "wall_seconds": 0.2522476999874925
+    }
+  ],
+  "static_frontend_served": true,
+  "invalid_task_media_rejected": true,
+  "raw_uploads_removed": true,
+  "jobs_deleted": true,
+  "independent_accuracy_evaluation": false,
+  "explanation_provider_mocked": true,
+  "explanation_calls": 3,
+  "live_openai_requests_made": false,
+  "date": "2026-12-03",
+  "backend_tests_passed": 219,
+  "frontend_tests_passed": 8,
+  "frontend_build": "passed",
+  "latest_frontend_asset_served": true,
+  "live_openai_calls_this_run": 0,
+  "browser_visual_recheck_this_run": false
+}

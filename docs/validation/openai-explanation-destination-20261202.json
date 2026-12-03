@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-02",
+  "source_location": "D:\\Dự án cá nhân\\DeepShieldAI",
+  "full_suite_tests_passed": 219,
+  "openai_tests_passed": 11,
+  "frontend_build": "passed in destination",
+  "secure_key_launcher": "PowerShell syntax checked; no secret persisted",
+  "live_openai_request_made": false,
+  "backend_key_configured": false,
+  "unicode_paths": {
+    "png_export_fixed": true,
+    "yunet_onnx_buffer_verified": true,
+    "video_decode_verified": true,
+    "yunet_predictions_identical_to_prior_loader": true
+  },
+  "source_migration": {
+    "git_preserved": true,
+    "runtime_environment_copied_and_verified": true,
+    "source_files_copied": 237,
+    "datasets_not_migrated": true,
+    "secret_files_not_copied": true
+  },
+  "limits": [
+    "OpenAI provider behavior tested with mocked network responses only.",
+    "User must enter the key locally and explicitly request explanation for a real paid API call."
+  ]
+}

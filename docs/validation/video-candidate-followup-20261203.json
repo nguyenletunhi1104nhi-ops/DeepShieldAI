@@ -1,0 +1,1090 @@
+{
+  "purpose": "OBSERVED_DEVELOPMENT_FOLLOWUP_NOT_INDEPENDENT_TEST",
+  "production_updated": false,
+  "independent_test_performed": false,
+  "validation_videos": 10,
+  "full_frames": 148,
+  "metrics": {
+    "full_sampling": {
+      "deployed": {
+        "total_inputs": 10,
+        "scored_inputs": 10,
+        "scored_coverage": 1.0,
+        "status_counts": {
+          "SUCCESS": 10
+        },
+        "label_or_status_counts": {
+          "FAKE": 1,
+          "REAL": 2,
+          "UNCERTAIN": 7
+        },
+        "decisions_by_source_label": {
+          "REAL": {
+            "inputs": 5,
+            "REAL": 1,
+            "FAKE": 0,
+            "UNCERTAIN": 4,
+            "INSUFFICIENT_DATA": 0,
+            "ERROR": 0
+          },
+          "FAKE": {
+            "inputs": 5,
+            "REAL": 1,
+            "FAKE": 1,
+            "UNCERTAIN": 3,
+            "INSUFFICIENT_DATA": 0,
+            "ERROR": 0
+          }
+        },
+        "binary_confusion_matrix_scored_only": {
+          "tn": 3,
+          "fp": 2,
+          "fn": 2,
+          "tp": 3
+        },
+        "binary_accuracy_scored_only": 0.6,
+        "binary_balanced_accuracy_scored_only": 0.6,
+        "binary_fake_recall_scored_only": 0.6,
+        "binary_real_specificity_scored_only": 0.6,
+        "confident_inputs": 3,
+        "confident_coverage_all_inputs": 0.3,
+        "confident_accuracy_scored_confident_only": 0.6666666666666666,
+        "fake_alert_rate_all_fake_inputs": 0.2,
+        "false_alert_rate_all_real_inputs": 0.0,
+        "video_roc_auc_scored_only": 0.72,
+        "unit": "video; exactly one aggregate per input video"
+      },
+      "candidate": {
+        "total_inputs": 10,
+        "scored_inputs": 10,
+        "scored_coverage": 1.0,
+        "status_counts": {
+          "SUCCESS": 10
+        },
+        "label_or_status_counts": {
+          "UNCERTAIN": 8,
+          "REAL": 2
+        },
+        "decisions_by_source_label": {
+          "REAL": {
+            "inputs": 5,
+            "REAL": 2,
+            "FAKE": 0,
+            "UNCERTAIN": 3,
+            "INSUFFICIENT_DATA": 0,
+            "ERROR": 0
+          },
+          "FAKE": {
+            "inputs": 5,
+            "REAL": 0,
+            "FAKE": 0,
+            "UNCERTAIN": 5,
+            "INSUFFICIENT_DATA": 0,
+            "ERROR": 0
+          }
+        },
+        "binary_confusion_matrix_scored_only": {
+          "tn": 5,
+          "fp": 0,
+          "fn": 3,
+          "tp": 2
+        },
+        "binary_accuracy_scored_only": 0.7,
+        "binary_balanced_accuracy_scored_only": 0.7,
+        "binary_fake_recall_scored_only": 0.4,
+        "binary_real_specificity_scored_only": 1.0,
+        "confident_inputs": 2,
+        "confident_coverage_all_inputs": 0.2,
+        "confident_accuracy_scored_confident_only": 1.0,
+        "fake_alert_rate_all_fake_inputs": 0.0,
+        "false_alert_rate_all_real_inputs": 0.0,
+        "video_roc_auc_scored_only": 0.84,
+        "unit": "video; exactly one aggregate per input video"
+      }
+    },
+    "four_frame_control": {
+      "deployed": {
+        "original": {
+          "total_inputs": 10,
+          "scored_inputs": 10,
+          "scored_coverage": 1.0,
+          "status_counts": {
+            "SUCCESS": 10
+          },
+          "label_or_status_counts": {
+            "UNCERTAIN": 7,
+            "REAL": 2,
+            "FAKE": 1
+          },
+          "decisions_by_source_label": {
+            "REAL": {
+              "inputs": 5,
+              "REAL": 1,
+              "FAKE": 0,
+              "UNCERTAIN": 4,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            },
+            "FAKE": {
+              "inputs": 5,
+              "REAL": 1,
+              "FAKE": 1,
+              "UNCERTAIN": 3,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            }
+          },
+          "binary_confusion_matrix_scored_only": {
+            "tn": 3,
+            "fp": 2,
+            "fn": 1,
+            "tp": 4
+          },
+          "binary_accuracy_scored_only": 0.7,
+          "binary_balanced_accuracy_scored_only": 0.7,
+          "binary_fake_recall_scored_only": 0.8,
+          "binary_real_specificity_scored_only": 0.6,
+          "confident_inputs": 3,
+          "confident_coverage_all_inputs": 0.3,
+          "confident_accuracy_scored_confident_only": 0.6666666666666666,
+          "fake_alert_rate_all_fake_inputs": 0.2,
+          "false_alert_rate_all_real_inputs": 0.0,
+          "video_roc_auc_scored_only": 0.76,
+          "unit": "video; exactly one aggregate per input video"
+        },
+        "h264_crf32": {
+          "total_inputs": 10,
+          "scored_inputs": 10,
+          "scored_coverage": 1.0,
+          "status_counts": {
+            "SUCCESS": 10
+          },
+          "label_or_status_counts": {
+            "UNCERTAIN": 6,
+            "REAL": 2,
+            "FAKE": 2
+          },
+          "decisions_by_source_label": {
+            "REAL": {
+              "inputs": 5,
+              "REAL": 1,
+              "FAKE": 1,
+              "UNCERTAIN": 3,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            },
+            "FAKE": {
+              "inputs": 5,
+              "REAL": 1,
+              "FAKE": 1,
+              "UNCERTAIN": 3,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            }
+          },
+          "binary_confusion_matrix_scored_only": {
+            "tn": 2,
+            "fp": 3,
+            "fn": 2,
+            "tp": 3
+          },
+          "binary_accuracy_scored_only": 0.5,
+          "binary_balanced_accuracy_scored_only": 0.5,
+          "binary_fake_recall_scored_only": 0.6,
+          "binary_real_specificity_scored_only": 0.4,
+          "confident_inputs": 4,
+          "confident_coverage_all_inputs": 0.4,
+          "confident_accuracy_scored_confident_only": 0.5,
+          "fake_alert_rate_all_fake_inputs": 0.2,
+          "false_alert_rate_all_real_inputs": 0.2,
+          "video_roc_auc_scored_only": 0.64,
+          "unit": "video; exactly one aggregate per input video"
+        },
+        "half_resolution_crf20": {
+          "total_inputs": 10,
+          "scored_inputs": 10,
+          "scored_coverage": 1.0,
+          "status_counts": {
+            "SUCCESS": 10
+          },
+          "label_or_status_counts": {
+            "FAKE": 4,
+            "REAL": 2,
+            "UNCERTAIN": 4
+          },
+          "decisions_by_source_label": {
+            "REAL": {
+              "inputs": 5,
+              "REAL": 1,
+              "FAKE": 1,
+              "UNCERTAIN": 3,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            },
+            "FAKE": {
+              "inputs": 5,
+              "REAL": 1,
+              "FAKE": 3,
+              "UNCERTAIN": 1,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            }
+          },
+          "binary_confusion_matrix_scored_only": {
+            "tn": 1,
+            "fp": 4,
+            "fn": 1,
+            "tp": 4
+          },
+          "binary_accuracy_scored_only": 0.5,
+          "binary_balanced_accuracy_scored_only": 0.5,
+          "binary_fake_recall_scored_only": 0.8,
+          "binary_real_specificity_scored_only": 0.2,
+          "confident_inputs": 6,
+          "confident_coverage_all_inputs": 0.6,
+          "confident_accuracy_scored_confident_only": 0.6666666666666666,
+          "fake_alert_rate_all_fake_inputs": 0.6,
+          "false_alert_rate_all_real_inputs": 0.2,
+          "video_roc_auc_scored_only": 0.72,
+          "unit": "video; exactly one aggregate per input video"
+        },
+        "h264_crf20": {
+          "total_inputs": 10,
+          "scored_inputs": 10,
+          "scored_coverage": 1.0,
+          "status_counts": {
+            "SUCCESS": 10
+          },
+          "label_or_status_counts": {
+            "UNCERTAIN": 7,
+            "REAL": 2,
+            "FAKE": 1
+          },
+          "decisions_by_source_label": {
+            "REAL": {
+              "inputs": 5,
+              "REAL": 1,
+              "FAKE": 0,
+              "UNCERTAIN": 4,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            },
+            "FAKE": {
+              "inputs": 5,
+              "REAL": 1,
+              "FAKE": 1,
+              "UNCERTAIN": 3,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            }
+          },
+          "binary_confusion_matrix_scored_only": {
+            "tn": 4,
+            "fp": 1,
+            "fn": 2,
+            "tp": 3
+          },
+          "binary_accuracy_scored_only": 0.7,
+          "binary_balanced_accuracy_scored_only": 0.7,
+          "binary_fake_recall_scored_only": 0.6,
+          "binary_real_specificity_scored_only": 0.8,
+          "confident_inputs": 3,
+          "confident_coverage_all_inputs": 0.3,
+          "confident_accuracy_scored_confident_only": 0.6666666666666666,
+          "fake_alert_rate_all_fake_inputs": 0.2,
+          "false_alert_rate_all_real_inputs": 0.0,
+          "video_roc_auc_scored_only": 0.72,
+          "unit": "video; exactly one aggregate per input video"
+        }
+      },
+      "candidate": {
+        "original": {
+          "total_inputs": 10,
+          "scored_inputs": 10,
+          "scored_coverage": 1.0,
+          "status_counts": {
+            "SUCCESS": 10
+          },
+          "label_or_status_counts": {
+            "UNCERTAIN": 9,
+            "REAL": 1
+          },
+          "decisions_by_source_label": {
+            "REAL": {
+              "inputs": 5,
+              "REAL": 1,
+              "FAKE": 0,
+              "UNCERTAIN": 4,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            },
+            "FAKE": {
+              "inputs": 5,
+              "REAL": 0,
+              "FAKE": 0,
+              "UNCERTAIN": 5,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            }
+          },
+          "binary_confusion_matrix_scored_only": {
+            "tn": 5,
+            "fp": 0,
+            "fn": 2,
+            "tp": 3
+          },
+          "binary_accuracy_scored_only": 0.8,
+          "binary_balanced_accuracy_scored_only": 0.8,
+          "binary_fake_recall_scored_only": 0.6,
+          "binary_real_specificity_scored_only": 1.0,
+          "confident_inputs": 1,
+          "confident_coverage_all_inputs": 0.1,
+          "confident_accuracy_scored_confident_only": 1.0,
+          "fake_alert_rate_all_fake_inputs": 0.0,
+          "false_alert_rate_all_real_inputs": 0.0,
+          "video_roc_auc_scored_only": 0.8,
+          "unit": "video; exactly one aggregate per input video"
+        },
+        "h264_crf32": {
+          "total_inputs": 10,
+          "scored_inputs": 10,
+          "scored_coverage": 1.0,
+          "status_counts": {
+            "SUCCESS": 10
+          },
+          "label_or_status_counts": {
+            "FAKE": 1,
+            "UNCERTAIN": 9
+          },
+          "decisions_by_source_label": {
+            "REAL": {
+              "inputs": 5,
+              "REAL": 0,
+              "FAKE": 0,
+              "UNCERTAIN": 5,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            },
+            "FAKE": {
+              "inputs": 5,
+              "REAL": 0,
+              "FAKE": 1,
+              "UNCERTAIN": 4,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            }
+          },
+          "binary_confusion_matrix_scored_only": {
+            "tn": 1,
+            "fp": 4,
+            "fn": 0,
+            "tp": 5
+          },
+          "binary_accuracy_scored_only": 0.6,
+          "binary_balanced_accuracy_scored_only": 0.6,
+          "binary_fake_recall_scored_only": 1.0,
+          "binary_real_specificity_scored_only": 0.2,
+          "confident_inputs": 1,
+          "confident_coverage_all_inputs": 0.1,
+          "confident_accuracy_scored_confident_only": 1.0,
+          "fake_alert_rate_all_fake_inputs": 0.2,
+          "false_alert_rate_all_real_inputs": 0.0,
+          "video_roc_auc_scored_only": 0.88,
+          "unit": "video; exactly one aggregate per input video"
+        },
+        "half_resolution_crf20": {
+          "total_inputs": 10,
+          "scored_inputs": 10,
+          "scored_coverage": 1.0,
+          "status_counts": {
+            "SUCCESS": 10
+          },
+          "label_or_status_counts": {
+            "FAKE": 1,
+            "UNCERTAIN": 9
+          },
+          "decisions_by_source_label": {
+            "REAL": {
+              "inputs": 5,
+              "REAL": 0,
+              "FAKE": 0,
+              "UNCERTAIN": 5,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            },
+            "FAKE": {
+              "inputs": 5,
+              "REAL": 0,
+              "FAKE": 1,
+              "UNCERTAIN": 4,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            }
+          },
+          "binary_confusion_matrix_scored_only": {
+            "tn": 3,
+            "fp": 2,
+            "fn": 1,
+            "tp": 4
+          },
+          "binary_accuracy_scored_only": 0.7,
+          "binary_balanced_accuracy_scored_only": 0.7,
+          "binary_fake_recall_scored_only": 0.8,
+          "binary_real_specificity_scored_only": 0.6,
+          "confident_inputs": 1,
+          "confident_coverage_all_inputs": 0.1,
+          "confident_accuracy_scored_confident_only": 1.0,
+          "fake_alert_rate_all_fake_inputs": 0.2,
+          "false_alert_rate_all_real_inputs": 0.0,
+          "video_roc_auc_scored_only": 0.76,
+          "unit": "video; exactly one aggregate per input video"
+        },
+        "h264_crf20": {
+          "total_inputs": 10,
+          "scored_inputs": 10,
+          "scored_coverage": 1.0,
+          "status_counts": {
+            "SUCCESS": 10
+          },
+          "label_or_status_counts": {
+            "UNCERTAIN": 9,
+            "REAL": 1
+          },
+          "decisions_by_source_label": {
+            "REAL": {
+              "inputs": 5,
+              "REAL": 1,
+              "FAKE": 0,
+              "UNCERTAIN": 4,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            },
+            "FAKE": {
+              "inputs": 5,
+              "REAL": 0,
+              "FAKE": 0,
+              "UNCERTAIN": 5,
+              "INSUFFICIENT_DATA": 0,
+              "ERROR": 0
+            }
+          },
+          "binary_confusion_matrix_scored_only": {
+            "tn": 4,
+            "fp": 1,
+            "fn": 1,
+            "tp": 4
+          },
+          "binary_accuracy_scored_only": 0.8,
+          "binary_balanced_accuracy_scored_only": 0.8,
+          "binary_fake_recall_scored_only": 0.8,
+          "binary_real_specificity_scored_only": 0.8,
+          "confident_inputs": 1,
+          "confident_coverage_all_inputs": 0.1,
+          "confident_accuracy_scored_confident_only": 1.0,
+          "fake_alert_rate_all_fake_inputs": 0.0,
+          "false_alert_rate_all_real_inputs": 0.0,
+          "video_roc_auc_scored_only": 0.88,
+          "unit": "video; exactly one aggregate per input video"
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "deployed": {
+      "extra_encode_original_to_crf20": {
+        "mean_absolute_score_change": 0.08575312122702598,
+        "binary_flips": 2,
+        "ui_label_changes": 2,
+        "videos": [
+          {
+            "video": "fake_001.mp4",
+            "source_label": 1,
+            "before": 0.6649156212806702,
+            "after": 0.6393925547599792,
+            "delta": -0.025523066520690918,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_002.mp4",
+            "source_label": 1,
+            "before": 0.07156848907470703,
+            "after": 0.14096514880657196,
+            "delta": 0.06939665973186493,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_003.mp4",
+            "source_label": 1,
+            "before": 0.7475518584251404,
+            "after": 0.6193518042564392,
+            "delta": -0.12820005416870117,
+            "binary_flip": false,
+            "ui_label_change": true
+          },
+          {
+            "video": "fake_004.mp4",
+            "source_label": 1,
+            "before": 0.5876989364624023,
+            "after": 0.7332705855369568,
+            "delta": 0.14557164907455444,
+            "binary_flip": false,
+            "ui_label_change": true
+          },
+          {
+            "video": "fake_005.mp4",
+            "source_label": 1,
+            "before": 0.5805908441543579,
+            "after": 0.43948790431022644,
+            "delta": -0.14110293984413147,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_001.mp4",
+            "source_label": 0,
+            "before": 0.32888057827949524,
+            "after": 0.41447439789772034,
+            "delta": 0.0855938196182251,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_002.mp4",
+            "source_label": 0,
+            "before": 0.06846851855516434,
+            "after": 0.20706675946712494,
+            "delta": 0.1385982409119606,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_003.mp4",
+            "source_label": 0,
+            "before": 0.5837603807449341,
+            "after": 0.5611308217048645,
+            "delta": -0.02262955904006958,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_004.mp4",
+            "source_label": 0,
+            "before": 0.5819625854492188,
+            "after": 0.4818563461303711,
+            "delta": -0.10010623931884766,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_005.mp4",
+            "source_label": 0,
+            "before": 0.3890988826751709,
+            "after": 0.3882898986339569,
+            "delta": -0.0008089840412139893,
+            "binary_flip": false,
+            "ui_label_change": false
+          }
+        ]
+      },
+      "resize_at_same_crf20": {
+        "mean_absolute_score_change": 0.11966542154550552,
+        "binary_flips": 4,
+        "ui_label_changes": 3,
+        "videos": [
+          {
+            "video": "fake_001.mp4",
+            "source_label": 1,
+            "before": 0.6393925547599792,
+            "after": 0.7928550839424133,
+            "delta": 0.15346252918243408,
+            "binary_flip": false,
+            "ui_label_change": true
+          },
+          {
+            "video": "fake_002.mp4",
+            "source_label": 1,
+            "before": 0.14096514880657196,
+            "after": 0.1958336979150772,
+            "delta": 0.05486854910850525,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_003.mp4",
+            "source_label": 1,
+            "before": 0.6193518042564392,
+            "after": 0.8108794689178467,
+            "delta": 0.19152766466140747,
+            "binary_flip": false,
+            "ui_label_change": true
+          },
+          {
+            "video": "fake_004.mp4",
+            "source_label": 1,
+            "before": 0.7332705855369568,
+            "after": 0.7069048881530762,
+            "delta": -0.026365697383880615,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_005.mp4",
+            "source_label": 1,
+            "before": 0.43948790431022644,
+            "after": 0.6376219391822815,
+            "delta": 0.19813403487205505,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_001.mp4",
+            "source_label": 0,
+            "before": 0.41447439789772034,
+            "after": 0.5146016478538513,
+            "delta": 0.10012724995613098,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_002.mp4",
+            "source_label": 0,
+            "before": 0.20706675946712494,
+            "after": 0.22860515117645264,
+            "delta": 0.021538391709327698,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_003.mp4",
+            "source_label": 0,
+            "before": 0.5611308217048645,
+            "after": 0.6254987716674805,
+            "delta": 0.06436794996261597,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_004.mp4",
+            "source_label": 0,
+            "before": 0.4818563461303711,
+            "after": 0.7300078868865967,
+            "delta": 0.24815154075622559,
+            "binary_flip": true,
+            "ui_label_change": true
+          },
+          {
+            "video": "real_005.mp4",
+            "source_label": 0,
+            "before": 0.3882898986339569,
+            "after": 0.5264005064964294,
+            "delta": 0.13811060786247253,
+            "binary_flip": true,
+            "ui_label_change": false
+          }
+        ]
+      },
+      "compression_crf20_to_crf32": {
+        "mean_absolute_score_change": 0.11885124891996383,
+        "binary_flips": 4,
+        "ui_label_changes": 3,
+        "videos": [
+          {
+            "video": "fake_001.mp4",
+            "source_label": 1,
+            "before": 0.6393925547599792,
+            "after": 0.4433306157588959,
+            "delta": -0.19606193900108337,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_002.mp4",
+            "source_label": 1,
+            "before": 0.14096514880657196,
+            "after": 0.2514479458332062,
+            "delta": 0.11048279702663422,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_003.mp4",
+            "source_label": 1,
+            "before": 0.6193518042564392,
+            "after": 0.6596645712852478,
+            "delta": 0.040312767028808594,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_004.mp4",
+            "source_label": 1,
+            "before": 0.7332705855369568,
+            "after": 0.6440640687942505,
+            "delta": -0.0892065167427063,
+            "binary_flip": false,
+            "ui_label_change": true
+          },
+          {
+            "video": "fake_005.mp4",
+            "source_label": 1,
+            "before": 0.43948790431022644,
+            "after": 0.7688756585121155,
+            "delta": 0.32938775420188904,
+            "binary_flip": true,
+            "ui_label_change": true
+          },
+          {
+            "video": "real_001.mp4",
+            "source_label": 0,
+            "before": 0.41447439789772034,
+            "after": 0.42194947600364685,
+            "delta": 0.007475078105926514,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_002.mp4",
+            "source_label": 0,
+            "before": 0.20706675946712494,
+            "after": 0.20899875462055206,
+            "delta": 0.001931995153427124,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_003.mp4",
+            "source_label": 0,
+            "before": 0.5611308217048645,
+            "after": 0.7079669833183289,
+            "delta": 0.14683616161346436,
+            "binary_flip": false,
+            "ui_label_change": true
+          },
+          {
+            "video": "real_004.mp4",
+            "source_label": 0,
+            "before": 0.4818563461303711,
+            "after": 0.5735694766044617,
+            "delta": 0.09171313047409058,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_005.mp4",
+            "source_label": 0,
+            "before": 0.3882898986339569,
+            "after": 0.5633942484855652,
+            "delta": 0.17510434985160828,
+            "binary_flip": true,
+            "ui_label_change": false
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "extra_encode_original_to_crf20": {
+        "mean_absolute_score_change": 0.05912193357944488,
+        "binary_flips": 2,
+        "ui_label_changes": 0,
+        "videos": [
+          {
+            "video": "fake_001.mp4",
+            "source_label": 1,
+            "before": 0.6912106871604919,
+            "after": 0.6868571639060974,
+            "delta": -0.004353523254394531,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_002.mp4",
+            "source_label": 1,
+            "before": 0.46216490864753723,
+            "after": 0.5680835843086243,
+            "delta": 0.10591867566108704,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_003.mp4",
+            "source_label": 1,
+            "before": 0.32040050625801086,
+            "after": 0.49420347809791565,
+            "delta": 0.17380297183990479,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_004.mp4",
+            "source_label": 1,
+            "before": 0.504483163356781,
+            "after": 0.5259944796562195,
+            "delta": 0.021511316299438477,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_005.mp4",
+            "source_label": 1,
+            "before": 0.5261843204498291,
+            "after": 0.5797432065010071,
+            "delta": 0.05355888605117798,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_001.mp4",
+            "source_label": 0,
+            "before": 0.42571786046028137,
+            "after": 0.4553629457950592,
+            "delta": 0.029645085334777832,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_002.mp4",
+            "source_label": 0,
+            "before": 0.48898962140083313,
+            "after": 0.5766456723213196,
+            "delta": 0.08765605092048645,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_003.mp4",
+            "source_label": 0,
+            "before": 0.29071375727653503,
+            "after": 0.25718072056770325,
+            "delta": -0.03353303670883179,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_004.mp4",
+            "source_label": 0,
+            "before": 0.3854423463344574,
+            "after": 0.3616093695163727,
+            "delta": -0.023832976818084717,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_005.mp4",
+            "source_label": 0,
+            "before": 0.32053422927856445,
+            "after": 0.3779410421848297,
+            "delta": 0.05740681290626526,
+            "binary_flip": false,
+            "ui_label_change": false
+          }
+        ]
+      },
+      "resize_at_same_crf20": {
+        "mean_absolute_score_change": 0.058092054724693296,
+        "binary_flips": 3,
+        "ui_label_changes": 2,
+        "videos": [
+          {
+            "video": "fake_001.mp4",
+            "source_label": 1,
+            "before": 0.6868571639060974,
+            "after": 0.718921422958374,
+            "delta": 0.03206425905227661,
+            "binary_flip": false,
+            "ui_label_change": true
+          },
+          {
+            "video": "fake_002.mp4",
+            "source_label": 1,
+            "before": 0.5680835843086243,
+            "after": 0.4187678396701813,
+            "delta": -0.149315744638443,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_003.mp4",
+            "source_label": 1,
+            "before": 0.49420347809791565,
+            "after": 0.5054866075515747,
+            "delta": 0.011283129453659058,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_004.mp4",
+            "source_label": 1,
+            "before": 0.5259944796562195,
+            "after": 0.6318881511688232,
+            "delta": 0.10589367151260376,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_005.mp4",
+            "source_label": 1,
+            "before": 0.5797432065010071,
+            "after": 0.5098951458930969,
+            "delta": -0.06984806060791016,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_001.mp4",
+            "source_label": 0,
+            "before": 0.4553629457950592,
+            "after": 0.5098258852958679,
+            "delta": 0.054462939500808716,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_002.mp4",
+            "source_label": 0,
+            "before": 0.5766456723213196,
+            "after": 0.5587392449378967,
+            "delta": -0.01790642738342285,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_003.mp4",
+            "source_label": 0,
+            "before": 0.25718072056770325,
+            "after": 0.3024183213710785,
+            "delta": 0.045237600803375244,
+            "binary_flip": false,
+            "ui_label_change": true
+          },
+          {
+            "video": "real_004.mp4",
+            "source_label": 0,
+            "before": 0.3616093695163727,
+            "after": 0.42477717995643616,
+            "delta": 0.06316781044006348,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_005.mp4",
+            "source_label": 0,
+            "before": 0.3779410421848297,
+            "after": 0.3462001383304596,
+            "delta": -0.03174090385437012,
+            "binary_flip": false,
+            "ui_label_change": false
+          }
+        ]
+      },
+      "compression_crf20_to_crf32": {
+        "mean_absolute_score_change": 0.11673813462257385,
+        "binary_flips": 4,
+        "ui_label_changes": 2,
+        "videos": [
+          {
+            "video": "fake_001.mp4",
+            "source_label": 1,
+            "before": 0.6868571639060974,
+            "after": 0.7576549053192139,
+            "delta": 0.07079774141311646,
+            "binary_flip": false,
+            "ui_label_change": true
+          },
+          {
+            "video": "fake_002.mp4",
+            "source_label": 1,
+            "before": 0.5680835843086243,
+            "after": 0.612474262714386,
+            "delta": 0.04439067840576172,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_003.mp4",
+            "source_label": 1,
+            "before": 0.49420347809791565,
+            "after": 0.6675412058830261,
+            "delta": 0.17333772778511047,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_004.mp4",
+            "source_label": 1,
+            "before": 0.5259944796562195,
+            "after": 0.5941341519355774,
+            "delta": 0.06813967227935791,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "fake_005.mp4",
+            "source_label": 1,
+            "before": 0.5797432065010071,
+            "after": 0.6498583555221558,
+            "delta": 0.07011514902114868,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_001.mp4",
+            "source_label": 0,
+            "before": 0.4553629457950592,
+            "after": 0.6090520024299622,
+            "delta": 0.15368905663490295,
+            "binary_flip": true,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_002.mp4",
+            "source_label": 0,
+            "before": 0.5766456723213196,
+            "after": 0.6138437390327454,
+            "delta": 0.03719806671142578,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_003.mp4",
+            "source_label": 0,
+            "before": 0.25718072056770325,
+            "after": 0.5003928542137146,
+            "delta": 0.24321213364601135,
+            "binary_flip": true,
+            "ui_label_change": true
+          },
+          {
+            "video": "real_004.mp4",
+            "source_label": 0,
+            "before": 0.3616093695163727,
+            "after": 0.45647165179252625,
+            "delta": 0.09486228227615356,
+            "binary_flip": false,
+            "ui_label_change": false
+          },
+          {
+            "video": "real_005.mp4",
+            "source_label": 0,
+            "before": 0.3779410421848297,
+            "after": 0.5895798802375793,
+            "delta": 0.21163883805274963,
+            "binary_flip": true,
+            "ui_label_change": false
+          }
+        ]
+      }
+    }
+  },
+  "production_baseline_max_score_error": 6.502324884083421e-08,
+  "seconds": 98.89404709999508,
+  "limitations": [
+    "Previously observed five validation pairs; not a new independent test.",
+    "Candidate trained using four frames/video; only evaluation sampling changed here.",
+    "Full baseline uses verified cached features and rerun preprocessing, not an HTTP latency test.",
+    "Encoding contrasts use four fixed crops/video, not redetection of recompressed faces.",
+    "Same-CRF comparisons isolate chosen processing settings, not all historical codec/tool effects.",
+    "Scores are not calibrated probabilities; 0.5 binary results differ from web warning decisions."
+  ]
+}

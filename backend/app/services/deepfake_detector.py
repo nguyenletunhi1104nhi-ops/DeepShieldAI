@@ -161,7 +161,7 @@ def predict_image(path: str | Path, face_detector: Detector, classifier: Xceptio
         'risk_level': None, 'model_version': classifier.model_version,
         'analysis_task':'face_manipulation_signals',
         'ai_generation_assessment':{'supported':False,'label':None,
-            'message':'Chưa có model chuyên biệt để kết luận ảnh do AI tạo hay ảnh chụp thật.'},
+            'message':'Lần phân tích này dùng nhánh ghép/thay mặt. Chọn mục tiêu Ảnh AI / ảnh thật để phân tích nguồn ảnh bằng SigLIP.'},
         'faces_detected': processed.summary()['faces_detected'],
         'frames_sampled': 1, 'frames_valid': len(processed.samples),
         'face': processed.records[0] if processed.samples else None,
@@ -171,6 +171,8 @@ def predict_image(path: str | Path, face_detector: Detector, classifier: Xceptio
                      'YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS'], 'thresholds': asdict(thresholds),
         'message': 'Khong phat hien duoc khuon mat hop le.', 'disclaimer': DISCLAIMER,
     }
+    from .decision_policy import decision_policy
+    result['decision_policy']=decision_policy(thresholds)
     if result['faces_detected'] > 1:
         result.update(face=None, reason='Ảnh có nhiều mặt; hãy chọn ảnh một khuôn mặt.',
                       message='Không đủ dữ liệu để phân tích riêng từng người.')

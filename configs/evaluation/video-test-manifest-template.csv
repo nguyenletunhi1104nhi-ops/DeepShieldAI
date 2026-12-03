@@ -1,0 +1,1 @@
+source_video_id,source_path,label,group_id,user_source_group,pair_id,donor_group_id,lineage_component_id,source_ids,source_sha256,split,training_allowed,label_basis,rights_status,rights_evidence_id,target_person_id,donor_person_ids,donor_image_ids,capture_session_id

@@ -1,0 +1,444 @@
+{
+  "date": "2026-12-02",
+  "model_version": "deepshield-regional-eyes-mouth-3seed-v1",
+  "checkpoint_weights_unchanged": true,
+  "thresholds_unchanged": true,
+  "alignment": "square; matches regional custom training",
+  "runtime_alignment_mismatch_rejected": true,
+  "independent_test_performed": false,
+  "user_new_test_data_available": false,
+  "test_audit": {
+    "eligible_for_declared_separate_test": false,
+    "reasons": [
+      "EMPTY_TEST",
+      "TEST_REQUIRES_BOTH_SOURCE_CLASSES",
+      "MISSING_TEST_PROVENANCE_REVIEW"
+    ],
+    "candidate_videos": 0,
+    "development_overlap": [],
+    "previously_observed": [],
+    "identity_matching_performed": false,
+    "pretrained_exposure_verified": false,
+    "limits": "Metadata/attestation audit; no proof of identity-disjointness, unseen pretraining data or forensic ground truth."
+  },
+  "reserved_audit": {
+    "eligible_for_declared_separate_test": false,
+    "reasons": [
+      "NOT_DECLARED_TEST",
+      "DEVELOPMENT_LINEAGE_OVERLAP",
+      "MISSING_TEST_PROVENANCE_REVIEW"
+    ],
+    "candidate_videos": 14,
+    "development_overlap": [
+      {
+        "video": "real_013.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_B"
+          ]
+        ]
+      },
+      {
+        "video": "fake_013.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_B"
+          ]
+        ]
+      },
+      {
+        "video": "real_016.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "fake_016.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "real_017.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "fake_017.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "real_018.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "fake_018.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "real_019.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "fake_019.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "real_020.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "fake_020.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "real_021.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      },
+      {
+        "video": "fake_021.mp4",
+        "tokens": [
+          [
+            "donor_group_id",
+            "custom_shared_donor_002"
+          ],
+          [
+            "lineage_component_id",
+            "custom_lineage_component_001"
+          ],
+          [
+            "source",
+            "custom_shared_donor_002"
+          ],
+          [
+            "user_source_group",
+            "user_group_A"
+          ]
+        ]
+      }
+    ],
+    "previously_observed": [],
+    "identity_matching_performed": false,
+    "pretrained_exposure_verified": false,
+    "limits": "Metadata/attestation audit; no proof of identity-disjointness, unseen pretraining data or forensic ground truth."
+  },
+  "validation_metrics": {
+    "total_inputs": 10,
+    "scored_inputs": 10,
+    "scored_coverage": 1.0,
+    "status_counts": {
+      "SUCCESS": 10
+    },
+    "label_or_status_counts": {
+      "UNCERTAIN": 7,
+      "FAKE": 1,
+      "REAL": 2
+    },
+    "decisions_by_source_label": {
+      "REAL": {
+        "inputs": 5,
+        "REAL": 1,
+        "FAKE": 0,
+        "UNCERTAIN": 4,
+        "INSUFFICIENT_DATA": 0,
+        "ERROR": 0
+      },
+      "FAKE": {
+        "inputs": 5,
+        "REAL": 1,
+        "FAKE": 1,
+        "UNCERTAIN": 3,
+        "INSUFFICIENT_DATA": 0,
+        "ERROR": 0
+      }
+    },
+    "binary_confusion_matrix_scored_only": {
+      "tn": 3,
+      "fp": 2,
+      "fn": 2,
+      "tp": 3
+    },
+    "binary_accuracy_scored_only": 0.6,
+    "binary_balanced_accuracy_scored_only": 0.6,
+    "binary_fake_recall_scored_only": 0.6,
+    "binary_real_specificity_scored_only": 0.6,
+    "confident_inputs": 3,
+    "confident_coverage_all_inputs": 0.3,
+    "confident_accuracy_scored_confident_only": 0.6666666666666666,
+    "fake_alert_rate_all_fake_inputs": 0.2,
+    "false_alert_rate_all_real_inputs": 0.0,
+    "video_roc_auc_scored_only": 0.72,
+    "unit": "video; exactly one aggregate per input video"
+  },
+  "validation_purpose": "DEVELOPMENT_DIAGNOSTIC_NOT_INDEPENDENT_TEST",
+  "parity_verification": {
+    "pixel_checks": [
+      {
+        "video": "real_001.mp4",
+        "frames": 15,
+        "rgb_tensor_roi_exact_match": true
+      },
+      {
+        "video": "fake_001.mp4",
+        "frames": 15,
+        "rgb_tensor_roi_exact_match": true
+      }
+    ],
+    "video_scores_checked": 10,
+    "score_checks": [
+      {
+        "video": "real_001.mp4",
+        "error": 3.197637854501778e-08
+      },
+      {
+        "video": "fake_001.mp4",
+        "error": 3.5762786843029915e-08
+      },
+      {
+        "video": "real_002.mp4",
+        "error": 8.843869636621093e-09
+      },
+      {
+        "video": "fake_002.mp4",
+        "error": 5.4024648366013395e-09
+      },
+      {
+        "video": "real_003.mp4",
+        "error": 3.414849436556011e-08
+      },
+      {
+        "video": "fake_003.mp4",
+        "error": 1.710335106874794e-08
+      },
+      {
+        "video": "real_004.mp4",
+        "error": 2.9170223569963127e-08
+      },
+      {
+        "video": "fake_004.mp4",
+        "error": 5.2852556109428406e-08
+      },
+      {
+        "video": "real_005.mp4",
+        "error": 6.502324884083421e-08
+      },
+      {
+        "video": "fake_005.mp4",
+        "error": 5.749505804786281e-08
+      }
+    ],
+    "max_video_score_error": 6.502324884083421e-08,
+    "tolerance": 1e-06,
+    "checkpoint_weights_unchanged": true,
+    "evaluation_role": "observed validation, not independent test"
+  },
+  "test_provenance": "Metadata/attestation separation only; no biometric identity matching and pretraining exposure unknown."
+}

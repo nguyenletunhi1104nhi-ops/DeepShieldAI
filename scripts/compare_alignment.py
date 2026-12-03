@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from backend.app.services.image_io import write_image
 from backend.app.services.deepfake_detector import XceptionDetector, PredictionThresholds, classify_score
 from backend.app.services.face_detector import YuNetDetector
 from backend.app.services.preprocessing import process_frame
@@ -71,7 +72,7 @@ def main():
                             rgb=cv2.copyMakeBorder(rgb,30,0,0,0,cv2.BORDER_CONSTANT,value=(25,25,25))
                             cv2.putText(rgb,mode,(8,20),cv2.FONT_HERSHEY_SIMPLEX,.5,(255,255,255),1)
                             tiles.append(rgb)
-                        cv2.imwrite(str(args.output/(name+'.jpg')),cv2.hconcat(tiles))
+                        write_image(args.output/(name+'.jpg'),cv2.hconcat(tiles))
                         saved=True
                 clip['frames'].append(record)
             cap.release()

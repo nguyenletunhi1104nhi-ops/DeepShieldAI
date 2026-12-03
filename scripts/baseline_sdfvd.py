@@ -14,6 +14,7 @@ import cv2
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from backend.app.services.image_io import write_image
 from backend.app.services.deepfake_detector import CHECKPOINT_SHA256, MODEL_CONFIG, PredictionThresholds, XceptionDetector
 from backend.app.services.face_detector import YuNetDetector, MODEL_SHA256
 from backend.app.services.video_aggregation import VideoPolicy
@@ -91,7 +92,7 @@ def evaluate(row, root, output, face_detector, classifier):
                     relative = Path('crops') / row['id'].removesuffix('.mp4') / f'f{record["frame_index"]:06d}.png'
                     destination = output / relative
                     destination.parent.mkdir(parents=True, exist_ok=True)
-                    if not cv2.imwrite(str(destination), cv2.cvtColor(sample.rgb, cv2.COLOR_RGB2BGR)):
+                    if not write_image(destination, cv2.cvtColor(sample.rgb, cv2.COLOR_RGB2BGR)):
                         raise OSError('PNG crop export failed')
                     item.update(crop_path=relative.as_posix(), crop_sha256=digest_file(destination))
                     crops.append(item)

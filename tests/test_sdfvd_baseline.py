@@ -1,3 +1,4 @@
+from PIL import Image
 from pathlib import Path
 
 import cv2
@@ -49,7 +50,7 @@ def test_exports_exact_scored_rgb_and_preserves_source_labels(tmp_path, monkeypa
     prediction, frames, crops = module.evaluate(row,tmp_path.resolve(),output,None,Classifier())
     assert prediction['label']=='FAKE' and len(crops)==1
     assert crops[0]['source_label']==1 and not crops[0]['training_allowed']
-    saved=cv2.cvtColor(cv2.imread(str(output/crops[0]['crop_path'])),cv2.COLOR_BGR2RGB)
+    saved=np.asarray(Image.open(output/crops[0]['crop_path']).convert('RGB'))
     np.testing.assert_array_equal(saved,rgb)
     source.write_bytes(b'changed')
     failed, frames, crops = module.evaluate(row,tmp_path.resolve(),output,None,Classifier())
@@ -66,7 +67,7 @@ def test_crop_export_error_clears_previously_computed_scores(tmp_path, monkeypat
         np.zeros((3,256,256),np.float32),record)],[record],frames_sampled=1,frames_expected=1)
     monkeypatch.setattr(module,'normalize_video',lambda *args:{'normalization':'fixture'})
     monkeypatch.setattr(module,'preprocess_video',lambda *args:item)
-    monkeypatch.setattr(module.cv2,'imwrite',lambda *args:False)
+    monkeypatch.setattr(module,'write_image',lambda *args:False)
     class Classifier:
         preprocess_config=MODEL_CONFIG
         model_version='fixture'

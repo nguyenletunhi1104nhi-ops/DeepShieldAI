@@ -11,20 +11,28 @@ import threading
 import time
 from urllib.parse import urlsplit
 import uuid
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from pydantic import BaseModel,ConfigDict
 
-from .services.deepfake_detector import XceptionDetector, predict_image
+from .services.deepfake_detector import XceptionDetector, predict_image,ModelError
 from .services.face_detector import YuNetDetector
 from .services.preprocessing import MediaError
 from .services.video_normalization import normalize_video
 from .services.video_prediction import MESSAGES, predict_video
 from .services.video_aggregation import VideoPolicy
+from .services.openai_explanation import OpenAIExplanation,ExplanationError,explanation_payload,configured
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+class ExplanationRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    consent:Literal[True]
 
 
 class Engine:
@@ -32,20 +40,49 @@ class Engine:
         self.image_model=image_model or os.environ.get('DEEPSHIELD_IMAGE_MODEL','auto')
         if self.image_model not in ('auto','ai','pretrained'):raise ValueError('Unknown DEEPSHIELD_IMAGE_MODEL')
         self.ai_classifier=None
-        self.detector = YuNetDetector()
-        self.classifier = XceptionDetector(device=os.environ.get('DEEPSHIELD_DEVICE', 'cpu'),
-            alignment=os.environ.get('DEEPSHIELD_ALIGNMENT', 'square'))
+        self.device=os.environ.get('DEEPSHIELD_DEVICE','cpu')
+        self.alignment=os.environ.get('DEEPSHIELD_ALIGNMENT','square')
+        self._detector=None;self._classifier=None;self._video_classifier=None
         self.video_policy = VideoPolicy(sample_fps=float(os.environ.get('DEEPSHIELD_VIDEO_FPS', '1')),
             aggregation=os.environ.get('DEEPSHIELD_VIDEO_AGGREGATION', 'mean'))
-        video_model=video_model or os.environ.get('DEEPSHIELD_VIDEO_MODEL','regional')
-        if video_model=='regional':
-            from .services.regional_detector import RegionalDetector
-            self.video_classifier=RegionalDetector(encoder=self.classifier)
-        elif video_model=='pretrained':self.video_classifier=self.classifier
-        else:raise ValueError('Unknown DEEPSHIELD_VIDEO_MODEL')
+        self.video_model=video_model or os.environ.get('DEEPSHIELD_VIDEO_MODEL','regional')
+        if self.video_model not in ('regional','pretrained'):raise ValueError('Unknown DEEPSHIELD_VIDEO_MODEL')
 
-    def analyze(self, path, directory, progress):
+    @property
+    def detector(self):
+        if self._detector is None:self._detector=YuNetDetector()
+        return self._detector
+
+    @detector.setter
+    def detector(self,value):self._detector=value
+
+    @property
+    def classifier(self):
+        if self._classifier is None:
+            self._classifier=XceptionDetector(device=self.device,alignment=self.alignment)
+        return self._classifier
+
+    @classifier.setter
+    def classifier(self,value):self._classifier=value
+
+    @property
+    def video_classifier(self):
+        if self._video_classifier is None:
+            self._video_classifier=self._load_video_classifier()
+        return self._video_classifier
+
+    def _load_video_classifier(self):
+        if self.video_model=='regional':
+            from .services.regional_detector import RegionalDetector
+            return RegionalDetector(encoder=self.classifier)
+        return self.classifier
+
+    def analyze(self, path, directory, progress,analysis_task='auto'):
+        if analysis_task not in ('auto','ai_image_generation','face_manipulation_signals'):
+            raise MediaError('INVALID_ANALYSIS_TASK','Mục tiêu phân tích không hợp lệ.',422)
         if path.suffix.lower() in {'.mp4', '.mov'}:
+            if analysis_task=='ai_image_generation':
+                raise MediaError('INVALID_ANALYSIS_TASK','Nhánh ảnh AI không nhận video.',422)
             normalized = directory / 'preview.mp4'
             metadata = normalize_video(path, normalized)
             progress(.15)
@@ -55,9 +92,14 @@ class Engine:
         else:
             from .services.ai_image_detector import AIImageDetector,ai_model_available
             from .services.deepfake_detector import ModelError
-            if self.image_model=='ai' or (self.image_model=='auto' and ai_model_available()):
+            use_ai=(analysis_task=='ai_image_generation' or
+                    (analysis_task=='auto' and (self.image_model=='ai' or
+                     (self.image_model=='auto' and ai_model_available()))))
+            if use_ai:
                 try:
-                    if self.ai_classifier is None:self.ai_classifier=AIImageDetector(device=str(self.classifier.device))
+                    if self.ai_classifier is None:
+                        device=self.device if hasattr(self,'device') else str(self.classifier.device)
+                        self.ai_classifier=AIImageDetector(device=device)
                     result=self.ai_classifier.analyze(path)
                 except ModelError as exc:
                     raise MediaError('AI_IMAGE_MODEL_UNAVAILABLE',str(exc),503) from exc
@@ -83,6 +125,7 @@ class Jobs:
         self.engine_factory, self.engine, self.ttl = engine_factory, None, ttl
         self.lock = threading.RLock()
         self.slots = threading.BoundedSemaphore(4)
+        self.explanation_slots=threading.BoundedSemaphore(1)
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='deepfake')
         self.items = {}
 
@@ -120,7 +163,10 @@ class Jobs:
             progress(.02)
             if self.engine is None:
                 self.engine = self.engine_factory()
-            result = self.engine.analyze(item['input'], item['directory'], progress)
+            if item.get('analysis_task','auto')=='auto':
+                result = self.engine.analyze(item['input'], item['directory'], progress)
+            else:
+                result = self.engine.analyze(item['input'], item['directory'], progress,analysis_task=item['analysis_task'])
             progress(1)
             result['request_id'] = key
             result['end_to_end_ms'] = round((time.perf_counter()-started)*1000, 2)
@@ -129,6 +175,8 @@ class Jobs:
             terminal, updates = 'cancelled', {'error': 'Đã hủy xử lý.'}
         except MediaError as exc:
             updates = {'error': str(exc), 'error_code': exc.code}
+        except ModelError as exc:
+            updates = {'error':str(exc),'error_code':'MODEL_CONFIGURATION_ERROR'}
         except Exception:
             logging.exception('Analysis failed for job %s', key)
             updates = {'error': 'Không thể phân tích. Kiểm tra model hoặc thử file khác.',
@@ -149,10 +197,10 @@ class Jobs:
             item = self.items.get(key)
             if not item:
                 raise HTTPException(404, 'Tác vụ không tồn tại hoặc đã hết hạn.')
-            return {k: item[k] for k in ['state', 'progress', 'result', 'error', 'error_code'] if k in item}
+            return {k: item[k] for k in ['state', 'progress', 'result', 'error', 'error_code','explanation'] if k in item}
 
 
-def create_app(runtime=None, engine_factory=Engine, ttl=600):
+def create_app(runtime=None, engine_factory=Engine, ttl=600,explainer_factory=OpenAIExplanation):
     jobs = Jobs(runtime or ROOT / 'outputs' / 'web-runtime', engine_factory, ttl)
 
     @asynccontextmanager
@@ -190,16 +238,22 @@ def create_app(runtime=None, engine_factory=Engine, ttl=600):
         from .services.ai_image_detector import ai_model_available
         return {'status': 'ok', 'model_loaded': jobs.engine is not None,
                 'ai_image_available':ai_model_available(),
+                'openai_explanation_configured':configured(),
                 'video_model':os.environ.get('DEEPSHIELD_VIDEO_MODEL','regional'),
-                'video_model_version':getattr(getattr(jobs.engine,'video_classifier',None),'model_version',None),
+                'video_model_version':getattr(getattr(jobs.engine,'_video_classifier',None),'model_version',None),
+                'analysis_tasks':{'image':['ai_image_generation','face_manipulation_signals'],
+                                  'video':['face_manipulation_signals']},
                 'device': os.environ.get('DEEPSHIELD_DEVICE', 'cpu'), 'local_demo': True}
 
     @app.post('/api/jobs', status_code=202)
-    async def upload(request: Request, filename: str):
+    async def upload(request: Request, filename: str,
+                     analysis_task:Literal['auto','ai_image_generation','face_manipulation_signals']='auto'):
         jobs.sweep()
         suffix = Path(filename).suffix.lower()
         if suffix not in {'.jpg', '.jpeg', '.png', '.mp4', '.mov'}:
             raise HTTPException(415, 'Chỉ hỗ trợ JPG, PNG, MP4 hoặc MOV.')
+        if suffix in {'.mp4','.mov'} and analysis_task=='ai_image_generation':
+            raise HTTPException(422,'Nhánh ảnh AI chỉ nhận JPG/PNG. Video dùng kiểm tra dấu hiệu ghép/thay mặt.')
         limit = (50 if suffix in {'.mp4', '.mov'} else 10)*1024*1024
         if not jobs.slots.acquire(blocking=False):
             raise HTTPException(429, 'Hàng đợi đã đầy. Hãy thử lại sau.')
@@ -218,6 +272,7 @@ def create_app(runtime=None, engine_factory=Engine, ttl=600):
                 raise HTTPException(400, 'File rỗng.')
             with jobs.lock:
                 jobs.items[key] = {'state': 'queued', 'progress': 0, 'cancel': False,
+                                   'analysis_task':analysis_task,
                                    'directory': directory, 'input': source}
             jobs.pool.submit(jobs.run, key)
         except BaseException:
@@ -237,6 +292,34 @@ def create_app(runtime=None, engine_factory=Engine, ttl=600):
         jobs.public(key)
         jobs.remove(key)
         return {'message': 'Đã yêu cầu hủy/xóa dữ liệu.'}
+
+    @app.post('/api/jobs/{key}/explanation')
+    def explain(key:str,body:ExplanationRequest):
+        public=jobs.public(key)
+        if public['state']!='done':raise HTTPException(409,'Phân tích chưa hoàn tất.')
+        try:payload=explanation_payload(public['result'])
+        except ExplanationError as exc:raise HTTPException(exc.status,{'code':exc.code,'message':str(exc)}) from None
+        with jobs.lock:
+            item=jobs.items.get(key)
+            if item is None:raise HTTPException(404,'Tác vụ đã xóa hoặc hết hạn.')
+            if item.get('explanation'):return item['explanation']
+            if item.get('explanation_in_flight'):raise HTTPException(409,'Đang tạo giải thích cho tác vụ này.')
+            if item.get('explanation_attempts',0)>=3:raise HTTPException(429,'Đã hết số lần thử giải thích cho tác vụ này.')
+            if not jobs.explanation_slots.acquire(blocking=False):raise HTTPException(429,'Đang có yêu cầu giải thích khác; thử lại sau.')
+            item['explanation_in_flight']=True
+            item['explanation_attempts']=item.get('explanation_attempts',0)+1
+        try:
+            explanation=explainer_factory().explain(payload)
+            jobs.sweep()
+            with jobs.lock:
+                if jobs.items.get(key) is not item:raise HTTPException(404,'Tác vụ đã xóa hoặc hết hạn; bỏ kết quả giải thích.')
+                item['explanation']=explanation
+            return explanation
+        except ExplanationError as exc:
+            raise HTTPException(exc.status,{'code':exc.code,'message':str(exc)}) from None
+        finally:
+            with jobs.lock:item['explanation_in_flight']=False
+            jobs.explanation_slots.release()
 
     @app.get('/api/jobs/{key}/media')
     def media(key: str):

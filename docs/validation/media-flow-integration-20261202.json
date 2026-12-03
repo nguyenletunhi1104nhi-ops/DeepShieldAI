@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "input": "face_real_001.jpg",
+      "task": "ai_image_generation",
+      "media_type": "image",
+      "model_version": "ateeqq-siglip-ai-image-60e8240-v1",
+      "label": "AI_GENERATED",
+      "score": 0.9965108036994934,
+      "unrelated_models_not_loaded": true,
+      "job_deleted": true,
+      "wall_seconds": 22.603705499997886
+    },
+    {
+      "input": "face_real_001.jpg",
+      "task": "face_manipulation_signals",
+      "media_type": "image",
+      "model_version": "deepfakebench-xception-ffpp-c23-v1.0.1",
+      "label": "REAL",
+      "score": 0.14907003939151764,
+      "job_deleted": true,
+      "wall_seconds": 8.11043349999818
+    },
+    {
+      "input": "fake_001.mp4",
+      "task": "face_manipulation_signals",
+      "media_type": "video",
+      "model_version": "deepshield-regional-eyes-mouth-3seed-v1",
+      "label": "FAKE",
+      "score": 0.7205660382906596,
+      "scored_frames": 15,
+      "peak_timestamp": 7.0,
+      "preview_available": true,
+      "job_deleted": true,
+      "wall_seconds": 30.63721169999917
+    },
+    {
+      "input": "broken.jpg",
+      "state": "error",
+      "error_code": "DECODE_ERROR",
+      "no_prediction": true,
+      "job_deleted": true,
+      "wall_seconds": 0.3451732000030461
+    }
+  ],
+  "static_frontend_served": true,
+  "invalid_task_media_rejected": true,
+  "raw_uploads_removed": true,
+  "jobs_deleted": true,
+  "independent_accuracy_evaluation": false,
+  "date": "2026-12-02",
+  "tests_passed": 206,
+  "frontend_build": "passed",
+  "vite_proxy_verified": true,
+  "browser_verified": {
+    "image_ai_route": true,
+    "image_face_route": true,
+    "image_task_switch_clears_prior_result": true,
+    "video_preview_timeline_gradcam": true,
+    "video_seek": {
+      "timestamp_seconds": 7,
+      "paused": true,
+      "ready_state": 4
+    }
+  }
+}

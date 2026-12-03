@@ -11,10 +11,11 @@ from .video_processor import preprocess_video
 from .video_aggregation import VideoPolicy, aggregate_frames
 from .video_evidence import video_evidence
 from .face_regions import RegionError
+from .decision_policy import decision_policy
 
 MESSAGES = {
-    'REAL': 'Chưa phát hiện dấu hiệu giả mạo',
-    'FAKE': 'Có dấu hiệu giả mạo khuôn mặt',
+    'REAL': 'Chưa phát hiện dấu hiệu rõ',
+    'FAKE': 'Có dấu hiệu nghi ngờ ghép/thay mặt',
     'UNCERTAIN': 'Chưa đủ căn cứ',
 }
 
@@ -43,7 +44,8 @@ def predict_preprocessed_video(processed, classifier, thresholds=None, progress=
     warnings = [CROP_WARNING if classifier.preprocess_config.alignment == 'square' else
                 'YUNET_LANDMARKS_DIFFER_FROM_DLIB_TRAINING_POINTS', *processed.warnings,
                 'SAMPLING_MAY_MISS_SHORT_EDITS', 'NO_IDENTITY_TRACKING']
-    result = {**processed.summary(), 'status': 'INSUFFICIENT_DATA', 'label': None,
+    result = {**processed.summary(), 'analysis_task':'face_manipulation_signals',
+              'status': 'INSUFFICIENT_DATA', 'label': None,
               'binary_label': None, 'fake_score': None, 'real_score': None,
               'risk_level': None, 'model_version': classifier.model_version,
               'alignment_mode': classifier.preprocess_config.alignment,
@@ -52,7 +54,8 @@ def predict_preprocessed_video(processed, classifier, thresholds=None, progress=
               'thresholds': asdict(thresholds), 'aggregation_method': ('mean_valid_sampled_frames'
                     if policy.aggregation=='mean' else policy.aggregation),
               'frame_scores': [], 'suspicious_frames': [], 'warnings': warnings,
-              'message': MESSAGES['UNCERTAIN'], 'disclaimer': DISCLAIMER}
+              'message': MESSAGES['UNCERTAIN'], 'disclaimer': DISCLAIMER,
+              'decision_policy':decision_policy(thresholds,policy)}
     if hasattr(classifier,'metadata'):result.update(classifier.metadata())
     if multiple:
         result['warnings'].append('MULTIPLE_FACES_NOT_SUPPORTED')

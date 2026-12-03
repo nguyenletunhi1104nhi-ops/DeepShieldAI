@@ -1,0 +1,24 @@
+{
+  "review_date": "2026-12-03",
+  "purpose": "Candidate sources; no download, access approval or license clearance implied",
+  "sources": [
+    {
+      "name": "Celeb-DF v2",
+      "official_source": "https://github.com/yuezunli/celeb-deepfakeforensics",
+      "access": "Publisher request form; download link after acceptance",
+      "license_reviewed": false,
+      "access_granted_in_this_project": false,
+      "intended_role": "external evaluation after rights and identity/lineage audit; keep out of model selection",
+      "status": "AWAITING_ACCESS_AND_TERMS_REVIEW"
+    },
+    {
+      "name": "DFDC",
+      "official_source": "https://ai.meta.com/datasets/dfdc/",
+      "access": "Publisher download route and prerequisites; terms must be reviewed for the acquired version",
+      "license_reviewed": false,
+      "access_granted_in_this_project": false,
+      "intended_role": "external evaluation or training subset with separately frozen external test, never both on same sources",
+      "status": "AWAITING_ACCESS_AND_TERMS_REVIEW"
+    }
+  ]
+}

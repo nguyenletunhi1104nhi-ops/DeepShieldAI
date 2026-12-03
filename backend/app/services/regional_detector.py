@@ -10,6 +10,7 @@ from torch.nn import functional as F
 from backend.app.models.regional_video import RegionalVideoHead
 from .deepfake_detector import XceptionDetector,MODEL_CONFIG,ModelError,CHECKPOINT_SHA256,checkpoint_hash
 from .face_regions import extract_regions,RegionError
+from .regional_contract import validate_contract
 
 ROOT=Path(__file__).resolve().parents[3]
 DEFAULT_MANIFEST=ROOT/'configs/models/regional-ensemble-v1.json'
@@ -19,6 +20,8 @@ class RegionalDetector:
         manifest=Path(manifest)
         if not manifest.is_file():raise ModelError('Thiếu manifest model mắt/miệng mới.')
         config=json.loads(manifest.read_text(encoding='utf-8'))
+        self.training_contract=config.get('training_contract',{})
+        validate_contract(self.training_contract,getattr(encoder,'preprocess_config',None))
         if config['encoder_sha256']!=CHECKPOINT_SHA256 or config['labels']!={'REAL':0,'FAKE':1}:
             raise ModelError('Regional model encoder/label contract differs')
         if checkpoint_hash(Path(__file__).parents[1]/'models/regional_video.py')!=config['head_code_sha256']:
@@ -40,6 +43,8 @@ class RegionalDetector:
             saved=torch.load(path,map_location='cpu',weights_only=True)
             if saved['mode']!='both' or saved['input_contract']['pretrained_sha256']!=CHECKPOINT_SHA256:
                 raise ModelError('Wrong regional checkpoint contract')
+            if saved['input_contract']['crop_config_sha256']!=self.training_contract['crop_config_sha256']:
+                raise ModelError('Checkpoint crop configuration differs from deployment manifest')
             state=saved['state_dict']
             head=RegionalVideoHead(state['mean'],state['std'],'both')
             head.load_state_dict(state,strict=True);head.to(self.device).eval().requires_grad_(False)
@@ -90,5 +95,6 @@ class RegionalDetector:
 
     def metadata(self):
         return {'model_display_name':self.model_display_name,'inference_method':'mean_three_regional_heads',
+                'preprocessing_contract':self.training_contract,'train_runtime_alignment_match':True,
                 'ensemble_seeds':[m['seed'] for m in self.members],'probability_calibrated':False,
                 'training_scope':'custom development; eyes+mouth; frozen Xception encoder; no independent test'}

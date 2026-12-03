@@ -16,6 +16,7 @@ import cv2
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from backend.app.services.image_io import write_image
 from backend.app.services.deepfake_detector import MODEL_CONFIG
 from backend.app.services.face_detector import YuNetDetector, MODEL_SHA256
 from backend.app.services.video_normalization import ffmpeg_binary, normalize_video
@@ -111,7 +112,7 @@ def process_video(row, root, output, detector):
                         relative = Path(row['split']) / Path(row['id']).stem / f's{segment_index:03d}_f{record["frame_index"]:06d}.png'
                         target = output / relative
                         target.parent.mkdir(parents=True, exist_ok=True)
-                        if not cv2.imwrite(str(target), cv2.cvtColor(sample.rgb, cv2.COLOR_RGB2BGR)):
+                        if not write_image(target, cv2.cvtColor(sample.rgb, cv2.COLOR_RGB2BGR)):
                             raise OSError('Could not save PNG crop')
                         item.update(crop_path=relative.as_posix(), crop_sha256=digest_file(target))
                         crops.append(item)

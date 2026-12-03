@@ -1,3 +1,4 @@
+from PIL import Image
 from types import SimpleNamespace
 
 import cv2
@@ -50,7 +51,7 @@ def test_export_preserves_rgb_source_group_label_and_long_video_timestamps(tmp_p
     for crop in crops:
         assert crop['split'] == 'val' and crop['group_id'] == 'ffpp:001' and crop['label'] == '1'
         assert crop['rights_status'] == 'NOT_VERIFIED'
-        saved = cv2.cvtColor(cv2.imread(str(out / crop['crop_path'])), cv2.COLOR_BGR2RGB)
+        saved = np.asarray(Image.open(out / crop['crop_path']).convert('RGB'))
         np.testing.assert_array_equal(saved, rgb)
     source.write_bytes(b'changed')
     with pytest.raises(ValueError, match='Source changed'):

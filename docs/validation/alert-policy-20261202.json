@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-02",
+  "policy": {
+    "version": "face-manipulation-demo-review-v1",
+    "purpose": "review_only",
+    "independent_test_validated": false,
+    "probability_calibrated": false,
+    "threshold_selection": "unchanged demo defaults; not optimized on observed validation",
+    "low_max": 0.3,
+    "alert_min": 0.7,
+    "binary_evaluation_only": 0.5,
+    "labels": {
+      "REAL": "Chưa phát hiện dấu hiệu rõ",
+      "UNCERTAIN": "Chưa đủ căn cứ",
+      "FAKE": "Có dấu hiệu nghi ngờ ghép/thay mặt",
+      "INSUFFICIENT_DATA": "Không đủ dữ liệu để đánh giá"
+    },
+    "limitations": [
+      "Điểm 0,70 không có nghĩa xác suất giả mạo 70%; model chưa được hiệu chỉnh xác suất.",
+      "Chưa có tập test độc lập. Có thể báo nhầm video thật hoặc bỏ sót video bị ghép mặt.",
+      "Nén, độ phân giải, góc mặt, ánh sáng và che khuất có thể làm thay đổi điểm.",
+      "Lấy mẫu video có thể bỏ sót đoạn chỉnh sửa ngắn; điểm trung bình có thể làm loãng tín hiệu.",
+      "Grad-CAM chỉ giải thích ảnh hưởng tới điểm model, không xác nhận vùng bị ghép.",
+      "Không xác minh danh tính, người sống, ý định giả danh, nguồn camera hoặc công cụ chỉnh sửa."
+    ],
+    "follow_up": "Xem video gốc và các mốc đã lấy mẫu; yêu cầu nguồn gốc hoặc xác minh qua kênh độc lập. Không dùng riêng điểm model để quyết định giao dịch."
+  },
+  "tests_passed": 203,
+  "frontend_build": "passed",
+  "checkpoints_changed": false,
+  "thresholds_changed": false,
+  "threshold_optimization_performed": false,
+  "test_independent": false,
+  "evidence": "docs/validation/video-alignment-separate-test-20261202.json"
+}

@@ -10,6 +10,8 @@ backend/models/*.pt
 backend/models/*.safetensors
 backend/models/ai-image-siglip-v1/
 .env
+.env.*
+!.env.example
 *.zip
 frontend/node_modules/
 frontend/dist/
