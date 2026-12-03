@@ -1,0 +1,97 @@
+{
+  "plan_version": "cross-dataset-v1",
+  "accepted_direction_date": "2026-12-03",
+  "operating_protocol": "configs/evaluation/research-demo-v2.json",
+  "current_model_changed": false,
+  "new_training_started": false,
+  "new_media_downloaded": false,
+  "stages": [
+    {
+      "source": "DFDC",
+      "role": "primary-development-candidate",
+      "partitions": [
+        "train",
+        "validation",
+        "calibration",
+        "internal_test"
+      ],
+      "status": "BLOCKED_NO_ACCESS_OR_DATA",
+      "split_unit": "connected canonical actor/donor/source component, not video or chunk",
+      "required_before_partition": [
+        "acquired release/version and terms evidence",
+        "metadata/byte integrity",
+        "reviewed actor and donor mapping",
+        "source-original lineage",
+        "previous exposure audit"
+      ],
+      "intake_command": "python scripts/prepare_dfdc_intake.py --source <LOCAL_DFDC> --release <ACTUAL_RELEASE> --output outputs/dfdc-intake-v1"
+    },
+    {
+      "source": "DF40",
+      "role": "unseen-method-and-domain-candidate",
+      "task": "face_manipulation_signals",
+      "initial_subset": "face-swap videos",
+      "required_before_test": [
+        "upstream terms evidence",
+        "held-out method list frozen before scores",
+        "cross-role identity/real-source comparison including encoder pretraining exposure"
+      ],
+      "do_not_claim": "new method or dataset name alone does not establish unseen people/source videos"
+    },
+    {
+      "source": "new-consented-local",
+      "role": "target-domain-final-test",
+      "task": "face_manipulation_signals",
+      "required_before_test": [
+        "original capture plus consent evidence",
+        "paired edit recipe and donor records",
+        "new people/source/donor images not used in development",
+        "manifest/model/threshold freeze"
+      ]
+    },
+    {
+      "source": "RLDF",
+      "role": "regional-diagnostic-candidate",
+      "task": "image-region-analysis",
+      "train_on_released_test": false,
+      "required_before_use": [
+        "reconcile HF card with FF++/tool terms",
+        "verify masks and labels",
+        "source/person/pretraining overlap audit"
+      ],
+      "limit": "image/frame sample or evaluation release does not establish video temporal performance"
+    },
+    {
+      "source": "GenImage",
+      "role": "auxiliary-image-only",
+      "task": "ai_image_generation",
+      "priority": "deferred",
+      "limit": "broad images, not face-video manipulation labels"
+    }
+  ],
+  "evaluation": {
+    "unit": "video aggregate for video tasks; source-clustered images for regional/image tasks",
+    "metrics": [
+      "ROC-AUC",
+      "TPR at descriptive FPR 1% and 5% with resolution warning",
+      "frozen-threshold operating TPR/FPR",
+      "abstention and unscorable rates",
+      "95% connected-source cluster bootstrap"
+    ],
+    "choose_threshold_on": "validation only, before final test; never on external test",
+    "fit_calibration_on": "separate reviewed calibration partition only",
+    "repeated_test_policy": "after using test feedback to change model, demote that set to development"
+  },
+  "training_controls": [
+    "same label-independent compression/resize distribution for REAL and FAKE",
+    "same crop/frame policy and checkpoint-selection budget across baselines",
+    "compare temporal head to orderless pooling"
+  ],
+  "publication": {
+    "upload_media_or_crops": false,
+    "publish_new_checkpoints": false,
+    "checkpoint_release_requires": "separate weights/dataset/license/provenance review",
+    "existing_tracked_heads": "historical artifacts remain in Git; no history rewrite performed"
+  },
+  "third_party_demo_numbers": "not reproduced; never treated as DeepShieldAI results"
+}

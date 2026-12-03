@@ -15,3 +15,21 @@ backend/models/ai-image-siglip-v1/
 *.zip
 frontend/node_modules/
 frontend/dist/
+# New dataset/media payloads and weights require an explicit release review.
+# Already tracked regional heads remain historical artifacts; no history rewrite.
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.pth
+*.pt
+*.onnx
+*.safetensors
+*.npy
+*.npz
+*.tar
+*.tar.gz

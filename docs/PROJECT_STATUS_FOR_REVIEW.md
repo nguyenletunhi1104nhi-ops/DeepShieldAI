@@ -8,6 +8,9 @@ Quy ước: đường dẫn tương đối từ repo; `ARCHIVE/` là bản lưu 
 
 Mục lục: 1 Mục tiêu; 2 Code; 3 Test; 4 Weights; 5 Score; 6 Data; 7 Đánh giá; 8 Riêng tư; 9 Vận hành; 10 License; 11 Vấn đề; 12 Ưu tiên; 13 Tái hiện.
 
+
+> Cập nhật kế hoạch dữ liệu 03/12/2026: [DFDC/DF40/RLDF và test local có consent](CROSS_DATASET_PLAN.md). Đã thêm intake DFDC và 7 test mới (tổng 244 backend tests trong lượt này); chưa có quyền/dữ liệu DFDC, chưa tải media hoặc train mới. Các metric/audit bên dưới vẫn là snapshot đã ghi ngày giờ.
+
 ## 1. Mục tiêu
 
 MVP nghiên cứu/demo sàng lọc dấu hiệu ghép/thay mặt; có nhánh ảnh AI (`README.md`, `Engine.analyze`). Người dùng dự kiến cần xem xét nội dung nghi ngờ; nhu cầu thị trường **CHƯA KIỂM CHỨNG**. Không xác minh danh tính/liveness, giả danh, camera gốc, công cụ chỉnh sửa hay chứng nhận thật/giả. **Phần mềm chạy đúng ≠ model phát hiện đúng**; Grad-CAM/OpenAI không tăng accuracy.

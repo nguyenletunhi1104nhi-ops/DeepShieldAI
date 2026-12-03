@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-03T16:29:40.934661+07:00",
+  "source": "https://huggingface.co/api/datasets/RLDF/RLDF-benchmark",
+  "revision": "654c352b80a18de006e4b1fe05e0f8ce18d9844c",
+  "gated": false,
+  "metadata_only": true,
+  "media_downloaded": false,
+  "training_performed": false,
+  "file_counts_by_extension": {
+    ".jpg": 99742,
+    ".npy": 256
+  },
+  "observed_method_directories": [
+    "blendface",
+    "e4s",
+    "facedancer",
+    "fsgan",
+    "ghost"
+  ],
+  "observed_split_directories": [
+    "Test"
+  ],
+  "observed_region_directories": [
+    "Full_Face",
+    "Full_Face_mask",
+    "composite_1",
+    "composite_1_mask",
+    "composite_2",
+    "composite_2_mask",
+    "composite_3",
+    "composite_3_mask",
+    "eye",
+    "eye_mask",
+    "eyebrow",
+    "eyebrow_mask",
+    "mouth",
+    "mouth_mask",
+    "nose",
+    "nose_mask"
+  ],
+  "publisher_card_license": "cc-by-4.0",
+  "rights_cleared_for_project": false,
+  "canonical_people_verified": false
+}

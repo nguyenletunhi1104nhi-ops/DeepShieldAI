@@ -21,6 +21,8 @@ số liệu, checkpoint, dữ liệu, giới hạn và các phần chưa kiểm 
 
 Nguồn: [đánh giá video](docs/VIDEO_CANDIDATE_FOLLOWUP.md),
 [ảnh AI](docs/AI_IMAGE_BRANCH.md), [quy trình đánh giá](docs/RESEARCH_EVALUATION_V2.md).
+[Hướng dữ liệu tiếp theo](docs/CROSS_DATASET_PLAN.md): DFDC, DF40, RLDF và bộ local có consent;
+chưa có dữ liệu mới được nhận vào train/test.
 Các tài liệu cũ trong `docs/` là lịch sử thí nghiệm; xem ngày và model trước khi so sánh.
 
 ## Chạy local

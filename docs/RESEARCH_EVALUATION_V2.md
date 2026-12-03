@@ -93,6 +93,11 @@ không đủ độ phân giải. Không quảng bá đây là hiệu năng đã 
 
 ## 3. Cross-dataset và quyền sử dụng
 
+**Kế hoạch nguồn đã cập nhật:** ưu tiên DFDC, DF40 giữ phương pháp ngoài,
+bộ tự quay mới có consent làm test miền đích; RLDF theo vùng, GenImage phụ.
+Xem [kế hoạch cross-dataset](CROSS_DATASET_PLAN.md) và registry mới để biết
+phần đã xác minh, phần chờ quyền/dữ liệu. Không thay đổi mục tiêu demo.
+
 Đã lập registry `configs/evaluation/external-dataset-sources.json`. Chưa
 tải dữ liệu, không tự gắn trạng thái giấy phép đã rõ:
 

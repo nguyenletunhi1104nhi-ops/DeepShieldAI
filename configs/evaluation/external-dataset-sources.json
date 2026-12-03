@@ -1,7 +1,56 @@
 {
   "review_date": "2026-12-03",
-  "purpose": "Candidate sources; no download, access approval or license clearance implied",
+  "purpose": "Verified source registry, not a claim of local data access, actor mapping, or license clearance",
   "sources": [
+    {
+      "name": "DFDC",
+      "official_source": "https://ai.meta.com/datasets/dfdc/",
+      "access": "Publisher download route and prerequisites; terms must be reviewed for the acquired version",
+      "license_reviewed": false,
+      "access_granted_in_this_project": false,
+      "intended_role": "candidate primary development source; train/validation/calibration/internal-test separated by reviewed actor/source components; never infer actor from filename",
+      "status": "AWAITING_ACCESS_AND_TERMS_REVIEW",
+      "priority": 1,
+      "user_access_status": "NOT_OBTAINED_CONFIRMED_2026_12_03",
+      "paper": "https://arxiv.org/html/2006.07397",
+      "publisher_consent_statement": "Meta states actors agreed to use and manipulation in dataset creation; acquired-version terms remain to be reviewed",
+      "actor_mapping_verified": false
+    },
+    {
+      "name": "DF40",
+      "priority": 2,
+      "official_source": "https://github.com/YZY-stack/DF40",
+      "paper": "https://arxiv.org/html/2406.13495v2",
+      "publisher_license": "CC BY-NC 4.0 for dataset/code; upstream data terms also require review",
+      "license_reviewed": false,
+      "access_granted_in_this_project": false,
+      "upstream_sources": [
+        "FF++",
+        "Celeb-DF",
+        "UADFV",
+        "FFHQ",
+        "CelebA",
+        "VFHQ"
+      ],
+      "intended_role": "candidate held-out manipulation-method benchmark; start with face-swap videos only; full-face synthesis remains separate image task",
+      "identity_disjointness_verified": false,
+      "status": "AWAITING_ACCESS_AND_UPSTREAM_RIGHTS_REVIEW"
+    },
+    {
+      "name": "RLDF",
+      "priority": 3,
+      "official_source": "https://github.com/RLDF-Dataset/RLDF",
+      "paper": "https://arxiv.org/html/2610.21438v1",
+      "release_source": "https://huggingface.co/datasets/RLDF/RLDF-benchmark",
+      "metadata_revision": "654c352b80a18de006e4b1fe05e0f8ce18d9844c",
+      "release_status": "sample and evaluation/test files visible; full training release pending per publisher README",
+      "publisher_card_license": "cc-by-4.0",
+      "license_reviewed": false,
+      "access_granted_in_this_project": false,
+      "upstream_terms_warning": "Paper conditions use on FF++ academic-research and swap-tool licenses; reconcile these with dataset-card license",
+      "intended_role": "regional image/frame diagnostic with masks after rights/lineage review, not a video benchmark or training split",
+      "status": "METADATA_VERIFIED_MEDIA_NOT_DOWNLOADED_RIGHTS_PENDING"
+    },
     {
       "name": "Celeb-DF v2",
       "official_source": "https://github.com/yuezunli/celeb-deepfakeforensics",
@@ -9,16 +58,19 @@
       "license_reviewed": false,
       "access_granted_in_this_project": false,
       "intended_role": "external evaluation after rights and identity/lineage audit; keep out of model selection",
-      "status": "AWAITING_ACCESS_AND_TERMS_REVIEW"
+      "status": "AWAITING_ACCESS_AND_TERMS_REVIEW",
+      "priority": 4
     },
     {
-      "name": "DFDC",
-      "official_source": "https://ai.meta.com/datasets/dfdc/",
-      "access": "Publisher download route and prerequisites; terms must be reviewed for the acquired version",
+      "name": "GenImage",
+      "priority": 5,
+      "official_source": "https://genimage-dataset.github.io/",
+      "publisher_license": "CC BY-NC-SA 4.0 plus dataset terms",
       "license_reviewed": false,
       "access_granted_in_this_project": false,
-      "intended_role": "external evaluation or training subset with separately frozen external test, never both on same sources",
-      "status": "AWAITING_ACCESS_AND_TERMS_REVIEW"
+      "intended_role": "optional auxiliary AI-image study only; not mixed into face-manipulation video labels",
+      "status": "DEFERRED_IMAGE_BRANCH_RIGHTS_PENDING"
     }
-  ]
+  ],
+  "strategy": "DFDC development; held-out DF40 methods; new consented local external test; RLDF regional diagnostic; GenImage auxiliary only"
 }
