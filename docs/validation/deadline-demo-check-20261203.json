@@ -1,0 +1,163 @@
+{
+  "created_at": "2026-12-03T18:58:16.320866+07:00",
+  "openai_called": false,
+  "checks": [
+    {
+      "sample": "observed-real-video",
+      "upload_http_status": 202,
+      "state": "done",
+      "elapsed_seconds": 17.141187200000786,
+      "result": {
+        "status": "SUCCESS",
+        "label": "UNCERTAIN",
+        "binary_label": "REAL",
+        "fake_score": 0.37258550307305993,
+        "model_version": "deepshield-regional-eyes-mouth-3seed-v1",
+        "coverage": 1.0,
+        "valid_frames": null,
+        "sampled_frames": null,
+        "processing_ms": 12860.43
+      },
+      "frame_scores_count": 15,
+      "gradcam_statuses": [
+        "AVAILABLE"
+      ],
+      "preview_http_status": 200,
+      "delete_http_status": 200,
+      "deleted_verified_404": true
+    },
+    {
+      "sample": "observed-fake-video",
+      "upload_http_status": 202,
+      "state": "done",
+      "elapsed_seconds": 11.885285900000781,
+      "result": {
+        "status": "SUCCESS",
+        "label": "FAKE",
+        "binary_label": "FAKE",
+        "fake_score": 0.7205660382906596,
+        "model_version": "deepshield-regional-eyes-mouth-3seed-v1",
+        "coverage": 1.0,
+        "valid_frames": null,
+        "sampled_frames": null,
+        "processing_ms": 8801.84
+      },
+      "frame_scores_count": 15,
+      "gradcam_statuses": [
+        "AVAILABLE"
+      ],
+      "preview_http_status": 200,
+      "delete_http_status": 200,
+      "deleted_verified_404": true
+    },
+    {
+      "sample": "observed-face-image",
+      "upload_http_status": 202,
+      "state": "done",
+      "elapsed_seconds": 3.135745499999757,
+      "result": {
+        "status": "SUCCESS",
+        "label": "REAL",
+        "binary_label": "REAL",
+        "fake_score": 0.11728949844837189,
+        "model_version": "deepfakebench-xception-ffpp-c23-v1.0.1",
+        "coverage": 1.0,
+        "valid_frames": null,
+        "sampled_frames": null,
+        "processing_ms": 2744.97
+      },
+      "frame_scores_count": 0,
+      "gradcam_statuses": [
+        "AVAILABLE"
+      ],
+      "delete_http_status": 200,
+      "deleted_verified_404": true
+    }
+  ],
+  "purpose": "Software smoke check on previously observed media; not model accuracy evaluation",
+  "health_before": {
+    "status": "ok",
+    "model_loaded": false,
+    "ai_image_available": true,
+    "openai_explanation_configured": false,
+    "video_model": "regional",
+    "video_model_version": null,
+    "analysis_tasks": {
+      "image": [
+        "ai_image_generation",
+        "face_manipulation_signals"
+      ],
+      "video": [
+        "face_manipulation_signals"
+      ]
+    },
+    "device": "cpu",
+    "local_demo": true
+  },
+  "frontend_http_status": 200,
+  "health_after": {
+    "status": "ok",
+    "model_loaded": true,
+    "ai_image_available": true,
+    "openai_explanation_configured": false,
+    "video_model": "regional",
+    "video_model_version": "deepshield-regional-eyes-mouth-3seed-v1",
+    "analysis_tasks": {
+      "image": [
+        "ai_image_generation",
+        "face_manipulation_signals"
+      ],
+      "video": [
+        "face_manipulation_signals"
+      ]
+    },
+    "device": "cpu",
+    "local_demo": true
+  },
+  "passed": true,
+  "software_checks": {
+    "backend": {
+      "command": ".venv/Scripts/python.exe -m pytest -q",
+      "passed": 247,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "seconds": 16.99,
+      "source": "exec_command session 35398, 2026-12-03"
+    },
+    "frontend": {
+      "command": "npm --prefix frontend test",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 204.365,
+      "source": "exec_command chunk 389912, 2026-12-03"
+    },
+    "frontend_build": {
+      "command": "npm --prefix frontend run build",
+      "passed": true,
+      "seconds": 1.07,
+      "source": "exec_command chunk 389912, 2026-12-03"
+    }
+  },
+  "final_health_after_env_restart": {
+    "status": "ok",
+    "model_loaded": false,
+    "ai_image_available": true,
+    "openai_explanation_configured": true,
+    "video_model": "regional",
+    "video_model_version": null,
+    "analysis_tasks": {
+      "image": [
+        "ai_image_generation",
+        "face_manipulation_signals"
+      ],
+      "video": [
+        "face_manipulation_signals"
+      ]
+    },
+    "device": "cpu",
+    "local_demo": true
+  },
+  "final_health_checked_at": "2026-12-03T19:02:00.868650+07:00"
+}

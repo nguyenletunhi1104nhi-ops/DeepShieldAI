@@ -1,5 +1,10 @@
 # DeepShieldAI — trạng thái cho reviewer bên ngoài
 
+> Bổ sung 03/12/2026 buổi tối: [đối chứng train dữ liệu cũ và kiểm tra demo](DEMO_DEADLINE_20261203.md).
+> Đã thử 12 head toàn mặt/mắt+miệng, chỉ tự quay/kết hợp SDFVD; không thay model web
+> vì cảnh báo chưa cải thiện. Kiểm thử mới 247 backend, 8 frontend đạt; ba job HTTP
+> ảnh/video và Grad-CAM/xóa đã kiểm tra. Không có test độc lập mới; snapshot audit bên dưới giữ nguyên.
+
 > Cập nhật dọn repo 2026-12-03T15:58:29.954800+07:00: README đã rút gọn, thêm LICENSE CC BY-NC 4.0 và THIRD_PARTY_NOTICES.md. Các số liệu và snapshot Git dưới đây giữ nguyên thời điểm audit; xem `git log -1` cho commit dọn mới. Không thay model, ngưỡng hoặc xác nhận thêm quyền dữ liệu.
 
 Tạo: **2026-12-03T15:43:21.073237+07:00**. HEAD **lúc audit** `36fee8cf4bfad370693e5aebb9a0c07c37ffe095`, branch `main`, có thay đổi chưa commit **tại thời điểm audit**. Cửa sổ kiểm tra bắt đầu 2026-12-03 15:32:43 +07:00; ngày giờ bên dưới cùng múi giờ. Không chấm lại toàn bộ model: phần lớn metric được đọc/tính lại từ báo cáo gốc.

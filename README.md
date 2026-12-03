@@ -7,6 +7,9 @@ kết quả tùy chọn qua OpenAI.
 **[STATUS — báo cáo cho reviewer](docs/PROJECT_STATUS_FOR_REVIEW.md)** ghi nguồn
 số liệu, checkpoint, dữ liệu, giới hạn và các phần chưa kiểm chứng.
 
+[Đối chứng và kiểm tra demo 03/12](docs/DEMO_DEADLINE_20261203.md): đã thử train
+kết hợp dữ liệu cũ; chưa cải thiện cảnh báo nên giữ model web hiện tại.
+
 ## Trạng thái
 
 - Video mặc định: Xception trích đặc trưng mắt/miệng, trung bình ba head đã train.
